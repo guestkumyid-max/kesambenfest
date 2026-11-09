@@ -10,6 +10,9 @@ interface RegisterPageProps {
   params: Promise<{ packageId: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function RegisterPage({ params }: RegisterPageProps) {
   const { packageId } = await params;
   const pkg = await dataService.getPackageById(packageId);

@@ -185,7 +185,8 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
 
     for (let i = 0; i < participants.length; i++) {
       const p = participants[i];
-      if (!p.fullName || !p.birthDate || !p.identityNumber || !p.email || !p.emergencyName || !p.emergencyPhone) {
+      const pEmail = p.email?.trim() || picEmail?.trim();
+      if (!p.fullName || !p.birthDate || !p.identityNumber || !pEmail || !p.emergencyName || !p.emergencyPhone) {
         setSubmitError(`Harap lengkapi semua field wajib pada Peserta ke-${i + 1}.`);
         return;
       }

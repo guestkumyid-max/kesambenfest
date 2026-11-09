@@ -1,6 +1,9 @@
 import { dataService } from '@/lib/data-service';
 import { PackagesClient } from './packages-client';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminPackagesPage() {
   const packages = await dataService.getAllPackagesAdmin();
 

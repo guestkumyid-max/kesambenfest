@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { dataService } from '@/lib/data-service';
 
 export async function POST(req: NextRequest) {
@@ -24,6 +25,12 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    // Revalidate paths so changes show up immediately everywhere
+    revalidatePath('/');
+    revalidatePath('/packages');
+    revalidatePath('/admin/packages');
+    revalidatePath('/admin/dashboard');
 
     return NextResponse.json({ success: true, message: 'Paket berhasil dihapus' });
   } catch (error: unknown) {

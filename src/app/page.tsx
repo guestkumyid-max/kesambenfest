@@ -27,6 +27,9 @@ import { FaqAccordion } from '@/components/faq-accordion';
 import { dataService } from '@/lib/data-service';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function HomePage() {
   const event = await dataService.getEvent();
   const packages = await dataService.getPackages();

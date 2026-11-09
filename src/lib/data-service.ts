@@ -213,6 +213,18 @@ export const dataService = {
   },
 
   async getAllPackagesAdmin(): Promise<TicketPackage[]> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('ticket_packages')
+          .select('*')
+          .order('sort_order', { ascending: true });
+        if (!error && data) return data as TicketPackage[];
+      } catch (e) {
+        console.warn('Supabase fetch all packages admin fallback:', e);
+      }
+    }
     const supabase = await createServerSupabaseClient();
     if (supabase) {
       try {
@@ -230,84 +242,139 @@ export const dataService = {
 
   async getPackageById(id: string): Promise<TicketPackage | null> {
     const packages = await this.getAllPackagesAdmin();
-    return packages.find(p => p.id === id) || null;
+    return packages.find(p => p.id === id || p.slug === id) || null;
   },
 
   async savePackage(pkg: Partial<TicketPackage>): Promise<TicketPackage> {
     const admin = createAdminClient();
-    if (admin) {
-      try {
-        // Pastikan ada event di tabel events Supabase agar foreign key tidak error
-        const { data: existingEvents } = await admin.from('events').select('id').limit(1);
-        let eventId = existingEvents?.[0]?.id;
-        if (!eventId) {
-          const { data: newEv } = await admin.from('events').insert({
-            id: defaultEvent.id,
-            name: defaultEvent.name,
-            slug: defaultEvent.slug,
-            tagline: defaultEvent.tagline,
-            event_date: defaultEvent.event_date,
-            event_location: defaultEvent.event_location,
-            whatsapp_number: defaultEvent.whatsapp_number,
-            contact_email: defaultEvent.contact_email,
-          }).select('id').single();
-          eventId = newEv?.id || defaultEvent.id;
+    if (!admin) {
+      // In-memory fallback if no Supabase configured
+      if (pkg.id) {
+        const idx = (globalStore._packagesStore || []).findIndex(p => p.id === pkg.id);
+        if (idx !== -1) {
+          globalStore._packagesStore![idx] = { ...globalStore._packagesStore![idx], ...pkg } as TicketPackage;
+          return globalStore._packagesStore![idx];
         }
-
-        const packageToSave = {
-          ...pkg,
-          event_id: pkg.event_id || eventId,
-          slug: pkg.slug || (pkg.name || 'paket').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-        };
-
-        if (packageToSave.id) {
-          const { data, error } = await admin.from('ticket_packages').update(packageToSave).eq('id', packageToSave.id).select().single();
-          if (!error && data) {
-            const idx = (globalStore._packagesStore || []).findIndex(p => p.id === data.id);
-            if (idx !== -1) globalStore._packagesStore![idx] = data as TicketPackage;
-            else (globalStore._packagesStore || (globalStore._packagesStore = [])).push(data as TicketPackage);
-            return data as TicketPackage;
-          }
-          if (error) console.error('Supabase update package error:', error);
-        } else {
-          const { data, error } = await admin.from('ticket_packages').insert(packageToSave).select().single();
-          if (!error && data) {
-            (globalStore._packagesStore || (globalStore._packagesStore = [])).push(data as TicketPackage);
-            return data as TicketPackage;
-          }
-          if (error) console.error('Supabase insert package error:', error);
-        }
-      } catch (e) {
-        console.warn('Supabase save package fallback:', e);
       }
+      const newPkg: TicketPackage = {
+        id: pkg.id || `p_${Date.now()}`,
+        event_id: pkg.event_id || defaultEvent.id,
+        name: pkg.name || 'Paket Lari Baru',
+        slug: pkg.slug || (pkg.name || 'paket').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        description: pkg.description || '',
+        price: Number(pkg.price) || 0,
+        thumbnail_url: pkg.thumbnail_url || 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600',
+        participant_count: Number(pkg.participant_count) || 1,
+        min_age: Number(pkg.min_age) || 15,
+        quota: Number(pkg.quota) || 100,
+        registered_count: pkg.registered_count || 0,
+        facilities: pkg.facilities || [],
+        is_active: pkg.is_active ?? true,
+        sort_order: Number(pkg.sort_order) || 1,
+      };
+      (globalStore._packagesStore || (globalStore._packagesStore = [])).push(newPkg);
+      return newPkg;
     }
+
+    // Pastikan ada event di tabel events Supabase agar foreign key tidak error
+    const { data: existingEvents } = await admin.from('events').select('id').limit(1);
+    let eventId = existingEvents?.[0]?.id;
+    if (!eventId) {
+      const { data: newEv } = await admin.from('events').insert({
+        id: defaultEvent.id,
+        name: defaultEvent.name,
+        slug: defaultEvent.slug,
+        tagline: defaultEvent.tagline,
+        event_date: defaultEvent.event_date,
+        event_location: defaultEvent.event_location,
+        whatsapp_number: defaultEvent.whatsapp_number,
+        contact_email: defaultEvent.contact_email,
+      }).select('id').single();
+      eventId = newEv?.id || defaultEvent.id;
+    }
+
+    // Generate unique slug per event
+    const baseSlug = (pkg.slug || pkg.name || 'paket')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') || 'paket';
+
+    let finalSlug = baseSlug;
+    let counter = 1;
+    while (true) {
+      let query = admin
+        .from('ticket_packages')
+        .select('id')
+        .eq('event_id', eventId)
+        .eq('slug', finalSlug);
+
+      if (pkg.id) {
+        query = query.neq('id', pkg.id);
+      }
+
+      const { data: existingSlug } = await query.limit(1);
+      if (!existingSlug || existingSlug.length === 0) {
+        break;
+      }
+      counter++;
+      finalSlug = `${baseSlug}-${counter}`;
+    }
+
+    const packageData = {
+      event_id: pkg.event_id || eventId,
+      name: (pkg.name || '').trim() || 'Paket Tiket',
+      slug: finalSlug,
+      description: pkg.description ?? '',
+      price: Math.max(0, Number(pkg.price) || 0),
+      thumbnail_url: (pkg.thumbnail_url || '').trim() || 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600',
+      participant_count: Math.max(1, Number(pkg.participant_count) || 1),
+      min_age: Math.max(0, Number(pkg.min_age) || 0),
+      quota: Math.max(1, Number(pkg.quota) || 100),
+      facilities: Array.isArray(pkg.facilities) ? pkg.facilities : [],
+      is_active: pkg.is_active ?? true,
+      sort_order: Number(pkg.sort_order) || 0,
+      updated_at: new Date().toISOString(),
+    };
 
     if (pkg.id) {
-      const idx = globalStore._packagesStore!.findIndex(p => p.id === pkg.id);
-      if (idx !== -1) {
-        globalStore._packagesStore![idx] = { ...globalStore._packagesStore![idx], ...pkg };
-        return globalStore._packagesStore![idx];
-      }
-    }
+      // UPDATE
+      const { data, error } = await admin
+        .from('ticket_packages')
+        .update(packageData)
+        .eq('id', pkg.id)
+        .select()
+        .single();
 
-    const newPkg: TicketPackage = {
-      id: pkg.id || `p_${Date.now()}`,
-      event_id: pkg.event_id || defaultEvent.id,
-      name: pkg.name || 'Paket Lari Baru',
-      slug: pkg.slug || (pkg.name || 'paket').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-      description: pkg.description || '',
-      price: pkg.price || 0,
-      thumbnail_url: pkg.thumbnail_url || 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600',
-      participant_count: pkg.participant_count || 1,
-      min_age: pkg.min_age || 15,
-      quota: pkg.quota || 100,
-      registered_count: pkg.registered_count || 0,
-      facilities: pkg.facilities || [],
-      is_active: pkg.is_active ?? true,
-      sort_order: pkg.sort_order || (globalStore._packagesStore!.length + 1),
-    };
-    (globalStore._packagesStore || (globalStore._packagesStore = [])).push(newPkg);
-    return newPkg;
+      if (error) {
+        console.error('Supabase update package error:', error);
+        throw new Error(`Gagal memperbarui paket tiket: ${error.message}`);
+      }
+
+      // Update in-memory sync
+      const idx = (globalStore._packagesStore || []).findIndex(p => p.id === data.id);
+      if (idx !== -1) globalStore._packagesStore![idx] = data as TicketPackage;
+      else (globalStore._packagesStore || (globalStore._packagesStore = [])).push(data as TicketPackage);
+
+      return data as TicketPackage;
+    } else {
+      // INSERT
+      const { data, error } = await admin
+        .from('ticket_packages')
+        .insert({
+          ...packageData,
+          registered_count: 0,
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Supabase insert package error:', error);
+        throw new Error(`Gagal menambahkan paket tiket baru: ${error.message}`);
+      }
+
+      (globalStore._packagesStore || (globalStore._packagesStore = [])).push(data as TicketPackage);
+      return data as TicketPackage;
+    }
   },
 
   async deletePackage(id: string): Promise<{ success: boolean; error?: string }> {
@@ -316,12 +383,14 @@ export const dataService = {
       try {
         const { error } = await admin.from('ticket_packages').delete().eq('id', id);
         if (error) return { success: false, error: error.message };
+        globalStore._packagesStore = (globalStore._packagesStore || []).filter(p => p.id !== id);
         return { success: true };
       } catch (e) {
         console.warn('Supabase delete package fallback:', e);
+        return { success: false, error: e instanceof Error ? e.message : 'Gagal menghapus paket tiket.' };
       }
     }
-    globalStore._packagesStore = globalStore._packagesStore!.filter(p => p.id !== id);
+    globalStore._packagesStore = (globalStore._packagesStore || []).filter(p => p.id !== id);
     return { success: true };
   },
 
@@ -689,21 +758,15 @@ export const dataService = {
           .select('identity_number, email, full_name, registrations!inner(registration_code, status, event_id)')
           .eq('registrations.event_id', eventId)
           .in('registrations.status', ['PENDING_PAYMENT', 'WAITING_VERIFICATION', 'APPROVED'])
-          .or(`identity_number.eq.${cleanId},email.eq.${cleanEmail}`)
+          .eq('identity_number', cleanId)
           .limit(1);
 
         if (data && data.length > 0) {
           const p = data[0] as { identity_number: string; email: string; full_name: string; registrations: { registration_code: string }[] };
           const reg = p.registrations?.[0];
-          if (p.identity_number?.trim() === cleanId) {
-            return {
-              isDuplicate: true,
-              reason: `Nomor identitas "${cleanId}" atas nama ${p.full_name} sudah terdaftar aktif (Kode: ${reg?.registration_code}).`,
-            };
-          }
           return {
             isDuplicate: true,
-            reason: `Email "${cleanEmail}" sudah terdaftar aktif pada event ini (Kode: ${reg?.registration_code}).`,
+            reason: `Nomor identitas "${cleanId}" atas nama ${p.full_name} sudah terdaftar aktif (Kode: ${reg?.registration_code}).`,
           };
         }
         return { isDuplicate: false };
@@ -723,12 +786,6 @@ export const dataService = {
             return {
               isDuplicate: true,
               reason: `Nomor identitas "${cleanId}" atas nama ${p.full_name} sudah terdaftar aktif (Kode: ${reg.registration_code}).`,
-            };
-          }
-          if (p.email.trim().toLowerCase() === cleanEmail) {
-            return {
-              isDuplicate: true,
-              reason: `Email "${cleanEmail}" sudah terdaftar aktif pada event ini (Kode: ${reg.registration_code}).`,
             };
           }
         }

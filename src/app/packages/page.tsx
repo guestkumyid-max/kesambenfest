@@ -5,6 +5,9 @@ import { dataService } from '@/lib/data-service';
 import { formatRupiah } from '@/lib/utils';
 import { Users, CheckCircle2, Ticket, ArrowLeft } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function PackagesPage() {
   const event = await dataService.getEvent();
   const packages = await dataService.getPackages();
