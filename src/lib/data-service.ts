@@ -29,50 +29,45 @@ import { sendNotificationEmail } from './email';
 
 const defaultEvent: EventInfo = {
   id: 'e0000000-0000-0000-0000-000000000001',
-  name: 'Nusantara Marathon 2026 - Run for the Future',
-  slug: 'nusantara-marathon-2026',
-  tagline: 'Lari Bersama Satukan Energi untuk Indonesia Berkelanjutan',
+  name: 'Kesamben Fest 2026',
+  slug: 'kesamben-fest-2026',
+  tagline: 'Run On Sunday 5K - Lari Sehat Minggu Pagi Warga Kesamben Blitar',
   description:
-    'Nusantara Marathon 2026 adalah ajang lari tahunan berskala nasional dan internasional yang mengajak seluruh lapisan masyarakat—mulai dari pelari profesional, komunitas, keluarga, hingga anak-anak—untuk merayakan gaya hidup sehat, sportivitas, dan kebersamaan di jantung ibu kota.',
+    'Run On Sunday 5K adalah ajang lari santai yang diinisiasi oleh Kesamben Fest bersama Karang Taruna warga Kecamatan Kesamben, Kabupaten Blitar. Mengajak seluruh pemuda, keluarga, dan komunitas lari Blitar Raya untuk merayakan gaya hidup sehat, kebersamaan, dan menyemarakkan potensi lokal di Blitar.',
   logo_url: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=200&auto=format&fit=crop&q=80',
   banner_url: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=1600&auto=format&fit=crop&q=80',
   event_date: '2026-10-25T05:30:00+07:00',
-  event_time: '05:30 - 11:00 WIB',
-  event_location: 'Stadion Utama Gelora Bung Karno (GBK), Senayan, Jakarta',
-  event_address: 'Jl. Pintu Satu Senayan, Gelora, Kecamatan Tanah Abang, Kota Jakarta Pusat, DKI Jakarta 10270',
-  maps_url: 'https://maps.google.com/?q=Gelora+Bung+Karno',
+  event_time: '05:30 WIB',
+  event_location: 'Kecamatan Kesamben, Kabupaten Blitar',
+  event_address: 'Jl. Raya Kesamben, Kec. Kesamben, Kab. Blitar, Jawa Timur',
+  maps_url: 'https://maps.google.com/?q=Kesamben+Blitar',
   whatsapp_number: '6281234567890',
-  contact_email: 'info@nusantaramarathon.id',
-  instagram_url: 'https://instagram.com/nusantaramarathon',
+  contact_email: 'tiket@kesambenfest.my.id',
+  instagram_url: 'https://instagram.com/kesambenfest',
   route_info:
-    'Rute lari melintasi koridor Sudirman - Thamrin - Semanggi dengan jalan steril berstandar internasional, dilengkapi titik hidrasi setiap 2.5 KM, pos medis setiap 1.5 KM, serta cheermatic cheering zone di 8 titik strategis.',
+    'Rute 5K melintasi kawasan asri dan udara sejuk pedesaan Kecamatan Kesamben, Kabupaten Blitar. Lintasan datar (flat) ramah pemula dan keluarga, dilengkapi pos hidrasi, tim medis siaga, serta marshal Karang Taruna di setiap titik persimpangan.',
   regulations:
-    '1. Peserta wajib hadir minimal 45 menit sebelum flag-off sesuai kategori masing-masing.\n2. BIB number wajib dipasang di bagian depan dada dan tidak boleh dialihkan ke orang lain.\n3. Peserta di bawah umur wajib didampingi wali/orang tua.\n4. Peserta wajib mematuhi arahan marshal dan tim medis di lintasan.',
+    '1. Peserta wajib hadir minimal 30 menit sebelum flag-off (pukul 05.30 WIB) di lokasi kumpul.\n2. Nomor BIB wajib dipasang di pakaian bagian depan selama kegiatan.\n3. Terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari.\n4. Peserta wajib menjaga ketertiban, kebersihan lingkungan rute, dan mengikuti arahan panitia/marshal.',
   faq: [
     {
-      question: 'Kapan dan di mana pengambilan Race Pack (RPC)?',
+      question: 'Siapa saja yang boleh mengikuti Run On Sunday 5K?',
       answer:
-        'Pengambilan Race Pack dilaksanakan pada H-3 hingga H-1 sebelum event di Exhibition Hall GBK Senayan mulai pukul 10:00 - 20:00 WIB dengan membawa e-voucher pendaftaran dan identitas diri asli.',
+        'Acara ini terbuka untuk semua kalangan! Mulai dari warga lokal Kecamatan Kesamben, pemuda karang taruna, keluarga, hingga komunitas pelari dari seluruh Blitar Raya dan sekitarnya.',
     },
     {
-      question: 'Apakah pendaftaran paket Duo, Triple, atau Quarted bisa diwakilkan saat pengambilan RPC?',
+      question: 'Kapan dan di mana pengambilan Race Pack (Jersey & BIB)?',
       answer:
-        'Bisa, perwakilan PIC atau salah satu peserta dapat mengambil Race Pack untuk seluruh anggota tim dengan membawa surat kuasa dan salinan identitas seluruh anggota.',
+        'Pengambilan Race Pack akan dilaksanakan menjelang hari H di sekretariat panitia Kesamben Fest / Kantor Karang Taruna Kecamatan Kesamben. Informasi jadwal detail akan dikirimkan via WhatsApp dan email resmi.',
     },
     {
-      question: 'Bagaimana ketentuan batas waktu pembayaran?',
+      question: 'Apakah pendaftaran kelompok/komunitas bisa diwakilkan?',
       answer:
-        'Calon peserta diberikan waktu 24 jam setelah mengisi formulir untuk melakukan transfer dan mengunggah bukti pembayaran. Pendaftaran yang melewati batas waktu akan otomatis dibatalkan sistem.',
+        'Bisa! Perwakilan PIC atau ketua komunitas dapat mengambil Race Pack untuk seluruh anggota yang terdaftar dengan menunjukkan bukti konfirmasi e-ticket pendaftaran.',
     },
     {
-      question: 'Apakah nomor BIB bisa memilih sendiri?',
+      question: 'Apa saja fasilitas yang didapatkan peserta?',
       answer:
-        'Nomor BIB dialokasikan otomatis oleh sistem komputasi berstandar transaksi database untuk memastikan keunikan dan mencegah nomor ganda.',
-    },
-    {
-      question: 'Apakah biaya pendaftaran dapat di-refund?',
-      answer:
-        'Biaya pendaftaran yang telah diverifikasi dan disetujui tidak dapat dibatalkan atau di-refund sesuai regulasi perlombaan.',
+        'Setiap peserta mendapatkan Jersey eksklusif Run On Sunday 5K, nomor BIB, medali finisher, hidrasi air mineral/isotonik di rute, refreshment garis finish, dan kupon doorprize menarik dari UMKM Kesamben.',
     },
   ],
   payment_expiry_hours: 24,

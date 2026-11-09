@@ -43,10 +43,10 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
           )}
           <div className="flex items-center gap-2">
             <span className="font-heading text-xl sm:text-2xl font-black uppercase tracking-wider text-white max-w-[200px] sm:max-w-none truncate">
-              {eventName || 'PACEON'}
+              {eventName || 'KESAMBEN FEST'}
             </span>
             <span className="hidden sm:inline-block font-label-caps text-[10px] uppercase px-2 py-0.5 rounded-[2px] bg-[#04045e] text-[#bfc2ff] border border-[#bfc2ff]/20 font-bold">
-              OFFICIAL
+              RUN ON SUNDAY 5K
             </span>
           </div>
         </Link>
@@ -54,20 +54,20 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
         {/* Desktop Navigation Links (Space Grotesk) */}
         <nav className="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-[#c7c5d3]">
           <Link href="/#races" className="hover:text-[#b0f032] transition-colors py-1">
-            Events & Races
+            Kategori 5K
           </Link>
           <Link href="/#route" className="hover:text-[#b0f032] transition-colors py-1">
-            Route Maps
+            Rute 5K
           </Link>
           <Link href="/#loot" className="hover:text-[#b0f032] transition-colors py-1">
-            Athlete Kit
+            Fasilitas Peserta
           </Link>
           <Link href="/#partners" className="hover:text-[#b0f032] transition-colors py-1">
-            Partners
+            Pendukung Acara
           </Link>
           <Link href="/registration/status" className="hover:text-[#b0f032] transition-colors flex items-center gap-1.5 py-1">
             <Search className="w-3.5 h-3.5 text-[#b0f032]" />
-            Cek Status BIB
+            Cek Status Tiket
           </Link>
         </nav>
 
@@ -85,7 +85,7 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             href="/#races"
             className="inline-flex items-center justify-center bg-[#b0f032] text-[#233600] font-heading text-lg font-black tracking-wider uppercase px-5 sm:px-6 py-2 rounded-[2px] transition-transform duration-150 hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(176,240,50,0.3)] hover:bg-[#b6f638]"
           >
-            Register Now
+            Daftar Sekarang
           </Link>
 
           {/* Mobile Menu Toggle */}
@@ -107,28 +107,28 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-sm font-bold uppercase tracking-wider text-[#e2e1f5] hover:text-[#b0f032]"
           >
-            Events & Races
+            Kategori 5K
           </Link>
           <Link
             href="/#route"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-sm font-bold uppercase tracking-wider text-[#e2e1f5] hover:text-[#b0f032]"
           >
-            Route Maps
+            Rute 5K
           </Link>
           <Link
             href="/#loot"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-sm font-bold uppercase tracking-wider text-[#e2e1f5] hover:text-[#b0f032]"
           >
-            Athlete Kit
+            Fasilitas Peserta
           </Link>
           <Link
             href="/#partners"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-sm font-bold uppercase tracking-wider text-[#e2e1f5] hover:text-[#b0f032]"
           >
-            Partners
+            Pendukung Acara
           </Link>
           <Link
             href="/registration/status"
@@ -136,7 +136,7 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             className="block py-2 text-sm font-bold uppercase tracking-wider text-[#e2e1f5] hover:text-[#b0f032] flex items-center gap-2"
           >
             <Search className="w-4 h-4 text-[#b0f032]" />
-            Cek Status Pendaftaran & BIB
+            Cek Status Pendaftaran & Tiket
           </Link>
           <div className="pt-2 border-t border-[#282938]">
             <Link

@@ -11,7 +11,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-1 rounded-[2px] bg-[#b0f032]/10 border border-[#b0f032]/30 text-[#b0f032] text-xs font-bold uppercase tracking-wider font-label-caps flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#b0f032] animate-pulse" />
-              PACEON // RACE DESK LIVE
+              KESAMBEN FEST // RACE DESK LIVE
             </span>
             <span className="hidden sm:inline text-xs text-[#464651]">|</span>
             <span className="hidden sm:inline text-xs text-[#c7c5d3] font-body-sm">

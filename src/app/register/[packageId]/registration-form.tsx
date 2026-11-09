@@ -716,7 +716,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
               <Link href="/terms" target="_blank" className="text-[#b0f032] underline">
                 Syarat & Ketentuan
               </Link>
-              , Regulasi Perlombaan, dan Pernyataan Tanggung Jawab Peserta PACEON Marathon 2026.
+              , Regulasi Perlombaan, dan Pernyataan Tanggung Jawab Peserta Kesamben Fest — Run On Sunday 5K.
             </span>
           </label>
         </div>

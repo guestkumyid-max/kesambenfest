@@ -23,7 +23,7 @@ export default function TermsPage() {
             Syarat & Ketentuan Perlombaan
           </h1>
           <p className="text-xs sm:text-sm text-[#c7c5d3]">
-            Regulasi Resmi PACEON Athletic Endurance Series & Nusantara Marathon. Harap dibaca secara seksama sebelum mendaftar.
+            Regulasi Resmi Kesamben Fest — Run On Sunday 5K (Karang Taruna Kec. Kesamben, Kab. Blitar). Harap dibaca secara seksama sebelum mendaftar.
           </p>
         </div>
 

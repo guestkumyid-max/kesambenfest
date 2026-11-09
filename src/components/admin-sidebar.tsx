@@ -58,7 +58,7 @@ export function AdminSidebar() {
         </div>
         <div>
           <span className="font-heading text-xl font-black uppercase tracking-wider text-white flex items-center gap-1.5">
-            PACEON <span className="text-[#b0f032]">DESK</span>
+            KESAMBEN <span className="text-[#b0f032]">FEST</span>
           </span>
           <span className="font-label-caps text-[10px] text-[#918f9c] tracking-widest uppercase block">
             RACE CONTROL // PRO SERIES

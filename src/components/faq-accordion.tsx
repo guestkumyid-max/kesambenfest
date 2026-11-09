@@ -14,24 +14,24 @@ interface FaqAccordionProps {
 
 const defaultFaqs: FaqItem[] = [
   {
-    question: 'Kapan dan di mana race pack collection (pengambilan BIB & jersey) dilaksanakan?',
+    question: 'Kapan dan di mana pengambilan race pack (BIB & jersey) dilaksanakan?',
     answer:
-      'Pengambilan Race Pack (RPC) akan diselenggarakan H-3 hingga H-1 sebelum hari lomba di Athlete Village GBK Senayan Jakarta, pukul 10.00 – 20.00 WIB. Peserta wajib membawa email konfirmasi pendaftaran atau E-Ticket digital.',
+      'Pengambilan Race Pack akan diselenggarakan H-2 hingga H-1 sebelum hari acara di Sekretariat Panitia Kesamben Fest (Kecamatan Kesamben, Kabupaten Blitar). Peserta cukup menunjukkan email konfirmasi pendaftaran atau E-Ticket digital.',
   },
   {
-    question: 'Apakah nomor BIB dan kategori lomba bisa dipindahtangankan?',
+    question: 'Apakah nomor BIB dan tiket pendaftaran bisa dipindahtangankan?',
     answer:
-      'Demi alasan keselamatan, medis, dan akurasi catatan waktu chip timing resmi, nomor BIB tidak dapat dipindahtangankan tanpa persetujuan tertulis dari Race Director sebelum masa registrasi ditutup.',
+      'Nomor dada (BIB) dan tiket terdaftar atas nama peserta bersangkutan untuk keperluan keselamatan dan undian doorprize. Jika ada perubahan data darurat, silakan konfirmasi ke panitia Karang Taruna via WhatsApp.',
   },
   {
-    question: 'Apakah rute perlombaan steril dari kendaraan bermotor?',
+    question: 'Bagaimana kondisi rute Run On Sunday 5K?',
     answer:
-      'Ya. Seluruh rute PACEON Marathon berstatus Car Free steril dengan barikade dan penjagaan penuh oleh Dishub serta Kepolisian hingga batas Cut Off Time (COT) berakhir.',
+      'Rute sepanjang 5 Kilometer melintasi jalanan asri Kecamatan Kesamben yang sejuk dan aman. Marshall dari Karang Taruna serta pihak keamanan setempat siaga di setiap persimpangan jalan untuk memandu peserta.',
   },
   {
-    question: 'Bagaimana mekanisme verifikasi pembayaran bank transfer?',
+    question: 'Bagaimana mekanisme verifikasi pembayaran transfer?',
     answer:
-      'Setelah mengunggah bukti transfer, panitia memverifikasi mutasi bank dalam waktu 1x24 jam kerja. Setelah disetujui, E-Ticket resmi dan nomor BIB akan langsung terbit dan dikirimkan ke email PIC.',
+      'Setelah mengunggah bukti transfer, panitia Kesamben Fest akan memverifikasi dalam waktu 1x24 jam. Setelah disetujui, notifikasi email otomatis dan E-Ticket resmi akan langsung terbit.',
   },
 ];
 

@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             KEBIJAKAN PRIVASI PESERTA
           </h1>
           <p className="text-xs sm:text-sm text-[#c7c5d3]">
-            Perlindungan Data Pribadi Atlet & Peserta PACEON Marathon Series 2026.
+            Perlindungan Data Pribadi Peserta Kesamben Fest — Run On Sunday 5K.
           </p>
         </div>
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
               3. HASIL PERLOMBAAN & TELEMETRI PUBLIK
             </h2>
             <p>
-              Dengan mendaftar, peserta menyetujui bahwa nama, nomor BIB, kategori lomba, dan catatan waktu resmi (official chip & gun time) akan dipublikasikan pada papan peringkat live leaderboard PACEON resmi.
+              Dengan mendaftar, peserta menyetujui bahwa nama, nomor BIB, dan kategori tiket akan digunakan untuk keperluan administrasi dan pencatatan resmi panitia Kesamben Fest.
             </p>
           </section>
         </div>

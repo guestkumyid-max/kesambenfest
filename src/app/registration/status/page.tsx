@@ -51,7 +51,7 @@ export default function RegistrationStatusSearchPage() {
             Kembali ke Beranda
           </Link>
           <span className="font-label-caps text-[10px] text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
-            RUNNER LOOKUP PORTAL // PACEON 2026
+            RUNNER LOOKUP PORTAL // KESAMBEN FEST 2026
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-white font-heading uppercase tracking-tight">
             Cek Status Pendaftaran Tiket

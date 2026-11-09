@@ -38,7 +38,7 @@ export default async function HomePage() {
 
       <main className="w-full pt-20">
         {/* ========================================================================= */}
-        {/* HERO SECTION - PACEON ATHLETIC EDITORIAL */}
+        {/* HERO SECTION - RUN ON SUNDAY 5K EDITORIAL */}
         {/* ========================================================================= */}
         <section className="relative w-full overflow-hidden bg-[#0c0d1b]">
           {/* Athletic Speed Atmospheric Lighting / Gradients */}
@@ -51,8 +51,8 @@ export default async function HomePage() {
             aria-hidden="true"
             className="absolute inset-x-0 top-12 flex justify-center pointer-events-none select-none z-0 overflow-hidden"
           >
-            <div className="font-display-hero text-[140px] sm:text-[200px] md:text-[270px] lg:text-[340px] font-black uppercase tracking-tighter leading-none whitespace-nowrap text-stroke-outline opacity-35 select-none transform -skew-x-6">
-              RUN BEYOND
+            <div className="font-display-hero text-[110px] sm:text-[180px] md:text-[240px] lg:text-[300px] font-black uppercase tracking-tighter leading-none whitespace-nowrap text-stroke-outline opacity-35 select-none transform -skew-x-6">
+              RUN ON SUNDAY
             </div>
           </div>
 
@@ -81,29 +81,29 @@ export default async function HomePage() {
                     }`}
                   >
                     {event.registration_status === 'OPEN'
-                      ? 'OFFICIAL RACE SERIES // REGISTRATION OPEN'
+                      ? 'OFFICIAL 5K FUN RUN // REGISTRATION OPEN'
                       : event.registration_status === 'SOLD_OUT'
-                      ? 'OFFICIAL RACE SERIES // TICKETS SOLD OUT'
-                      : 'OFFICIAL RACE SERIES // REGISTRATION CLOSED'}
+                      ? 'OFFICIAL 5K FUN RUN // TICKETS SOLD OUT'
+                      : 'OFFICIAL 5K FUN RUN // REGISTRATION CLOSED'}
                   </span>
                 </div>
 
                 <div className="mb-2">
-                  <span className="font-heading text-lg sm:text-2xl text-[#b0f032] uppercase tracking-wider font-extrabold block">
-                    {event.name}
+                  <span className="font-heading text-base sm:text-xl text-[#b0f032] uppercase tracking-wider font-extrabold block">
+                    KESAMBEN FEST // KARANG TARUNA KEC. KESAMBEN, KAB. BLITAR
                   </span>
                 </div>
 
                 <h1 className="font-display-hero text-6xl sm:text-7xl lg:text-[88px] uppercase tracking-tight text-white leading-[0.92] font-black mb-4">
-                  RUN BEYOND
+                  RUN ON SUNDAY
                   <br />
                   <span className="text-[#b0f032] drop-shadow-[0_4px_30px_rgba(176,240,50,0.35)]">
-                    LIMITS.
+                    5K FUN RUN.
                   </span>
                 </h1>
 
                 <p className="font-body text-base sm:text-lg text-[#c7c5d3] font-normal leading-relaxed max-w-lg mb-8">
-                  {event.name} — {formatDateIndo(event.event_date)}. {event.tagline || 'Lari Bersama Meraih Batas Tertinggi.'} Step up and define your personal record.
+                  Ajang lari pagi 5K penuh semangat dan kebersamaan persembahan <strong>Kesamben Fest</strong> bersama <strong>Karang Taruna Kecamatan Kesamben, Kabupaten Blitar</strong>. Nikmati rute sejuk dan asri bersama warga dan komunitas lari Blitar Raya.
                 </p>
 
                 {/* Clean High-Contrast Action CTAs */}
@@ -117,7 +117,7 @@ export default async function HomePage() {
                     }`}
                   >
                     {event.registration_status === 'OPEN'
-                      ? 'REGISTER NOW →'
+                      ? 'DAFTAR TIKET 5K →'
                       : event.registration_status === 'SOLD_OUT'
                       ? 'TIKET HABIS (SOLD OUT)'
                       : 'PENDAFTARAN DITUTUP'}
@@ -126,7 +126,7 @@ export default async function HomePage() {
                     href="#route"
                     className="inline-flex items-center gap-2 text-[#e2e1f5] hover:text-[#b0f032] font-heading text-lg uppercase tracking-wider px-6 py-3.5 border border-[#282938] rounded-[2px] hover:border-[#b0f032] transition-colors duration-200 backdrop-blur-sm bg-[#111220]/50"
                   >
-                    EXPLORE ROUTES
+                    LIHAT RUTE 5K
                   </Link>
                 </div>
               </div>
@@ -136,10 +136,10 @@ export default async function HomePage() {
                 {/* Floating Kinetic Speed Accents */}
                 <div className="absolute -top-6 right-16 hidden lg:flex flex-col items-end opacity-80 pointer-events-none">
                   <span className="font-label-caps text-[11px] text-[#b0f032] tracking-widest uppercase font-bold">
-                    TEMPO // 03:28 /KM
+                    FUN RUN // KESAMBEN BLITAR
                   </span>
                   <span className="font-stat-counter text-3xl font-black text-white tracking-tight">
-                    42.195K
+                    5.0 KM
                   </span>
                 </div>
 
@@ -151,7 +151,7 @@ export default async function HomePage() {
                     style={{ background: 'radial-gradient(rgba(4, 4, 30, 0.7) 0%, rgba(4, 4, 30, 0.3) 45%, rgba(0, 0, 0, 0) 75%)' }}
                   />
                   <img
-                    alt={event.name || "Marathon runner sprinting dynamically"}
+                    alt={event.name || "5K Fun Run Kesamben Fest"}
                     className="relative z-10 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_25px_35px_rgba(4,4,94,0.45)]"
                     src={event.banner_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDFe9-BLcTtgmd0pwpPUsWDzvAI-EapoR46nzVvkjEnuZZxLH7A0rtRxsmt0ZOp3uQUmWV5Si8yDPGH7k4sbL_3TpOR1ZMobV2xEXKCTxHn6Nuc5l9I8UWa10NWvZq-SUV0DTfq1Kg5j4sd8kGqZ9B68hbxt7y8H438edRlkrTd7n80n5F_9sz7-IHScTCPPPb6uZEbZqocjfFkzcb3ssTRLslLXJNN0f5fsCOxYKZCIG2wlg6rs0pcLQ"}
                   />
@@ -171,10 +171,10 @@ export default async function HomePage() {
                 </span>
                 <div>
                   <span className="font-heading text-2xl text-white font-bold block leading-tight">
-                    42.195 KM
+                    5.0 KM
                   </span>
                   <span className="font-label-caps text-xs text-[#918f9c] uppercase tracking-wider">
-                    Full Marathon & Halves
+                    Fun Run & Community Walk
                   </span>
                 </div>
               </div>
@@ -185,10 +185,10 @@ export default async function HomePage() {
                 </span>
                 <div>
                   <span className="font-heading text-2xl text-white font-bold block leading-tight">
-                    15,000 RUNNERS
+                    1,000+ RUNNERS
                   </span>
                   <span className="font-label-caps text-xs text-[#918f9c] uppercase tracking-wider">
-                    Global Registered Runners
+                    Warga & Komunitas Blitar
                   </span>
                 </div>
               </div>
@@ -199,10 +199,10 @@ export default async function HomePage() {
                 </span>
                 <div>
                   <span className="font-heading text-2xl text-white font-bold block leading-tight">
-                    IDR 3.5B PRIZE POOL
+                    MEDALI & DOORPRIZE
                   </span>
                   <span className="font-label-caps text-xs text-[#918f9c] uppercase tracking-wider">
-                    Total Championship Purse
+                    Finisher Medal & Hadiah Menarik
                   </span>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default async function HomePage() {
                 </span>
                 <span className="hidden lg:inline text-[#0c0d1b]/40">|</span>
                 <span className="hidden lg:flex items-center gap-3 text-xs font-label-caps tracking-widest text-[#0c0d1b] font-bold">
-                  <span>42.195K</span>•<span>21.10K</span>•<span>10K</span>•<span>5K</span>
+                  <span>5K FUN RUN</span>•<span>KESAMBEN BLITAR</span>•<span>KARANG TARUNA</span>
                 </span>
               </div>
 
@@ -235,12 +235,12 @@ export default async function HomePage() {
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FF2D78] animate-ping" />
                     <span className="font-label-caps text-[10px] text-white uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-[#FF2D78] shadow-[0_0_8px_rgba(255,45,120,0.4)]">
-                      {event.registration_status === 'OPEN' ? 'LIMITED SLOTS' : event.registration_status === 'SOLD_OUT' ? 'SOLD OUT' : 'CLOSED'}
+                      {event.registration_status === 'OPEN' ? 'KUOTA TERBATAS' : event.registration_status === 'SOLD_OUT' ? 'SOLD OUT' : 'CLOSED'}
                     </span>
                   </div>
                   <div className="h-4 w-[1px] bg-[#464651]/50 shrink-0" />
                   <span className="font-label-caps text-[11px] text-[#b0f032] tracking-widest uppercase font-bold hidden sm:inline shrink-0">
-                    GUN TIME {event.event_time ? `(${event.event_time})` : ''}:
+                    FLAG OFF {event.event_time ? `(${event.event_time})` : ''}:
                   </span>
                   <Countdown targetDate={event.event_date} variant="inline" />
                 </div>
@@ -250,24 +250,24 @@ export default async function HomePage() {
         </section>
 
         {/* ========================================================================= */}
-        {/* EDITORIAL SPEED MANIFESTO */}
+        {/* EDITORIAL MANIFESTO / TENTANG EVENT */}
         {/* ========================================================================= */}
         <section className="w-full bg-[#111220] py-20 relative">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <span className="font-label-caps text-xs uppercase text-[#b0f032] tracking-widest font-bold block mb-1">
-                  THE PACEON DOCTRINE // {event.name}
+                  TENTANG KESAMBEN FEST // RUN ON SUNDAY 5K
                 </span>
                 <h2 className="font-headline-xl text-4xl sm:text-6xl uppercase text-white tracking-tight leading-none font-black">
-                  WE RUN FOR <br />
-                  <span className="text-[#bfc2ff]">WHAT COMES NEXT.</span>
+                  LARI PAGI BERSAMA, <br />
+                  <span className="text-[#bfc2ff]">SEHATKAN KESAMBEN.</span>
                 </h2>
               </div>
               <div className="max-w-md">
                 <p className="font-body text-sm sm:text-base text-[#c7c5d3] leading-relaxed">
                   {event.description ||
-                    'Running isn’t merely about velocity. It’s the stubborn ritual of showing up on the pavement before dawn, testing lung capacity against concrete, and crossing the tape alongside peers who share your relentless grit.'}
+                    'Diinisiasi oleh pemuda Karang Taruna Kecamatan Kesamben, Kabupaten Blitar. Run On Sunday 5K bukan sekadar adu kecepatan, melainkan ruang temu kebersamaan untuk mengolahragakan masyarakat, mempererat silaturahmi, dan mempromosikan potensi lokal Blitar.'}
                 </p>
               </div>
             </div>
@@ -277,7 +277,7 @@ export default async function HomePage() {
               <div className="relative group rounded-lg overflow-hidden bg-[#1d1e2d] h-80">
                 <img
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  alt="Solo marathon runner pacing during dawn"
+                  alt="Solo runner pacing during dawn"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXdjMM03siJjLb8lTLVZsBpuLV_p6qNBZRtTgS-DNfGHSuVjk3CSu-3-tGCgp0NVc5ulxSJR36dK_7ulQys1S79F84L3OE9x4zjko_FtgnFpsgKgSv8AYW0FFtnQieEqXGGkTqaH7dtdG7C5o-8KMebtXneOvEBPzLC5x_OWR5LtJvk9BbW5GcKI7Z67S-D3-lXsdjieqYgdLJYAC1kbXekVmsVp0mc12ov01CgUM-"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
@@ -286,7 +286,7 @@ export default async function HomePage() {
                     CHAPTER 01
                   </span>
                   <p className="font-heading text-2xl text-white uppercase font-black">
-                    SOLITARY TEMPO MILES
+                    UDARA SEGAR MINGGU PAGI
                   </p>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export default async function HomePage() {
               <div className="relative group rounded-lg overflow-hidden bg-[#1d1e2d] h-80">
                 <img
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  alt="Packed crowd of marathon runners starting"
+                  alt="Packed crowd of runners starting"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD7o7NCJpU9Z9Qa-EvUXiybVi3r_jEw60eqe0pxbBV7JnMOBQ5Zxr-BhXmxwV3xmwY2Bc_5J0e9Gy5UVYLdXHLC_xdHmI509sVil2RuMhnKl79PlG2QccBOnCMNqM6AWLRfb-A98wWxiwG4fkJujaIiAiiymJNLryiYl5Jiu7SscGJJxkAm__Rr_6rybN7V6CYyJeRfvwVIh-KHkmjwjFTZUwyYmyCr9OpsAAf3wKF"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
@@ -303,7 +303,7 @@ export default async function HomePage() {
                     CHAPTER 02
                   </span>
                   <p className="font-heading text-2xl text-white uppercase font-black">
-                    THE MASS START ENERGY
+                    KEBERSAMAAN WARGA & KOMUNITAS
                   </p>
                 </div>
               </div>
@@ -320,7 +320,7 @@ export default async function HomePage() {
                     CHAPTER 03
                   </span>
                   <p className="font-heading text-2xl text-white uppercase font-black">
-                    THE FINISHER CORONATION
+                    FINISHER & PESTA RAKYAT
                   </p>
                 </div>
               </div>
@@ -334,10 +334,10 @@ export default async function HomePage() {
                 </span>
                 <div>
                   <span className="font-heading text-xl uppercase text-white block leading-tight font-bold">
-                    PRECISION SPLIT SENSORS
+                    RUTE 5K ASRI & SIAGA MARSHAL
                   </span>
                   <span className="font-body text-xs sm:text-sm text-[#c7c5d3]">
-                    RFID mats situated at every 5,000 meters sending live splits to family & coaches.
+                    Pos hidrasi, tim medis, dan relawan Karang Taruna siaga di titik strategis sepanjang rute 5K Kesamben.
                   </span>
                 </div>
               </div>
@@ -354,10 +354,10 @@ export default async function HomePage() {
               </div>
 
               <Link
-                href="#register"
+                href="#route"
                 className="font-label-caps text-xs text-[#b0f032] uppercase font-bold tracking-widest hover:underline flex items-center gap-1"
               >
-                VIEW LIVE APP SPEC →
+                LIHAT DETAIL RUTE 5K →
               </Link>
             </div>
           </div>
@@ -371,10 +371,10 @@ export default async function HomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 border-b border-[#282938] pb-6">
               <div>
                 <h2 className="font-display-hero text-4xl sm:text-6xl uppercase tracking-tight text-white font-black">
-                  UPCOMING <span className="text-[#b0f032]">RACES</span>
+                  KATEGORI <span className="text-[#b0f032]">LARI 5K</span>
                 </h2>
                 <p className="font-body text-sm sm:text-base text-[#c7c5d3] mt-2">
-                  World Athletics certified courses across Jakarta boulevards. {formatDateIndo(event.event_date)} {event.event_time ? `• ${event.event_time}` : ''}.
+                  Lintasan 5 Kilometer ramah pelari melintasi jalanan asri Kecamatan Kesamben, Kabupaten Blitar. {formatDateIndo(event.event_date)} {event.event_time ? `• ${event.event_time}` : ''}.
                 </p>
               </div>
               <div className="flex items-center gap-2 font-label-caps text-xs uppercase tracking-wider text-[#c7c5d3]">
@@ -389,11 +389,11 @@ export default async function HomePage() {
                 />
                 <span>
                   {event.registration_status === 'OPEN'
-                    ? 'REGISTRATIONS OPEN'
+                    ? 'PENDAFTARAN DIBUKA'
                     : event.registration_status === 'SOLD_OUT'
                     ? 'TIKET HABIS (SOLD OUT)'
                     : 'PENDAFTARAN DITUTUP'}{' '}
-                  • OFFICIAL SLOTS
+                  • KESAMBEN FEST 2026
                 </span>
               </div>
             </div>
@@ -445,7 +445,7 @@ export default async function HomePage() {
                           {isPopular && (
                             <div className="absolute top-3 right-3">
                               <span className="font-label-caps text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF2D78] text-white shadow-[0_0_8px_rgba(255,45,120,0.4)]">
-                                MOST POPULAR
+                                PILIHAN POPULER
                               </span>
                             </div>
                           )}
@@ -462,12 +462,12 @@ export default async function HomePage() {
                             {pkg.name}
                           </h3>
                           <p className="font-body text-xs text-[#c7c5d3] mb-4 line-clamp-2">
-                            {pkg.description || 'Paket kategori lomba resmi dengan fasilitas lengkap atlet.'}
+                            {pkg.description || 'Paket pendaftaran Run On Sunday 5K Kesamben Fest dengan fasilitas lengkap peserta.'}
                           </p>
 
                           <div className="pt-3 border-t border-[#282938]">
                             <span className="font-label-caps text-[10px] text-[#918f9c] uppercase block mb-0.5">
-                              ENTRY FEE
+                              BIAYA PENDAFTARAN
                             </span>
                             <span className="font-heading text-2xl text-white font-extrabold text-[#b0f032]">
                               {formatRupiah(pkg.price)}
@@ -485,7 +485,7 @@ export default async function HomePage() {
                               : 'bg-[#282938] text-white hover:bg-[#b0f032] hover:text-[#233600]'
                           }`}
                         >
-                          SELECT {pkg.name.toUpperCase()}
+                          DAFTAR {pkg.name.toUpperCase()}
                         </Link>
                       </div>
                     </div>
@@ -503,13 +503,13 @@ export default async function HomePage() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
-                THE ATHLETE KIT
+                FASILITAS PESERTA // KESAMBEN FEST
               </span>
               <h2 className="font-headline-xl text-4xl sm:text-5xl uppercase text-white tracking-tight font-black">
-                RACE PACK & FINISHER LOOT
+                RACE PACK & FASILITAS PESERTA
               </h2>
               <p className="font-body text-sm sm:text-base text-[#c7c5d3] mt-2">
-                Every registrant receives premium high-performance apparel engineered for maximum breathability under tropical humidity.
+                Setiap peserta resmi berhak mendapatkan perlengkapan lari berkualitas dari panitia Karang Taruna Kesamben Fest.
               </p>
             </div>
 
@@ -519,21 +519,21 @@ export default async function HomePage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
-                      ALL DIVISIONS
+                      SEMUA PESERTA
                     </span>
-                    <span className="font-heading text-lg text-[#918f9c]">01 / 04</span>
+                    <span className="font-heading text-lg text-[#918f9c]">01 / 03</span>
                   </div>
                   <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
-                    PRO-SERIES DRI-FIT SINGLET
+                    JERSEY RESMI RUN ON SUNDAY 5K
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-[#c7c5d3] max-w-sm mb-4">
-                    Ultralight micro-mesh weave with bonded anti-friction seams, reflective 3M Paceon kinetic logos, and ventilated rear panel.
+                    Bahan Dry-Fit premium yang adem, cepat menyerap keringat, dan nyaman digunakan untuk berlari di udara sejuk pagi hari Kesamben.
                   </p>
                 </div>
                 <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
                   <img
                     className="w-full h-full object-cover"
-                    alt="Pro Series Dri-Fit Singlet"
+                    alt="Jersey Resmi Run On Sunday 5K"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGJ40NBOZtYVS6Ax7vOgywO5duj7tCPajU3Al8BW7jiem9fvIBRgUN_87rBJcUg2EF1I-EXTaN02HxnWNAZH0JcLDpX7xxJ80MHQ-cqPdcsDz__jCBmVn0yQW2otmjWlQA_gWPaQlT5vaAIy-DpO9XF3yXi9Lz3NlMD6-YISSm25ihtZoCGwAi5or07QjpELd41l7kTY4AvgDh91g-lE-u7_9AwVm8UiDTKqKicbBl"
                   />
                 </div>
@@ -544,21 +544,21 @@ export default async function HomePage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
-                      MEDAL
+                      MEDALI
                     </span>
-                    <span className="font-heading text-lg text-[#918f9c]">02 / 04</span>
+                    <span className="font-heading text-lg text-[#918f9c]">02 / 03</span>
                   </div>
                   <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
-                    3D DIE-CAST FINISHER MEDAL
+                    MEDALI FINISHER 3D EKSKLUSIF
                   </h3>
                   <p className="font-body text-xs text-[#c7c5d3] mb-4">
-                    Heavy zinc-alloy medallion featuring embossed architectural city landmarks and woven sublimation ribbon.
+                    Medali logam die-cast eksklusif dengan tali lari berdesain khusus sebagai bukti kebanggaan menuntaskan 5K di Kesamben Fest.
                   </p>
                 </div>
                 <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
                   <img
                     className="w-full h-full object-cover"
-                    alt="Die-Cast Finisher Medal"
+                    alt="Medali Finisher 3D Eksklusif"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4iaxQ6c27l2PFqD6LwEb79Mh7ySa54D3UnpJT7qsTg8GyBRQ2jAbeex7dluS5Y7xq8ttRB3pesphCSE1Vy4Jr90MIFpBbQnR0LBE5WwaWXCq6Tyn99yWG2iRDlBLc7E2SuN3NBDMcpQ5FGviqWAHKcL1Q-ZEOy-HaUnxMn03OAgDXeIt4xeIlY8PAQGWZeNpkJrcCVaKhOOnhUEekOtMB_Wx3C1VyqpxOSBEsrQD1"
                   />
                 </div>
@@ -569,21 +569,21 @@ export default async function HomePage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
-                      BIB & GOODIES
+                      BIB & REFRESHMENT
                     </span>
-                    <span className="font-heading text-lg text-[#918f9c]">03 / 04</span>
+                    <span className="font-heading text-lg text-[#918f9c]">03 / 03</span>
                   </div>
                   <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
-                    OFFICIAL BIB & RACE PACK
+                    NOMOR BIB & REFRESHMENT PACK
                   </h3>
                   <p className="font-body text-xs text-[#c7c5d3] mb-4">
-                    Timing chip BIB, gym bag, isotonic gel, electrolyte tubes, and exclusive sponsor gifts.
+                    Nomor dada peserta resmi, totebag race pack, air mineral, minuman isotonik di finish, snack box, serta kupon undian doorprize.
                   </p>
                 </div>
                 <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
                   <img
                     className="w-full h-full object-cover"
-                    alt="Race Pack & Goodies"
+                    alt="Nomor BIB & Refreshment Pack"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVs-Khn5VbiApDI8wLHefbM1D-9t0FayR3N2KaCoxt-TeGkMBJ8Jh-6iVu_vm3J5pshfD7FltKlRC8y9qQom8SqIIGsTR7cPSY4JN6QDDEu3ry0U2z9hMqVLBpWMyo3i4lt9C8wgT0oPwtcldiO8KKczrUF3eF6w34XZiM_CxrvuISBDTVYpyXKNiOQWxm8L6pUc-HalO28YGoiXdpyko_jYhFMy7cYQ2W3Lm6_1Y"
                   />
                 </div>
@@ -598,13 +598,13 @@ export default async function HomePage() {
         <section className="w-full bg-[#0c0d1b] py-14 sm:py-16 relative overflow-hidden border-y border-[#282938]" id="partners">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 mb-8 text-center">
             <span className="font-label-caps text-xs uppercase text-[#b0f032] tracking-widest font-bold block mb-1">
-              GLOBAL ALLIANCE // OFFICIAL PARTNERS
+              KOLABORASI // PENDUKUNG ACARA
             </span>
             <h2 className="font-headline-xl text-2xl sm:text-4xl uppercase text-white tracking-tight font-black mb-2">
-              POWERED BY INDUSTRY LEADERS.
+              DIDUKUNG MITRA & KOMUNITAS LOKAL.
             </h2>
             <p className="font-body text-xs sm:text-sm text-[#c7c5d3] max-w-2xl mx-auto leading-relaxed">
-              World-class athletic brands, timing technology, and clinical hydration fueling 15,000 contenders at PACEON Marathon.
+              Didukung oleh Karang Taruna, Pemerintah Kecamatan Kesamben, komunitas lari Blitar Raya, dan pelaku UMKM lokal untuk menyukseskan Run On Sunday 5K.
             </p>
           </div>
 
@@ -620,20 +620,20 @@ export default async function HomePage() {
             }));
 
             const defaultTrack1 = [
-              { name: 'GARMIN', role: 'Official GPS & Pacing Partner', tag: 'TIMING & TELEMETRY', color: '#b0f032', logo_url: '', website_url: '' },
-              { name: 'MAURTEN', role: 'Official Hydrogel Energy Gel', tag: 'NUTRITION', color: '#ffffff', logo_url: '', website_url: '' },
-              { name: 'POCARI SWEAT', role: 'Official Electrolyte Supplier', tag: 'HYDRATION', color: '#0091FF', logo_url: '', website_url: '' },
-              { name: 'STRAVA', role: 'Official Running Club & Leaderboards', tag: 'COMMUNITY', color: '#FC5200', logo_url: '', website_url: '' },
-              { name: 'OAKLEY', role: 'Official Eyewear & Optics', tag: 'PERFORMANCE GEAR', color: '#b0f032', logo_url: '', website_url: '' },
-              { name: 'SEIKO', role: 'Official Finish Clock & Gun Timer', tag: 'CHRONOMETER', color: '#bfc2ff', logo_url: '', website_url: '' },
+              { name: 'KARANG TARUNA', role: 'Inisiator & Penyelenggara', tag: 'KEC. KESAMBEN', color: '#b0f032', logo_url: '', website_url: '' },
+              { name: 'KECAMATAN KESAMBEN', role: 'Pemerintah Kecamatan Kesamben', tag: 'PEMKAB BLITAR', color: '#38bdf8', logo_url: '', website_url: '' },
+              { name: 'POCARI SWEAT', role: 'Mitra Hidrasi & Elektrolit', tag: 'HYDRATION', color: '#0091FF', logo_url: '', website_url: '' },
+              { name: 'KOMUNITAS RUN BLITAR', role: 'Komunitas Pelari Blitar Raya', tag: 'RUNNING CLUB', color: '#FC5200', logo_url: '', website_url: '' },
+              { name: 'UMKM KESAMBEN', role: 'Bazaar & Kuliner Warga', tag: 'PARTNER UMKM', color: '#ffd000', logo_url: '', website_url: '' },
+              { name: 'POLSEK & KORAMIL', role: 'Pengamanan Jalur Rute', tag: 'KEAMANAN RUTE', color: '#bfc2ff', logo_url: '', website_url: '' },
             ];
 
             const defaultTrack2 = [
-              { name: 'BANK MANDIRI', role: 'Official Presenting Bank', tag: 'TITLE BANKING', color: '#ffd000', logo_url: '', website_url: '' },
-              { name: 'SHOKZ', role: 'Official Sports Audio Partner', tag: 'OPEN-EAR AUDIO', color: '#b0f032', logo_url: '', website_url: '' },
-              { name: 'UNDER ARMOUR', role: 'Official Singlet & Finisher Kit', tag: 'TECHNICAL APPAREL', color: '#ffffff', logo_url: '', website_url: '' },
-              { name: 'COROS', role: 'Official Training Hub Partner', tag: 'RACE ANALYTICS', color: '#FF2D78', logo_url: '', website_url: '' },
-              { name: 'RED BULL', role: '35KM Wall Break Cheer Station', tag: 'ENERGY ZONE', color: '#ff4d4d', logo_url: '', website_url: '' },
+              { name: 'KESAMBEN FEST', role: 'Festival Tahunan Warga', tag: 'FESTIVAL 2026', color: '#b0f032', logo_url: '', website_url: '' },
+              { name: 'PUSKESMAS KESAMBEN', role: 'Tim Medis & Pos P3K Siaga', tag: 'TIM MEDIS', color: '#ff4d4d', logo_url: '', website_url: '' },
+              { name: 'WARGA KESAMBEN', role: 'Dukungan Warga & Pemuda', tag: 'COMMUNITY', color: '#ffffff', logo_url: '', website_url: '' },
+              { name: 'BANK JATIM', role: 'Dukungan Transaksi & Finansial', tag: 'BANKING PARTNER', color: '#ffd000', logo_url: '', website_url: '' },
+              { name: 'DOORPRIZE SPONSOR', role: 'Hadiah Doorprize Menarik', tag: 'DOORPRIZE', color: '#FF2D78', logo_url: '', website_url: '' },
             ];
 
             type PartnerItem = typeof defaultTrack1[0];
@@ -778,23 +778,23 @@ export default async function HomePage() {
               <div className="lg:col-span-5 space-y-6">
                 <div>
                   <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
-                    COURSE PROFILE
+                    PROFIL RUTE 5K
                   </span>
                   <h2 className="font-display-hero text-4xl sm:text-5xl uppercase tracking-tight text-white font-black">
-                    FLAT, FAST, & CERTIFIED.
+                    RUTE ASRI, AMAN & SEGAR.
                   </h2>
                 </div>
 
                 <p className="font-body text-sm text-[#c7c5d3] leading-relaxed">
                   {event.route_info ||
-                    'Lintasan dirancang secara khusus untuk memecahkan rekor personal (*Personal Best*). Melewati ikon ibu kota dari Senayan, Sudirman, Bundaran HI, hingga Monas dengan proteksi jalan steril penuh.'}
+                    'Lintasan 5K dirancang ramah bagi pemula, pemuda, dan keluarga. Melewati jalanan asri dengan pemandangan pedesaan Kecamatan Kesamben, Kabupaten Blitar yang sejuk, aman, dan minim polusi.'}
                 </p>
 
                 <div className="space-y-3 font-body text-xs">
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                     <span className="text-[#c7c5d3]">Start & Finish Arena:</span>
                     <span className="font-bold text-white text-right max-w-[240px]">
-                      {event.event_location || 'Gelora Bung Karno, Senayan, Jakarta'}
+                      {event.event_location || 'Kecamatan Kesamben, Kabupaten Blitar'}
                       {event.event_address ? ` (${event.event_address})` : ''}
                     </span>
                   </div>
@@ -803,12 +803,12 @@ export default async function HomePage() {
                     <span className="font-bold text-white">{event.event_time || '05:30 WIB'}</span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
-                    <span className="text-[#c7c5d3]">Elevasi Maksimum:</span>
-                    <span className="font-bold text-[#b0f032]">18m (Super Flat)</span>
+                    <span className="text-[#c7c5d3]">Karakter Lintasan:</span>
+                    <span className="font-bold text-[#b0f032]">Datar & Nyaman (Flat Course)</span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                     <span className="text-[#c7c5d3]">Pos Hidrasi & Medis:</span>
-                    <span className="font-bold text-white">Setiap 2.5 Kilometer</span>
+                    <span className="font-bold text-white">KM 2.5 & Garis Finish</span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                     <span className="text-[#c7c5d3]">Batas Waktu Pembayaran:</span>
@@ -883,31 +883,31 @@ export default async function HomePage() {
                   <div className="inline-flex items-center gap-2 mb-4 bg-[#b0f032]/10 border border-[#b0f032]/30 px-3 py-1 rounded-[2px] shadow-[0_0_14px_rgba(176,240,50,0.15)]">
                     <span className="w-2 h-2 rounded-full bg-[#b0f032] animate-pulse" />
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold">
-                      RUNNER PORTAL // LIVE STATUS TRACKER
+                      PORTAL PESERTA // CEK STATUS PENDAFTARAN
                     </span>
                   </div>
 
                   <h2 className="font-display-hero text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none font-black mb-4">
-                    CHECK YOUR RACE <br />
-                    <span className="text-[#b0f032]">REGISTRATION & BIB STATUS.</span>
+                    CEK STATUS TIKET & <br />
+                    <span className="text-[#b0f032]">PENDAFTARAN RUN ON SUNDAY 5K.</span>
                   </h2>
 
                   <p className="font-body text-sm sm:text-base text-[#c7c5d3] mb-8 max-w-xl leading-relaxed">
-                    Already registered for PACEON 2026? Track your registration verification, bib assignment, race pack collection slot, and download your official race confirmation e-ticket.
+                    Sudah mendaftar di Run On Sunday 5K Kesamben Fest? Lacak status verifikasi pembayaran panitia, periksa data pendaftaran, dan akses E-Ticket resmi kamu di sini.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-body text-xs text-[#c7c5d3]">
                     <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <CheckCircle2 className="w-5 h-5 text-[#b0f032] shrink-0" />
-                      <span className="font-semibold text-white">Instant Bib & Wave Verification</span>
+                      <span className="font-semibold text-white">Verifikasi Pembayaran Cepat</span>
                     </div>
                     <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <Activity className="w-5 h-5 text-[#b0f032] shrink-0" />
-                      <span className="font-semibold text-white">Race Pack QR Pass</span>
+                      <span className="font-semibold text-white">E-Ticket & QR Race Pack</span>
                     </div>
                     <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <Shield className="w-5 h-5 text-[#b0f032] shrink-0" />
-                      <span className="font-semibold text-white">Medical & Waiver Clearances</span>
+                      <span className="font-semibold text-white">Informasi Resmi Panitia</span>
                     </div>
                   </div>
                 </div>
@@ -919,7 +919,7 @@ export default async function HomePage() {
                       CEK STATUS PESERTA
                     </span>
                     <h3 className="font-heading text-2xl uppercase text-white font-bold">
-                      RUNNER LOOKUP PORTAL
+                      PORTAL CEK STATUS
                     </h3>
                     <p className="font-body text-xs text-[#c7c5d3] mt-1">
                       Masukkan ID Registrasi (REG-2026-XXXX) untuk membuka status dan E-Ticket kamu.
@@ -947,7 +947,7 @@ export default async function HomePage() {
                       className="w-full mt-4 py-3.5 bg-[#b0f032] text-[#233600] font-heading text-lg font-black tracking-wider uppercase rounded-[2px] transition-all duration-150 hover:-translate-y-0.5 shadow-[0_8px_20px_rgba(176,240,50,0.3)] hover:bg-[#b6f638] flex items-center justify-center gap-2"
                       type="submit"
                     >
-                      <span>TRACK REGISTRATION STATUS →</span>
+                      <span>CEK STATUS PENDAFTARAN →</span>
                     </button>
 
                     <p className="font-body text-[11px] text-[#c7c5d3] text-center mt-3">

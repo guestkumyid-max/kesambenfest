@@ -2,24 +2,22 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PACEON PRO SERIES | Official Running Event & Ticketing Portal',
+  title: 'Kesamben Fest 2026 — Run On Sunday 5K | Karang Taruna Kec. Kesamben Blitar',
   description:
-    'Platform pendaftaran tiket resmi PACEON Athletic Endurance Series & Nusantara Marathon. Sistem registrasi presisi, verifikasi pembayaran dinamis, alokasi BIB unik, dan e-ticket atlet digital.',
+    'Portal resmi pendaftaran tiket Run On Sunday 5K — Kesamben Fest 2026. Ajang lari santai Minggu pagi yang diadakan oleh Karang Taruna warga Kecamatan Kesamben, Kabupaten Blitar.',
   keywords: [
-    'PACEON',
-    'Running Event',
-    'Marathon 2026',
-    'Athletic Endurance Series',
-    'Pendaftaran Lari',
-    'BIB Number',
-    '42K',
-    '21K',
-    '10K',
-    '5K',
+    'Kesamben Fest',
+    'Run On Sunday 5K',
+    'Karang Taruna Kesamben',
+    'Lari Blitar',
+    'Fun Run 5K',
+    'Kecamatan Kesamben',
+    'Kabupaten Blitar',
+    'Tiket Lari',
   ],
   openGraph: {
-    title: 'PACEON PRO SERIES — RUN BEYOND LIMITS',
-    description: 'Daftar sekarang untuk perayaan lari terbesar tahun ini. Amankan slot BIB resmi kamu.',
+    title: 'Run On Sunday 5K — Kesamben Fest 2026',
+    description: 'Daftar sekarang untuk ajang lari santai Run On Sunday 5K bersama Karang Taruna warga Kec. Kesamben, Kab. Blitar.',
     images: ['https://lh3.googleusercontent.com/aida-public/AB6AXuDFe9-BLcTtgmd0pwpPUsWDzvAI-EapoR46nzVvkjEnuZZxLH7A0rtRxsmt0ZOp3uQUmWV5Si8yDPGH7k4sbL_3TpOR1ZMobV2xEXKCTxHn6Nuc5l9I8UWa10NWvZq-SUV0DTfq1Kg5j4sd8kGqZ9B68hbxt7y8H438edRlkrTd7n80n5F_9sz7-IHScTCPPPb6uZEbZqocjfFkzcb3ssTRLslLXJNN0f5fsCOxYKZCIG2wlg6rs0pcLQ'],
   },
 };
