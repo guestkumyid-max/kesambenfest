@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-barlow: "Barlow Condensed", sans-serif;
+    --font-space: "Space Grotesk", sans-serif;
+    --background: #111220;
+    --foreground: #e2e1f5;
+    --card: #1d1e2d;
+    --card-foreground: #e2e1f5;
+    --popover: #1d1e2d;
+    --popover-foreground: #e2e1f5;
+    --primary: #bfc2ff;
+    --primary-foreground: #222675;
+    --secondary: #b0f032;
+    --secondary-foreground: #233600;
+    --muted: #191a29;
+    --muted-foreground: #c7c5d3;
+    --accent: #b0f032;
+    --accent-foreground: #233600;
+    --destructive: #ffb4ab;
+    --destructive-foreground: #690005;
+    --border: #282938;
+    --input: #191a29;
+    --ring: #b0f032;
+  }
+
+  body {
+    background-color: #111220;
+    color: #e2e1f5;
+    font-family: var(--font-space), "Space Grotesk", sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading, .font-headline, .font-display {
+    font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+  }
+}
+
+/* Typography Helpers matching PACEON Design System */
+.font-display-hero {
+  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.font-headline-xl {
+  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.font-headline-lg {
+  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.font-headline-md {
+  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.font-label-caps {
+  font-family: var(--font-space), "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.font-metric-tag {
+  font-family: var(--font-space), "Space Grotesk", sans-serif;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.font-stat-counter {
+  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* Athletic Stroke Outline Text (Magazine Style) */
+.text-stroke-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  color: transparent;
+}
+
+@media (min-width: 768px) {
+  .text-stroke-outline {
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Dual Row Marquee Animation */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 45s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 50s linear infinite;
+  will-change: transform;
+}
+
+.group-marquee:hover .animate-marquee-left,
+.group-marquee:hover .animate-marquee-right,
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Sporty Utilities & PACEON Card Styling */
+.sporty-glass {
+  background: rgba(29, 30, 45, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(40, 41, 56, 0.8);
+}
+
+.sporty-card {
+  background: #1d1e2d;
+  border: 1px solid #282938;
+  border-radius: 12px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sporty-card:hover {
+  border-color: rgba(176, 240, 50, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 18px -3px rgba(176, 240, 50, 0.22);
+}
+
+.sporty-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+/* Form Styles for PACEON Theme */
+.form-section-container {
+  background: #1d1e2d;
+  border: 1px solid #282938;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.form-input-field {
+  width: 100%;
+  background: #191a29;
+  border: 1px solid #333443;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #e2e1f5;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input-field:focus {
+  outline: none;
+  border-color: #b0f032;
+  box-shadow: 0 0 0 2px rgba(176, 240, 50, 0.25);
+}
+
+.form-input-field::placeholder {
+  color: #918f9c;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #282938;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333443;
+}

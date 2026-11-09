@@ -1,0 +1,967 @@
+import Link from 'next/link';
+import {
+  Calendar,
+  MapPin,
+  Clock,
+  Award,
+  Users,
+  CheckCircle2,
+  Shield,
+  Zap,
+  Ticket,
+  ChevronRight,
+  ExternalLink,
+  Flame,
+  Activity,
+  ArrowRight,
+  Search,
+  Watch,
+  Droplet,
+  HeartPulse,
+  Sparkles,
+} from 'lucide-react';
+import { Navbar } from '@/components/navbar';
+import { Footer } from '@/components/footer';
+import { Countdown } from '@/components/countdown';
+import { FaqAccordion } from '@/components/faq-accordion';
+import { dataService } from '@/lib/data-service';
+import { formatRupiah, formatDateIndo } from '@/lib/utils';
+
+export default async function HomePage() {
+  const event = await dataService.getEvent();
+  const packages = await dataService.getPackages();
+  const mediaPartners = await dataService.getMediaPartners();
+
+  return (
+    <div className="flex flex-col min-h-screen bg-[#111220] text-[#e2e1f5] overflow-x-hidden selection:bg-[#b0f032] selection:text-[#233600]">
+      <Navbar eventName={event.name} logoUrl={event.logo_url} />
+
+      <main className="w-full pt-20">
+        {/* ========================================================================= */}
+        {/* HERO SECTION - PACEON ATHLETIC EDITORIAL */}
+        {/* ========================================================================= */}
+        <section className="relative w-full overflow-hidden bg-[#0c0d1b]">
+          {/* Athletic Speed Atmospheric Lighting / Gradients */}
+          <div className="absolute -top-32 right-1/4 w-[600px] h-[600px] rounded-full bg-[#b0f032]/10 blur-[160px] pointer-events-none" />
+          <div className="absolute top-1/3 -right-20 w-[550px] h-[550px] rounded-full bg-[#04045e]/50 blur-[150px] pointer-events-none" />
+          <div className="absolute -bottom-10 left-10 w-[500px] h-[350px] rounded-full bg-[#FF2D78]/10 blur-[140px] pointer-events-none" />
+
+          {/* Giant Background Editorial Backdrop Typography */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-12 flex justify-center pointer-events-none select-none z-0 overflow-hidden"
+          >
+            <div className="font-display-hero text-[140px] sm:text-[200px] md:text-[270px] lg:text-[340px] font-black uppercase tracking-tighter leading-none whitespace-nowrap text-stroke-outline opacity-35 select-none transform -skew-x-6">
+              RUN BEYOND
+            </div>
+          </div>
+
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 pt-6 pb-16 relative z-10">
+            {/* Main Hero Stage: Left Content + Overlapping Cutout Runner */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-10 items-center min-h-[580px] lg:min-h-[640px] relative">
+              {/* Left Editorial Content */}
+              <div className="lg:col-span-6 flex flex-col justify-center relative z-20 pt-4 lg:pt-0">
+                <div className="inline-flex items-center gap-2 mb-4 bg-[#1d1e2d] border border-[#282938] px-3 py-1 rounded-[2px] w-fit">
+                  <span
+                    className={`w-2 h-2 rounded-full animate-pulse ${
+                      event.registration_status === 'OPEN'
+                        ? 'bg-[#b0f032]'
+                        : event.registration_status === 'SOLD_OUT'
+                        ? 'bg-[#FF2D78]'
+                        : 'bg-amber-400'
+                    }`}
+                  />
+                  <span
+                    className={`font-label-caps text-[11px] uppercase tracking-widest font-bold ${
+                      event.registration_status === 'OPEN'
+                        ? 'text-[#b0f032]'
+                        : event.registration_status === 'SOLD_OUT'
+                        ? 'text-[#FF2D78]'
+                        : 'text-amber-400'
+                    }`}
+                  >
+                    {event.registration_status === 'OPEN'
+                      ? 'OFFICIAL RACE SERIES // REGISTRATION OPEN'
+                      : event.registration_status === 'SOLD_OUT'
+                      ? 'OFFICIAL RACE SERIES // TICKETS SOLD OUT'
+                      : 'OFFICIAL RACE SERIES // REGISTRATION CLOSED'}
+                  </span>
+                </div>
+
+                <div className="mb-2">
+                  <span className="font-heading text-lg sm:text-2xl text-[#b0f032] uppercase tracking-wider font-extrabold block">
+                    {event.name}
+                  </span>
+                </div>
+
+                <h1 className="font-display-hero text-6xl sm:text-7xl lg:text-[88px] uppercase tracking-tight text-white leading-[0.92] font-black mb-4">
+                  RUN BEYOND
+                  <br />
+                  <span className="text-[#b0f032] drop-shadow-[0_4px_30px_rgba(176,240,50,0.35)]">
+                    LIMITS.
+                  </span>
+                </h1>
+
+                <p className="font-body text-base sm:text-lg text-[#c7c5d3] font-normal leading-relaxed max-w-lg mb-8">
+                  {event.name} — {formatDateIndo(event.event_date)}. {event.tagline || 'Lari Bersama Meraih Batas Tertinggi.'} Step up and define your personal record.
+                </p>
+
+                {/* Clean High-Contrast Action CTAs */}
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href="#races"
+                    className={`inline-flex items-center justify-center gap-2 font-heading text-lg font-black tracking-wider uppercase px-8 py-3.5 rounded-[2px] shadow-[0_8px_28px_rgba(176,240,50,0.35)] hover:-translate-y-0.5 transition-all duration-200 ${
+                      event.registration_status === 'OPEN'
+                        ? 'bg-[#b0f032] text-[#233600] hover:bg-[#b6f638]'
+                        : 'bg-[#282938] text-slate-300 hover:bg-[#333446]'
+                    }`}
+                  >
+                    {event.registration_status === 'OPEN'
+                      ? 'REGISTER NOW →'
+                      : event.registration_status === 'SOLD_OUT'
+                      ? 'TIKET HABIS (SOLD OUT)'
+                      : 'PENDAFTARAN DITUTUP'}
+                  </Link>
+                  <Link
+                    href="#route"
+                    className="inline-flex items-center gap-2 text-[#e2e1f5] hover:text-[#b0f032] font-heading text-lg uppercase tracking-wider px-6 py-3.5 border border-[#282938] rounded-[2px] hover:border-[#b0f032] transition-colors duration-200 backdrop-blur-sm bg-[#111220]/50"
+                  >
+                    EXPLORE ROUTES
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right: Transparent Cutout Isolated Runner Dynamic Overlap */}
+              <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end z-10 mt-2 lg:mt-0">
+                {/* Floating Kinetic Speed Accents */}
+                <div className="absolute -top-6 right-16 hidden lg:flex flex-col items-end opacity-80 pointer-events-none">
+                  <span className="font-label-caps text-[11px] text-[#b0f032] tracking-widest uppercase font-bold">
+                    TEMPO // 03:28 /KM
+                  </span>
+                  <span className="font-stat-counter text-3xl font-black text-white tracking-tight">
+                    42.195K
+                  </span>
+                </div>
+
+                {/* Runner Cutout Container with Smooth Radial Vignette Mask */}
+                <div className="relative w-full max-w-[600px] h-[520px] sm:h-[580px] lg:h-[660px] flex items-end justify-center pointer-events-none select-none">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#b0f032]/15 via-transparent to-transparent rounded-full filter blur-3xl transform scale-105 pointer-events-none" />
+                  <div
+                    className="absolute -bottom-4 left-1/4 w-[340px] h-[45px] pointer-events-none rounded-full blur-[14px] -rotate-3 opacity-90"
+                    style={{ background: 'radial-gradient(rgba(4, 4, 30, 0.7) 0%, rgba(4, 4, 30, 0.3) 45%, rgba(0, 0, 0, 0) 75%)' }}
+                  />
+                  <img
+                    alt={event.name || "Marathon runner sprinting dynamically"}
+                    className="relative z-10 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_25px_35px_rgba(4,4,94,0.45)]"
+                    src={event.banner_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDFe9-BLcTtgmd0pwpPUsWDzvAI-EapoR46nzVvkjEnuZZxLH7A0rtRxsmt0ZOp3uQUmWV5Si8yDPGH7k4sbL_3TpOR1ZMobV2xEXKCTxHn6Nuc5l9I8UWa10NWvZq-SUV0DTfq1Kg5j4sd8kGqZ9B68hbxt7y8H438edRlkrTd7n80n5F_9sz7-IHScTCPPPb6uZEbZqocjfFkzcb3ssTRLslLXJNN0f5fsCOxYKZCIG2wlg6rs0pcLQ"}
+                  />
+                  <div
+                    className="absolute bottom-0 inset-x-0 h-10 pointer-events-none z-20"
+                    style={{ background: 'linear-gradient(to top, rgba(12, 13, 27, 0.8) 0%, rgba(12, 13, 27, 0) 100%)' }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Minimal 3 Clean Stats Floating Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-[#282938]/60 pt-6 relative z-20 mt-6">
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-[#1d1e2d]/60 border border-[#282938] backdrop-blur-md">
+                <span className="w-10 h-10 rounded-sm bg-[#b0f032]/10 border border-[#b0f032]/30 flex items-center justify-center text-[#b0f032]">
+                  <Activity className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="font-heading text-2xl text-white font-bold block leading-tight">
+                    42.195 KM
+                  </span>
+                  <span className="font-label-caps text-xs text-[#918f9c] uppercase tracking-wider">
+                    Full Marathon & Halves
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-[#1d1e2d]/60 border border-[#282938] backdrop-blur-md">
+                <span className="w-10 h-10 rounded-sm bg-[#b0f032]/10 border border-[#b0f032]/30 flex items-center justify-center text-[#b0f032]">
+                  <Users className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="font-heading text-2xl text-white font-bold block leading-tight">
+                    15,000 RUNNERS
+                  </span>
+                  <span className="font-label-caps text-xs text-[#918f9c] uppercase tracking-wider">
+                    Global Registered Runners
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-[#1d1e2d]/60 border border-[#282938] backdrop-blur-md">
+                <span className="w-10 h-10 rounded-sm bg-[#b0f032]/10 border border-[#b0f032]/30 flex items-center justify-center text-[#b0f032]">
+                  <Award className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="font-heading text-2xl text-white font-bold block leading-tight">
+                    IDR 3.5B PRIZE POOL
+                  </span>
+                  <span className="font-label-caps text-xs text-[#918f9c] uppercase tracking-wider">
+                    Total Championship Purse
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* LIVE COUNTDOWN TICKER STRIP */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#b0f032] text-[#233600] py-2 relative overflow-hidden select-none">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-1">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-1">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 font-heading text-lg sm:text-xl uppercase tracking-wider font-extrabold text-[#233600]">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#0c0d1b] animate-pulse" />
+                  <span>OFFICIAL RACE DAY</span>
+                </div>
+                <span className="text-[#0c0d1b] font-black text-xs sm:text-sm bg-[#0c0d1b]/15 px-3 py-0.5 rounded-full">
+                  {formatDateIndo(event.event_date)} {event.event_time ? `• ${event.event_time}` : ''}
+                </span>
+                <span className="hidden lg:inline text-[#0c0d1b]/40">|</span>
+                <span className="hidden lg:flex items-center gap-3 text-xs font-label-caps tracking-widest text-[#0c0d1b] font-bold">
+                  <span>42.195K</span>•<span>21.10K</span>•<span>10K</span>•<span>5K</span>
+                </span>
+              </div>
+
+              <div className="flex items-center justify-center gap-2">
+                <div className="flex items-center gap-2.5 sm:gap-3 bg-[#0c0d1b] text-[#e2e1f5] px-4 sm:px-5 py-2 rounded-full shadow-xl border border-[#282938]">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF2D78] animate-ping" />
+                    <span className="font-label-caps text-[10px] text-white uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-[#FF2D78] shadow-[0_0_8px_rgba(255,45,120,0.4)]">
+                      {event.registration_status === 'OPEN' ? 'LIMITED SLOTS' : event.registration_status === 'SOLD_OUT' ? 'SOLD OUT' : 'CLOSED'}
+                    </span>
+                  </div>
+                  <div className="h-4 w-[1px] bg-[#464651]/50 shrink-0" />
+                  <span className="font-label-caps text-[11px] text-[#b0f032] tracking-widest uppercase font-bold hidden sm:inline shrink-0">
+                    GUN TIME {event.event_time ? `(${event.event_time})` : ''}:
+                  </span>
+                  <Countdown targetDate={event.event_date} variant="inline" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* EDITORIAL SPEED MANIFESTO */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#111220] py-20 relative">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <span className="font-label-caps text-xs uppercase text-[#b0f032] tracking-widest font-bold block mb-1">
+                  THE PACEON DOCTRINE // {event.name}
+                </span>
+                <h2 className="font-headline-xl text-4xl sm:text-6xl uppercase text-white tracking-tight leading-none font-black">
+                  WE RUN FOR <br />
+                  <span className="text-[#bfc2ff]">WHAT COMES NEXT.</span>
+                </h2>
+              </div>
+              <div className="max-w-md">
+                <p className="font-body text-sm sm:text-base text-[#c7c5d3] leading-relaxed">
+                  {event.description ||
+                    'Running isn’t merely about velocity. It’s the stubborn ritual of showing up on the pavement before dawn, testing lung capacity against concrete, and crossing the tape alongside peers who share your relentless grit.'}
+                </p>
+              </div>
+            </div>
+
+            {/* Athletic Photo Strip */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="relative group rounded-lg overflow-hidden bg-[#1d1e2d] h-80">
+                <img
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  alt="Solo marathon runner pacing during dawn"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXdjMM03siJjLb8lTLVZsBpuLV_p6qNBZRtTgS-DNfGHSuVjk3CSu-3-tGCgp0NVc5ulxSJR36dK_7ulQys1S79F84L3OE9x4zjko_FtgnFpsgKgSv8AYW0FFtnQieEqXGGkTqaH7dtdG7C5o-8KMebtXneOvEBPzLC5x_OWR5LtJvk9BbW5GcKI7Z67S-D3-lXsdjieqYgdLJYAC1kbXekVmsVp0mc12ov01CgUM-"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest">
+                    CHAPTER 01
+                  </span>
+                  <p className="font-heading text-2xl text-white uppercase font-black">
+                    SOLITARY TEMPO MILES
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative group rounded-lg overflow-hidden bg-[#1d1e2d] h-80">
+                <img
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  alt="Packed crowd of marathon runners starting"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD7o7NCJpU9Z9Qa-EvUXiybVi3r_jEw60eqe0pxbBV7JnMOBQ5Zxr-BhXmxwV3xmwY2Bc_5J0e9Gy5UVYLdXHLC_xdHmI509sVil2RuMhnKl79PlG2QccBOnCMNqM6AWLRfb-A98wWxiwG4fkJujaIiAiiymJNLryiYl5Jiu7SscGJJxkAm__Rr_6rybN7V6CYyJeRfvwVIh-KHkmjwjFTZUwyYmyCr9OpsAAf3wKF"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest">
+                    CHAPTER 02
+                  </span>
+                  <p className="font-heading text-2xl text-white uppercase font-black">
+                    THE MASS START ENERGY
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative group rounded-lg overflow-hidden bg-[#1d1e2d] h-80">
+                <img
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  alt="Triumphant runners cheering with finisher medals"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm3eUOtyhnc0Px9HFxQCfCcRD05Lc8glCnSEnpXhMwP9N-VbwbkqO_f_r5Q5XKx2YXjhOSUtMl7_x9XM8XQ-mrngPyeM0VsJDa7fHHmPLQARfo7QhXkMUvDrA37tfwvn2L5ujc5n2lV5Q1fHtiEc66sav2jnbVcIhKTr_DOc5l2S8U7EJEsvxoOF3lFZAK5mKUa-abkPJOIQ5WA-HZUjcCq2KNKpCk9xvlfsoOlfKj"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest">
+                    CHAPTER 03
+                  </span>
+                  <p className="font-heading text-2xl text-white uppercase font-black">
+                    THE FINISHER CORONATION
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Mini Sparkline Telemetry Bar */}
+            <div className="w-full bg-[#191a29] p-5 sm:p-6 rounded-xl border border-[#282938] flex flex-wrap items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <span className="w-10 h-10 rounded-sm bg-[#b0f032]/10 border border-[#b0f032]/30 flex items-center justify-center text-[#b0f032]">
+                  <Activity className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="font-heading text-xl uppercase text-white block leading-tight font-bold">
+                    PRECISION SPLIT SENSORS
+                  </span>
+                  <span className="font-body text-xs sm:text-sm text-[#c7c5d3]">
+                    RFID mats situated at every 5,000 meters sending live splits to family & coaches.
+                  </span>
+                </div>
+              </div>
+
+              {/* Inline SVG Sparkline */}
+              <div className="w-48 sm:w-64 h-10 flex items-center">
+                <svg className="w-full h-full text-[#b0f032] stroke-current fill-none stroke-[2]" viewBox="0 0 240 40">
+                  <path d="M0,35 Q30,30 60,25 T120,15 T180,10 T240,2" />
+                  <circle cx="60" cy="25" fill="currentColor" r="3" />
+                  <circle cx="120" cy="15" fill="currentColor" r="3" />
+                  <circle cx="180" cy="10" fill="currentColor" r="3" />
+                  <circle cx="240" cy="2" fill="#ffffff" r="4" />
+                </svg>
+              </div>
+
+              <Link
+                href="#register"
+                className="font-label-caps text-xs text-[#b0f032] uppercase font-bold tracking-widest hover:underline flex items-center gap-1"
+              >
+                VIEW LIVE APP SPEC →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* FEATURED RACE TIERS (UPCOMING RACES) */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#0c0d1b] py-20" id="races">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 border-b border-[#282938] pb-6">
+              <div>
+                <h2 className="font-display-hero text-4xl sm:text-6xl uppercase tracking-tight text-white font-black">
+                  UPCOMING <span className="text-[#b0f032]">RACES</span>
+                </h2>
+                <p className="font-body text-sm sm:text-base text-[#c7c5d3] mt-2">
+                  World Athletics certified courses across Jakarta boulevards. {formatDateIndo(event.event_date)} {event.event_time ? `• ${event.event_time}` : ''}.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 font-label-caps text-xs uppercase tracking-wider text-[#c7c5d3]">
+                <span
+                  className={`w-2 h-2 rounded-full animate-pulse ${
+                    event.registration_status === 'OPEN'
+                      ? 'bg-[#b0f032]'
+                      : event.registration_status === 'SOLD_OUT'
+                      ? 'bg-[#FF2D78]'
+                      : 'bg-amber-400'
+                  }`}
+                />
+                <span>
+                  {event.registration_status === 'OPEN'
+                    ? 'REGISTRATIONS OPEN'
+                    : event.registration_status === 'SOLD_OUT'
+                    ? 'TIKET HABIS (SOLD OUT)'
+                    : 'PENDAFTARAN DITUTUP'}{' '}
+                  • OFFICIAL SLOTS
+                </span>
+              </div>
+            </div>
+
+            {/* Dynamic Packages Grid from Supabase Database */}
+            {packages.length === 0 ? (
+              <div className="p-12 text-center border-2 border-dashed border-[#282938] rounded-xl bg-[#1d1e2d]/50 max-w-xl mx-auto space-y-4">
+                <div className="w-12 h-12 rounded-[2px] bg-[#282938] text-[#b0f032] flex items-center justify-center mx-auto">
+                  <Ticket className="w-6 h-6" />
+                </div>
+                <h3 className="font-heading text-xl text-white uppercase font-bold">
+                  Belum Ada Kategori Tiket
+                </h3>
+                <p className="text-xs text-[#c7c5d3]">
+                  Kategori tiket lari dapat ditambahkan melalui panel admin di menu Manajemen Paket atau melalui Supabase.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/admin/packages"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-heading font-black text-xs uppercase tracking-wider rounded-[2px]"
+                  >
+                    Buka Manajemen Paket
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {packages.map((pkg, idx) => {
+                  const isPopular = pkg.participant_count === 2 || idx === 1;
+                  return (
+                    <div
+                      key={pkg.id}
+                      className={`bg-[#1d1e2d] rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 shadow-lg border ${
+                        isPopular ? 'border-[#FF2D78]/50 shadow-[0_0_20px_rgba(255,45,120,0.15)]' : 'border-[#282938]'
+                      }`}
+                    >
+                      <div>
+                        <div className="relative h-52 overflow-hidden bg-[#282938]">
+                          <img
+                            alt={pkg.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src={
+                              pkg.thumbnail_url ||
+                              'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800'
+                            }
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#1d1e2d] via-transparent to-transparent" />
+
+                          {isPopular && (
+                            <div className="absolute top-3 right-3">
+                              <span className="font-label-caps text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF2D78] text-white shadow-[0_0_8px_rgba(255,45,120,0.4)]">
+                                MOST POPULAR
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="absolute bottom-3 left-3">
+                            <span className="font-label-caps text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#0c0d1b]/90 text-[#b0f032] border border-[#282938]">
+                              {pkg.participant_count} PESERTA • MIN {pkg.min_age} TAHUN
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="p-5">
+                          <h3 className="font-heading text-2xl text-white uppercase font-bold mb-1">
+                            {pkg.name}
+                          </h3>
+                          <p className="font-body text-xs text-[#c7c5d3] mb-4 line-clamp-2">
+                            {pkg.description || 'Paket kategori lomba resmi dengan fasilitas lengkap atlet.'}
+                          </p>
+
+                          <div className="pt-3 border-t border-[#282938]">
+                            <span className="font-label-caps text-[10px] text-[#918f9c] uppercase block mb-0.5">
+                              ENTRY FEE
+                            </span>
+                            <span className="font-heading text-2xl text-white font-extrabold text-[#b0f032]">
+                              {formatRupiah(pkg.price)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-5 pt-0">
+                        <Link
+                          href={`/register/${pkg.id}`}
+                          className={`w-full py-2.5 font-heading text-base uppercase text-center rounded-[2px] block font-black transition-all ${
+                            isPopular
+                              ? 'bg-[#b0f032] text-[#233600] hover:bg-[#b6f638] shadow-[0_4px_16px_rgba(176,240,50,0.25)]'
+                              : 'bg-[#282938] text-white hover:bg-[#b0f032] hover:text-[#233600]'
+                          }`}
+                        >
+                          SELECT {pkg.name.toUpperCase()}
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* ATHLETE KIT & FINISHER GEAR SHOWCASE */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#111220] py-20" id="loot">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
+                THE ATHLETE KIT
+              </span>
+              <h2 className="font-headline-xl text-4xl sm:text-5xl uppercase text-white tracking-tight font-black">
+                RACE PACK & FINISHER LOOT
+              </h2>
+              <p className="font-body text-sm sm:text-base text-[#c7c5d3] mt-2">
+                Every registrant receives premium high-performance apparel engineered for maximum breathability under tropical humidity.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {/* Gear 1: Official Race Singlet */}
+              <div className="md:col-span-2 bg-[#1d1e2d] rounded-xl overflow-hidden p-6 relative flex flex-col justify-between border border-[#282938]">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
+                      ALL DIVISIONS
+                    </span>
+                    <span className="font-heading text-lg text-[#918f9c]">01 / 04</span>
+                  </div>
+                  <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
+                    PRO-SERIES DRI-FIT SINGLET
+                  </h3>
+                  <p className="font-body text-xs sm:text-sm text-[#c7c5d3] max-w-sm mb-4">
+                    Ultralight micro-mesh weave with bonded anti-friction seams, reflective 3M Paceon kinetic logos, and ventilated rear panel.
+                  </p>
+                </div>
+                <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
+                  <img
+                    className="w-full h-full object-cover"
+                    alt="Pro Series Dri-Fit Singlet"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGJ40NBOZtYVS6Ax7vOgywO5duj7tCPajU3Al8BW7jiem9fvIBRgUN_87rBJcUg2EF1I-EXTaN02HxnWNAZH0JcLDpX7xxJ80MHQ-cqPdcsDz__jCBmVn0yQW2otmjWlQA_gWPaQlT5vaAIy-DpO9XF3yXi9Lz3NlMD6-YISSm25ihtZoCGwAi5or07QjpELd41l7kTY4AvgDh91g-lE-u7_9AwVm8UiDTKqKicbBl"
+                  />
+                </div>
+              </div>
+
+              {/* Gear 2: Finisher Medal */}
+              <div className="bg-[#1d1e2d] rounded-xl overflow-hidden p-6 flex flex-col justify-between border border-[#282938]">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
+                      MEDAL
+                    </span>
+                    <span className="font-heading text-lg text-[#918f9c]">02 / 04</span>
+                  </div>
+                  <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
+                    3D DIE-CAST FINISHER MEDAL
+                  </h3>
+                  <p className="font-body text-xs text-[#c7c5d3] mb-4">
+                    Heavy zinc-alloy medallion featuring embossed architectural city landmarks and woven sublimation ribbon.
+                  </p>
+                </div>
+                <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
+                  <img
+                    className="w-full h-full object-cover"
+                    alt="Die-Cast Finisher Medal"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4iaxQ6c27l2PFqD6LwEb79Mh7ySa54D3UnpJT7qsTg8GyBRQ2jAbeex7dluS5Y7xq8ttRB3pesphCSE1Vy4Jr90MIFpBbQnR0LBE5WwaWXCq6Tyn99yWG2iRDlBLc7E2SuN3NBDMcpQ5FGviqWAHKcL1Q-ZEOy-HaUnxMn03OAgDXeIt4xeIlY8PAQGWZeNpkJrcCVaKhOOnhUEekOtMB_Wx3C1VyqpxOSBEsrQD1"
+                  />
+                </div>
+              </div>
+
+              {/* Gear 3: Finisher Tee & Goodies */}
+              <div className="bg-[#1d1e2d] rounded-xl overflow-hidden p-6 flex flex-col justify-between border border-[#282938]">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
+                      BIB & GOODIES
+                    </span>
+                    <span className="font-heading text-lg text-[#918f9c]">03 / 04</span>
+                  </div>
+                  <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
+                    OFFICIAL BIB & RACE PACK
+                  </h3>
+                  <p className="font-body text-xs text-[#c7c5d3] mb-4">
+                    Timing chip BIB, gym bag, isotonic gel, electrolyte tubes, and exclusive sponsor gifts.
+                  </p>
+                </div>
+                <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
+                  <img
+                    className="w-full h-full object-cover"
+                    alt="Race Pack & Goodies"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVs-Khn5VbiApDI8wLHefbM1D-9t0FayR3N2KaCoxt-TeGkMBJ8Jh-6iVu_vm3J5pshfD7FltKlRC8y9qQom8SqIIGsTR7cPSY4JN6QDDEu3ry0U2z9hMqVLBpWMyo3i4lt9C8wgT0oPwtcldiO8KKczrUF3eF6w34XZiM_CxrvuISBDTVYpyXKNiOQWxm8L6pUc-HalO28YGoiXdpyko_jYhFMy7cYQ2W3Lm6_1Y"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* OFFICIAL PARTNERS & SPONSORS (INFINITE MARQUEE TICKER) */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#0c0d1b] py-14 sm:py-16 relative overflow-hidden border-y border-[#282938]" id="partners">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 mb-8 text-center">
+            <span className="font-label-caps text-xs uppercase text-[#b0f032] tracking-widest font-bold block mb-1">
+              GLOBAL ALLIANCE // OFFICIAL PARTNERS
+            </span>
+            <h2 className="font-headline-xl text-2xl sm:text-4xl uppercase text-white tracking-tight font-black mb-2">
+              POWERED BY INDUSTRY LEADERS.
+            </h2>
+            <p className="font-body text-xs sm:text-sm text-[#c7c5d3] max-w-2xl mx-auto leading-relaxed">
+              World-class athletic brands, timing technology, and clinical hydration fueling 15,000 contenders at PACEON Marathon.
+            </p>
+          </div>
+
+          {/* Sponsors & Partners Showcase */}
+          {(() => {
+            const customPartners = (mediaPartners || []).map(p => ({
+              name: p.name,
+              role: p.type === 'SPONSOR' ? 'Official Sponsor' : p.type === 'MEDIA_PARTNER' ? 'Media Partner' : 'Community Partner',
+              tag: p.type === 'SPONSOR' ? 'OFFICIAL SPONSOR' : p.type === 'MEDIA_PARTNER' ? 'MEDIA PARTNER' : 'COMMUNITY PARTNER',
+              color: p.type === 'SPONSOR' ? '#b0f032' : p.type === 'MEDIA_PARTNER' ? '#38bdf8' : '#ffd000',
+              logo_url: p.logo_url || '',
+              website_url: p.website_url || '',
+            }));
+
+            const defaultTrack1 = [
+              { name: 'GARMIN', role: 'Official GPS & Pacing Partner', tag: 'TIMING & TELEMETRY', color: '#b0f032', logo_url: '', website_url: '' },
+              { name: 'MAURTEN', role: 'Official Hydrogel Energy Gel', tag: 'NUTRITION', color: '#ffffff', logo_url: '', website_url: '' },
+              { name: 'POCARI SWEAT', role: 'Official Electrolyte Supplier', tag: 'HYDRATION', color: '#0091FF', logo_url: '', website_url: '' },
+              { name: 'STRAVA', role: 'Official Running Club & Leaderboards', tag: 'COMMUNITY', color: '#FC5200', logo_url: '', website_url: '' },
+              { name: 'OAKLEY', role: 'Official Eyewear & Optics', tag: 'PERFORMANCE GEAR', color: '#b0f032', logo_url: '', website_url: '' },
+              { name: 'SEIKO', role: 'Official Finish Clock & Gun Timer', tag: 'CHRONOMETER', color: '#bfc2ff', logo_url: '', website_url: '' },
+            ];
+
+            const defaultTrack2 = [
+              { name: 'BANK MANDIRI', role: 'Official Presenting Bank', tag: 'TITLE BANKING', color: '#ffd000', logo_url: '', website_url: '' },
+              { name: 'SHOKZ', role: 'Official Sports Audio Partner', tag: 'OPEN-EAR AUDIO', color: '#b0f032', logo_url: '', website_url: '' },
+              { name: 'UNDER ARMOUR', role: 'Official Singlet & Finisher Kit', tag: 'TECHNICAL APPAREL', color: '#ffffff', logo_url: '', website_url: '' },
+              { name: 'COROS', role: 'Official Training Hub Partner', tag: 'RACE ANALYTICS', color: '#FF2D78', logo_url: '', website_url: '' },
+              { name: 'RED BULL', role: '35KM Wall Break Cheer Station', tag: 'ENERGY ZONE', color: '#ff4d4d', logo_url: '', website_url: '' },
+            ];
+
+            type PartnerItem = typeof defaultTrack1[0];
+
+            const renderCard = (brand: PartnerItem, key: string | number, isTicker = false) => {
+              const cardContent = (
+                <div
+                  className={`group relative bg-[#181928] border border-[#282938] hover:border-[#b0f032] rounded-xl p-3 sm:p-3.5 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.8),0_0_16px_-4px_rgba(176,240,50,0.2)] ${
+                    isTicker ? 'w-48 sm:w-52 shrink-0' : 'w-48 sm:w-52'
+                  }`}
+                >
+                  {/* Top Header: Tag Badge & Optional Visit Link */}
+                  <div className="flex items-center justify-between gap-1.5 mb-2">
+                    <span
+                      className="font-label-caps text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border truncate"
+                      style={{
+                        color: brand.color,
+                        backgroundColor: `${brand.color}15`,
+                        borderColor: `${brand.color}35`,
+                      }}
+                    >
+                      {brand.tag}
+                    </span>
+                    {brand.website_url && (
+                      <span className="inline-flex items-center gap-0.5 text-[10px] text-[#c7c5d3] group-hover:text-[#b0f032] transition-colors font-medium shrink-0">
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Logo Canvas: White background blends standard sponsor assets seamlessly */}
+                  {brand.logo_url ? (
+                    <div className="w-full h-16 sm:h-18 bg-white rounded-lg p-2 flex items-center justify-center my-0.5 shadow-sm group-hover:shadow-md transition-shadow">
+                      <img
+                        src={brand.logo_url}
+                        alt={brand.name}
+                        className="max-h-12 sm:max-h-14 max-w-[90%] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full h-16 sm:h-18 bg-[#0f101d] rounded-lg border border-[#282938]/80 flex items-center justify-center p-2 my-0.5">
+                      <span className="font-heading text-base sm:text-lg uppercase tracking-wider font-black text-white text-center px-1 truncate">
+                        {brand.name}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Bottom: Brand Name & Role */}
+                  <div className="pt-2 border-t border-[#282938]/60 mt-1.5">
+                    <h4 className="font-heading text-xs sm:text-sm uppercase tracking-wider text-white font-black truncate group-hover:text-[#b0f032] transition-colors">
+                      {brand.name}
+                    </h4>
+                    <span className="font-metric-tag text-[10px] text-[#c7c5d3] truncate block mt-0.5">
+                      {brand.role}
+                    </span>
+                  </div>
+                </div>
+              );
+
+              if (brand.website_url) {
+                return (
+                  <a
+                    key={key}
+                    href={brand.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`block ${isTicker ? 'shrink-0' : ''}`}
+                  >
+                    {cardContent}
+                  </a>
+                );
+              }
+              return (
+                <div key={key} className={isTicker ? 'shrink-0' : ''}>
+                  {cardContent}
+                </div>
+              );
+            };
+
+            // If sponsors are few (1 to 5 sponsors), display them statically and centered (no moving marquee)
+            if (customPartners.length > 0 && customPartners.length <= 5) {
+              return (
+                <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+                  <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-2">
+                    {customPartners.map((brand, i) => renderCard(brand, `static-${i}`, false))}
+                  </div>
+                </div>
+              );
+            }
+
+            // If sponsors > 5 or showing default partners, use dual-row moving marquee ticker
+            const generateSeamlessTrack = (items: PartnerItem[], minLength = 16): PartnerItem[] => {
+              if (items.length === 0) return [];
+              const result: PartnerItem[] = [];
+              while (result.length < minLength) {
+                result.push(...items);
+              }
+              return result;
+            };
+
+            const sourceTrack1 = customPartners.length > 0 ? customPartners : defaultTrack1;
+            const sourceTrack2 = customPartners.length > 0 ? [...customPartners].reverse() : defaultTrack2;
+
+            const track1Items = generateSeamlessTrack(sourceTrack1, 16);
+            const track2Items = generateSeamlessTrack(sourceTrack2, 16);
+
+            return (
+              <div className="relative w-full overflow-hidden select-none py-1">
+                <div className="absolute left-0 inset-y-0 w-24 sm:w-44 bg-gradient-to-r from-[#0c0d1b] via-[#0c0d1b]/90 to-transparent z-20 pointer-events-none" />
+                <div className="absolute right-0 inset-y-0 w-24 sm:w-44 bg-gradient-to-l from-[#0c0d1b] via-[#0c0d1b]/90 to-transparent z-20 pointer-events-none" />
+
+                {/* Track 1: Moving Left (Twin containers create mathematically flawless 100% loop) */}
+                <div className="group-marquee flex overflow-hidden mb-3.5 sm:mb-4 select-none">
+                  <div className="animate-marquee-left flex items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4 shrink-0">
+                    {track1Items.map((brand, i) => renderCard(brand, `t1-a-${i}`, true))}
+                  </div>
+                  <div className="animate-marquee-left flex items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4 shrink-0" aria-hidden="true">
+                    {track1Items.map((brand, i) => renderCard(brand, `t1-b-${i}`, true))}
+                  </div>
+                </div>
+
+                {/* Track 2: Moving Right (Twin containers create mathematically flawless 100% loop) */}
+                <div className="group-marquee flex overflow-hidden select-none">
+                  <div className="animate-marquee-right flex items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4 shrink-0">
+                    {track2Items.map((brand, i) => renderCard(brand, `t2-a-${i}`, true))}
+                  </div>
+                  <div className="animate-marquee-right flex items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4 shrink-0" aria-hidden="true">
+                    {track2Items.map((brand, i) => renderCard(brand, `t2-b-${i}`, true))}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+        </section>
+
+        {/* ========================================================================= */}
+        {/* ROUTE MAPS, ELEVATION, & FAQS */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#111220] py-20" id="route">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
+                    COURSE PROFILE
+                  </span>
+                  <h2 className="font-display-hero text-4xl sm:text-5xl uppercase tracking-tight text-white font-black">
+                    FLAT, FAST, & CERTIFIED.
+                  </h2>
+                </div>
+
+                <p className="font-body text-sm text-[#c7c5d3] leading-relaxed">
+                  {event.route_info ||
+                    'Lintasan dirancang secara khusus untuk memecahkan rekor personal (*Personal Best*). Melewati ikon ibu kota dari Senayan, Sudirman, Bundaran HI, hingga Monas dengan proteksi jalan steril penuh.'}
+                </p>
+
+                <div className="space-y-3 font-body text-xs">
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                    <span className="text-[#c7c5d3]">Start & Finish Arena:</span>
+                    <span className="font-bold text-white text-right max-w-[240px]">
+                      {event.event_location || 'Gelora Bung Karno, Senayan, Jakarta'}
+                      {event.event_address ? ` (${event.event_address})` : ''}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                    <span className="text-[#c7c5d3]">Waktu Start (Gun Time):</span>
+                    <span className="font-bold text-white">{event.event_time || '05:30 WIB'}</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                    <span className="text-[#c7c5d3]">Elevasi Maksimum:</span>
+                    <span className="font-bold text-[#b0f032]">18m (Super Flat)</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                    <span className="text-[#c7c5d3]">Pos Hidrasi & Medis:</span>
+                    <span className="font-bold text-white">Setiap 2.5 Kilometer</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                    <span className="text-[#c7c5d3]">Batas Waktu Pembayaran:</span>
+                    <span className="font-bold text-[#b0f032]">{event.payment_expiry_hours || 24} Jam</span>
+                  </div>
+                </div>
+
+                {event.regulations && (
+                  <div className="p-4 rounded-xl bg-[#1d1e2d] border border-[#282938] space-y-1.5">
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-wider font-bold block">
+                      PERATURAN RESMI LOMBA
+                    </span>
+                    <p className="text-xs text-[#c7c5d3] whitespace-pre-line leading-relaxed max-h-48 overflow-y-auto pr-1">
+                      {event.regulations}
+                    </p>
+                  </div>
+                )}
+
+                <div className="pt-2">
+                  <a
+                    href={event.maps_url || 'https://maps.google.com'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#1d1e2d] border border-[#282938] hover:border-[#b0f032] text-xs font-bold text-white uppercase tracking-wider transition-colors"
+                  >
+                    <MapPin className="w-4 h-4 text-[#b0f032]" />
+                    Buka Panduan Lokasi di Google Maps
+                  </a>
+                </div>
+              </div>
+
+              {/* FAQ Accordion */}
+              <div className="lg:col-span-7" id="faq">
+                <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  <div>
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
+                      PERTANYAAN UMUM
+                    </span>
+                    <h3 className="font-heading text-3xl uppercase text-white font-bold">
+                      FAQ & PANDUAN PELARI
+                    </h3>
+                  </div>
+                  {event.whatsapp_number && (
+                    <a
+                      href={`https://wa.me/${event.whatsapp_number}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-[#b0f032] hover:underline font-bold font-label-caps uppercase flex items-center gap-1"
+                    >
+                      Bantuan WhatsApp Panitia →
+                    </a>
+                  )}
+                </div>
+
+                <FaqAccordion items={event.faq} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================================= */}
+        {/* HIGH IMPACT REGISTRATION HERO CTA & RUNNER LOOKUP PORTAL */}
+        {/* ========================================================================= */}
+        <section className="w-full bg-[#0c0d1b] relative py-20 overflow-hidden" id="register">
+          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#b0f032]/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
+            <div className="bg-[#111220] backdrop-blur-xl rounded-2xl p-6 sm:p-10 lg:p-12 shadow-2xl border border-[#282938]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left Column: Status Tracker Highlights */}
+                <div className="lg:col-span-7">
+                  <div className="inline-flex items-center gap-2 mb-4 bg-[#b0f032]/10 border border-[#b0f032]/30 px-3 py-1 rounded-[2px] shadow-[0_0_14px_rgba(176,240,50,0.15)]">
+                    <span className="w-2 h-2 rounded-full bg-[#b0f032] animate-pulse" />
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold">
+                      RUNNER PORTAL // LIVE STATUS TRACKER
+                    </span>
+                  </div>
+
+                  <h2 className="font-display-hero text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none font-black mb-4">
+                    CHECK YOUR RACE <br />
+                    <span className="text-[#b0f032]">REGISTRATION & BIB STATUS.</span>
+                  </h2>
+
+                  <p className="font-body text-sm sm:text-base text-[#c7c5d3] mb-8 max-w-xl leading-relaxed">
+                    Already registered for PACEON 2026? Track your registration verification, bib assignment, race pack collection slot, and download your official race confirmation e-ticket.
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-body text-xs text-[#c7c5d3]">
+                    <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                      <CheckCircle2 className="w-5 h-5 text-[#b0f032] shrink-0" />
+                      <span className="font-semibold text-white">Instant Bib & Wave Verification</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                      <Activity className="w-5 h-5 text-[#b0f032] shrink-0" />
+                      <span className="font-semibold text-white">Race Pack QR Pass</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                      <Shield className="w-5 h-5 text-[#b0f032] shrink-0" />
+                      <span className="font-semibold text-white">Medical & Waiver Clearances</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Runner Lookup Form Card */}
+                <div className="lg:col-span-5 bg-[#1d1e2d] p-6 sm:p-8 rounded-xl border border-[#282938] shadow-xl">
+                  <div className="mb-6 border-b border-[#282938] pb-4">
+                    <span className="font-label-caps text-xs text-[#b0f032] uppercase tracking-widest font-bold block mb-1">
+                      CEK STATUS PESERTA
+                    </span>
+                    <h3 className="font-heading text-2xl uppercase text-white font-bold">
+                      RUNNER LOOKUP PORTAL
+                    </h3>
+                    <p className="font-body text-xs text-[#c7c5d3] mt-1">
+                      Masukkan ID Registrasi (REG-2026-XXXX) untuk membuka status dan E-Ticket kamu.
+                    </p>
+                  </div>
+
+                  <form action="/registration/status" method="GET" className="space-y-4">
+                    <div>
+                      <label className="font-label-caps text-[11px] text-[#918f9c] uppercase block mb-1.5 font-bold">
+                        REGISTRATION ID / ORDER CODE
+                      </label>
+                      <div className="relative flex items-center">
+                        <Search className="w-4 h-4 text-[#918f9c] absolute left-3 pointer-events-none" />
+                        <input
+                          name="code"
+                          className="w-full bg-[#191a29] text-white placeholder:text-[#918f9c] pl-10 pr-4 py-3 rounded-[2px] font-body text-sm border border-[#333443] focus:outline-none focus:border-[#b0f032]"
+                          placeholder="e.g. REG-2026-0005"
+                          required
+                          type="text"
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      className="w-full mt-4 py-3.5 bg-[#b0f032] text-[#233600] font-heading text-lg font-black tracking-wider uppercase rounded-[2px] transition-all duration-150 hover:-translate-y-0.5 shadow-[0_8px_20px_rgba(176,240,50,0.3)] hover:bg-[#b6f638] flex items-center justify-center gap-2"
+                      type="submit"
+                    >
+                      <span>TRACK REGISTRATION STATUS →</span>
+                    </button>
+
+                    <p className="font-body text-[11px] text-[#c7c5d3] text-center mt-3">
+                      Butuh bantuan? Hubungi meja panitia via WhatsApp resmi atau email.
+                    </p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer eventData={event} />
+    </div>
+  );
+}

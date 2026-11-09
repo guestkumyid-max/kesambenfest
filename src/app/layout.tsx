@@ -1,0 +1,55 @@
+import type { Metadata } from 'next';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: 'PACEON PRO SERIES | Official Running Event & Ticketing Portal',
+  description:
+    'Platform pendaftaran tiket resmi PACEON Athletic Endurance Series & Nusantara Marathon. Sistem registrasi presisi, verifikasi pembayaran dinamis, alokasi BIB unik, dan e-ticket atlet digital.',
+  keywords: [
+    'PACEON',
+    'Running Event',
+    'Marathon 2026',
+    'Athletic Endurance Series',
+    'Pendaftaran Lari',
+    'BIB Number',
+    '42K',
+    '21K',
+    '10K',
+    '5K',
+  ],
+  openGraph: {
+    title: 'PACEON PRO SERIES — RUN BEYOND LIMITS',
+    description: 'Daftar sekarang untuk perayaan lari terbesar tahun ini. Amankan slot BIB resmi kamu.',
+    images: ['https://lh3.googleusercontent.com/aida-public/AB6AXuDFe9-BLcTtgmd0pwpPUsWDzvAI-EapoR46nzVvkjEnuZZxLH7A0rtRxsmt0ZOp3uQUmWV5Si8yDPGH7k4sbL_3TpOR1ZMobV2xEXKCTxHn6Nuc5l9I8UWa10NWvZq-SUV0DTfq1Kg5j4sd8kGqZ9B68hbxt7y8H438edRlkrTd7n80n5F_9sz7-IHScTCPPPb6uZEbZqocjfFkzcb3ssTRLslLXJNN0f5fsCOxYKZCIG2wlg6rs0pcLQ'],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id" className="dark scroll-smooth" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#111220] text-[#e2e1f5] antialiased selection:bg-[#b0f032] selection:text-[#233600] flex flex-col font-sans"
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
+

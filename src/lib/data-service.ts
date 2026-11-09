@@ -1,0 +1,1752 @@
+import { createAdminClient } from './supabase/admin';
+import { createServerSupabaseClient } from './supabase/server';
+import {
+  EventInfo,
+  TicketPackage,
+  Registration,
+  Participant,
+  BankAccount,
+  Payment,
+  Voucher,
+  MediaPartner,
+  RegistrationStatus,
+  JerseySize,
+  IdentityType,
+  BloodType,
+  EmailLog,
+} from './types';
+import {
+  generateRegistrationCode,
+  generateBibNumber,
+  sanitizeUsername,
+  generateSecureToken,
+} from './utils';
+import { sendNotificationEmail } from './email';
+
+// ============================================================================
+// INITIAL SEED DATA (Used for Supabase fallback & immediate interactive demo)
+// ============================================================================
+
+const defaultEvent: EventInfo = {
+  id: 'e0000000-0000-0000-0000-000000000001',
+  name: 'Nusantara Marathon 2026 - Run for the Future',
+  slug: 'nusantara-marathon-2026',
+  tagline: 'Lari Bersama Satukan Energi untuk Indonesia Berkelanjutan',
+  description:
+    'Nusantara Marathon 2026 adalah ajang lari tahunan berskala nasional dan internasional yang mengajak seluruh lapisan masyarakat—mulai dari pelari profesional, komunitas, keluarga, hingga anak-anak—untuk merayakan gaya hidup sehat, sportivitas, dan kebersamaan di jantung ibu kota.',
+  logo_url: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=200&auto=format&fit=crop&q=80',
+  banner_url: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=1600&auto=format&fit=crop&q=80',
+  event_date: '2026-10-25T05:30:00+07:00',
+  event_time: '05:30 - 11:00 WIB',
+  event_location: 'Stadion Utama Gelora Bung Karno (GBK), Senayan, Jakarta',
+  event_address: 'Jl. Pintu Satu Senayan, Gelora, Kecamatan Tanah Abang, Kota Jakarta Pusat, DKI Jakarta 10270',
+  maps_url: 'https://maps.google.com/?q=Gelora+Bung+Karno',
+  whatsapp_number: '6281234567890',
+  contact_email: 'info@nusantaramarathon.id',
+  instagram_url: 'https://instagram.com/nusantaramarathon',
+  route_info:
+    'Rute lari melintasi koridor Sudirman - Thamrin - Semanggi dengan jalan steril berstandar internasional, dilengkapi titik hidrasi setiap 2.5 KM, pos medis setiap 1.5 KM, serta cheermatic cheering zone di 8 titik strategis.',
+  regulations:
+    '1. Peserta wajib hadir minimal 45 menit sebelum flag-off sesuai kategori masing-masing.\n2. BIB number wajib dipasang di bagian depan dada dan tidak boleh dialihkan ke orang lain.\n3. Peserta di bawah umur wajib didampingi wali/orang tua.\n4. Peserta wajib mematuhi arahan marshal dan tim medis di lintasan.',
+  faq: [
+    {
+      question: 'Kapan dan di mana pengambilan Race Pack (RPC)?',
+      answer:
+        'Pengambilan Race Pack dilaksanakan pada H-3 hingga H-1 sebelum event di Exhibition Hall GBK Senayan mulai pukul 10:00 - 20:00 WIB dengan membawa e-voucher pendaftaran dan identitas diri asli.',
+    },
+    {
+      question: 'Apakah pendaftaran paket Duo, Triple, atau Quarted bisa diwakilkan saat pengambilan RPC?',
+      answer:
+        'Bisa, perwakilan PIC atau salah satu peserta dapat mengambil Race Pack untuk seluruh anggota tim dengan membawa surat kuasa dan salinan identitas seluruh anggota.',
+    },
+    {
+      question: 'Bagaimana ketentuan batas waktu pembayaran?',
+      answer:
+        'Calon peserta diberikan waktu 24 jam setelah mengisi formulir untuk melakukan transfer dan mengunggah bukti pembayaran. Pendaftaran yang melewati batas waktu akan otomatis dibatalkan sistem.',
+    },
+    {
+      question: 'Apakah nomor BIB bisa memilih sendiri?',
+      answer:
+        'Nomor BIB dialokasikan otomatis oleh sistem komputasi berstandar transaksi database untuk memastikan keunikan dan mencegah nomor ganda.',
+    },
+    {
+      question: 'Apakah biaya pendaftaran dapat di-refund?',
+      answer:
+        'Biaya pendaftaran yang telah diverifikasi dan disetujui tidak dapat dibatalkan atau di-refund sesuai regulasi perlombaan.',
+    },
+  ],
+  payment_expiry_hours: 24,
+  registration_status: 'OPEN',
+};
+
+const defaultPackages: TicketPackage[] = [];
+
+const defaultBankAccounts: BankAccount[] = [];
+
+const defaultVouchers: Voucher[] = [];
+
+const defaultMediaPartners: MediaPartner[] = [];
+
+// Sample existing approved registration for realistic dashboard view
+const sampleRegistrations: Registration[] = [];
+
+// Persistent runtime store for when Supabase is running in local fallback mode
+// Global singleton pattern on Node.js to persist during dev server hot reloads
+const globalStore = global as unknown as {
+  _eventStore?: EventInfo;
+  _packagesStore?: TicketPackage[];
+  _bankStore?: BankAccount[];
+  _vouchersStore?: Voucher[];
+  _mediaStore?: MediaPartner[];
+  _registrationsStore?: Registration[];
+  _emailLogsStore?: EmailLog[];
+  _bibCounter?: number;
+  _regCounter?: number;
+};
+
+// Clean initialization - zero dummy data
+globalStore._eventStore = globalStore._eventStore || { ...defaultEvent };
+globalStore._packagesStore = [];
+globalStore._bankStore = [];
+globalStore._vouchersStore = [];
+globalStore._mediaStore = [];
+globalStore._registrationsStore = [];
+globalStore._emailLogsStore = [];
+globalStore._bibCounter = 0;
+globalStore._regCounter = 0;
+
+// ============================================================================
+// DATA SERVICE IMPLEMENTATION
+// ============================================================================
+
+export const dataService = {
+  // 1. EVENT INFORMATION
+  async getEvent(): Promise<EventInfo> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase.from('events').select('*').limit(1).single();
+        if (!error && data) {
+          return {
+            ...defaultEvent,
+            ...data,
+            name: data.name ?? defaultEvent.name,
+            tagline: data.tagline ?? '',
+            description: data.description ?? '',
+            logo_url: data.logo_url ?? '',
+            banner_url: data.banner_url ?? '',
+            event_date: data.event_date ?? defaultEvent.event_date,
+            event_time: data.event_time ?? defaultEvent.event_time,
+            event_location: data.event_location ?? '',
+            event_address: data.event_address ?? '',
+            maps_url: data.maps_url ?? '',
+            whatsapp_number: data.whatsapp_number ?? '',
+            contact_email: data.contact_email ?? '',
+            instagram_url: data.instagram_url ?? '',
+            route_info: data.route_info ?? '',
+            regulations: data.regulations ?? '',
+            faq: Array.isArray(data.faq) ? data.faq : defaultEvent.faq,
+            payment_expiry_hours: data.payment_expiry_hours ?? 24,
+            registration_status: data.registration_status ?? 'OPEN',
+          } as EventInfo;
+        }
+      } catch (e) {
+        console.warn('Supabase fetch event fallback:', e);
+      }
+    }
+    return globalStore._eventStore || defaultEvent;
+  },
+
+  async updateEvent(updates: Partial<EventInfo>): Promise<EventInfo> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('events')
+          .update(updates)
+          .eq('id', updates.id || defaultEvent.id)
+          .select()
+          .single();
+        if (!error && data) {
+          return {
+            ...defaultEvent,
+            ...data,
+            name: data.name ?? defaultEvent.name,
+            tagline: data.tagline ?? '',
+            description: data.description ?? '',
+            logo_url: data.logo_url ?? '',
+            banner_url: data.banner_url ?? '',
+            event_date: data.event_date ?? defaultEvent.event_date,
+            event_time: data.event_time ?? defaultEvent.event_time,
+            event_location: data.event_location ?? '',
+            event_address: data.event_address ?? '',
+            maps_url: data.maps_url ?? '',
+            whatsapp_number: data.whatsapp_number ?? '',
+            contact_email: data.contact_email ?? '',
+            instagram_url: data.instagram_url ?? '',
+            route_info: data.route_info ?? '',
+            regulations: data.regulations ?? '',
+            faq: Array.isArray(data.faq) ? data.faq : defaultEvent.faq,
+            payment_expiry_hours: data.payment_expiry_hours ?? 24,
+            registration_status: data.registration_status ?? 'OPEN',
+          } as EventInfo;
+        }
+      } catch (e) {
+        console.warn('Supabase update event fallback:', e);
+      }
+    }
+    globalStore._eventStore = { ...globalStore._eventStore!, ...updates, updated_at: new Date().toISOString() };
+    return globalStore._eventStore;
+  },
+
+  // 2. PACKAGES
+  async getPackages(): Promise<TicketPackage[]> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('ticket_packages')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true });
+        if (!error && data && data.length > 0) return data as TicketPackage[];
+      } catch (e) {
+        console.warn('Supabase fetch packages fallback:', e);
+      }
+    }
+    return (globalStore._packagesStore || []).filter(p => p.is_active);
+  },
+
+  async getAllPackagesAdmin(): Promise<TicketPackage[]> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('ticket_packages')
+          .select('*')
+          .order('sort_order', { ascending: true });
+        if (!error && data && data.length > 0) return data as TicketPackage[];
+      } catch (e) {
+        console.warn('Supabase fetch all packages fallback:', e);
+      }
+    }
+    return globalStore._packagesStore || [];
+  },
+
+  async getPackageById(id: string): Promise<TicketPackage | null> {
+    const packages = await this.getAllPackagesAdmin();
+    return packages.find(p => p.id === id) || null;
+  },
+
+  async savePackage(pkg: Partial<TicketPackage>): Promise<TicketPackage> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        // Pastikan ada event di tabel events Supabase agar foreign key tidak error
+        const { data: existingEvents } = await admin.from('events').select('id').limit(1);
+        let eventId = existingEvents?.[0]?.id;
+        if (!eventId) {
+          const { data: newEv } = await admin.from('events').insert({
+            id: defaultEvent.id,
+            name: defaultEvent.name,
+            slug: defaultEvent.slug,
+            tagline: defaultEvent.tagline,
+            event_date: defaultEvent.event_date,
+            event_location: defaultEvent.event_location,
+            whatsapp_number: defaultEvent.whatsapp_number,
+            contact_email: defaultEvent.contact_email,
+          }).select('id').single();
+          eventId = newEv?.id || defaultEvent.id;
+        }
+
+        const packageToSave = {
+          ...pkg,
+          event_id: pkg.event_id || eventId,
+          slug: pkg.slug || (pkg.name || 'paket').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        };
+
+        if (packageToSave.id) {
+          const { data, error } = await admin.from('ticket_packages').update(packageToSave).eq('id', packageToSave.id).select().single();
+          if (!error && data) {
+            const idx = (globalStore._packagesStore || []).findIndex(p => p.id === data.id);
+            if (idx !== -1) globalStore._packagesStore![idx] = data as TicketPackage;
+            else (globalStore._packagesStore || (globalStore._packagesStore = [])).push(data as TicketPackage);
+            return data as TicketPackage;
+          }
+          if (error) console.error('Supabase update package error:', error);
+        } else {
+          const { data, error } = await admin.from('ticket_packages').insert(packageToSave).select().single();
+          if (!error && data) {
+            (globalStore._packagesStore || (globalStore._packagesStore = [])).push(data as TicketPackage);
+            return data as TicketPackage;
+          }
+          if (error) console.error('Supabase insert package error:', error);
+        }
+      } catch (e) {
+        console.warn('Supabase save package fallback:', e);
+      }
+    }
+
+    if (pkg.id) {
+      const idx = globalStore._packagesStore!.findIndex(p => p.id === pkg.id);
+      if (idx !== -1) {
+        globalStore._packagesStore![idx] = { ...globalStore._packagesStore![idx], ...pkg };
+        return globalStore._packagesStore![idx];
+      }
+    }
+
+    const newPkg: TicketPackage = {
+      id: pkg.id || `p_${Date.now()}`,
+      event_id: pkg.event_id || defaultEvent.id,
+      name: pkg.name || 'Paket Lari Baru',
+      slug: pkg.slug || (pkg.name || 'paket').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+      description: pkg.description || '',
+      price: pkg.price || 0,
+      thumbnail_url: pkg.thumbnail_url || 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600',
+      participant_count: pkg.participant_count || 1,
+      min_age: pkg.min_age || 15,
+      quota: pkg.quota || 100,
+      registered_count: pkg.registered_count || 0,
+      facilities: pkg.facilities || [],
+      is_active: pkg.is_active ?? true,
+      sort_order: pkg.sort_order || (globalStore._packagesStore!.length + 1),
+    };
+    (globalStore._packagesStore || (globalStore._packagesStore = [])).push(newPkg);
+    return newPkg;
+  },
+
+  async deletePackage(id: string): Promise<{ success: boolean; error?: string }> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { error } = await admin.from('ticket_packages').delete().eq('id', id);
+        if (error) return { success: false, error: error.message };
+        return { success: true };
+      } catch (e) {
+        console.warn('Supabase delete package fallback:', e);
+      }
+    }
+    globalStore._packagesStore = globalStore._packagesStore!.filter(p => p.id !== id);
+    return { success: true };
+  },
+
+  // 3. BANK ACCOUNTS
+  async getBankAccounts(): Promise<BankAccount[]> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('bank_accounts')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true });
+        if (!error && data) return data as BankAccount[];
+      } catch (e) {
+        console.warn('Supabase bank accounts fallback:', e);
+      }
+    }
+    return globalStore._bankStore || [];
+  },
+
+  async saveBankAccount(bank: Partial<BankAccount>): Promise<BankAccount> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        if (bank.id) {
+          const { data, error } = await admin.from('bank_accounts').update(bank).eq('id', bank.id).select().single();
+          if (!error && data) return data as BankAccount;
+        } else {
+          const { data, error } = await admin.from('bank_accounts').insert(bank).select().single();
+          if (!error && data) return data as BankAccount;
+        }
+      } catch (e) {
+        console.warn('Supabase save bank fallback:', e);
+      }
+    }
+
+    if (bank.id) {
+      const idx = globalStore._bankStore!.findIndex(b => b.id === bank.id);
+      if (idx !== -1) {
+        globalStore._bankStore![idx] = { ...globalStore._bankStore![idx], ...bank };
+        return globalStore._bankStore![idx];
+      }
+    }
+
+    const newBank: BankAccount = {
+      id: bank.id || `b_${Date.now()}`,
+      bank_name: bank.bank_name || 'Bank Baru',
+      account_number: bank.account_number || '',
+      account_holder: bank.account_holder || 'PT NUSANTARA EVENT LARI',
+      logo_url: bank.logo_url || '',
+      is_active: bank.is_active ?? true,
+      sort_order: bank.sort_order || (globalStore._bankStore!.length + 1),
+    };
+    globalStore._bankStore!.push(newBank);
+    return newBank;
+  },
+
+  async deleteBankAccount(id: string): Promise<{ success: boolean; error?: string }> {
+    const admin = createAdminClient();
+    if (admin && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      try {
+        const { error } = await admin.from('bank_accounts').delete().eq('id', id);
+        if (error) return { success: false, error: error.message };
+      } catch (e) {
+        console.warn('Supabase delete bank fallback:', e);
+      }
+    }
+    globalStore._bankStore = (globalStore._bankStore || []).filter(b => b.id !== id);
+    return { success: true };
+  },
+
+  // 4. VOUCHERS
+  async getVouchers(): Promise<Voucher[]> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('vouchers')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && data) return data as Voucher[];
+      } catch (e) {
+        console.warn('Supabase vouchers fallback:', e);
+      }
+    }
+    return globalStore._vouchersStore || [];
+  },
+
+  async validateVoucher(
+    code: string,
+    subtotal: number
+  ): Promise<{ valid: boolean; discount: number; message: string; voucher?: Voucher }> {
+    const vouchers = await this.getVouchers();
+    const cleanCode = code.trim().toUpperCase();
+    const voucher = vouchers.find(v => v.code.toUpperCase() === cleanCode && v.is_active);
+
+    if (!voucher) {
+      return { valid: false, discount: 0, message: 'Kode voucher tidak ditemukan atau sudah tidak aktif.' };
+    }
+
+    const now = new Date();
+    if (voucher.start_date && new Date(voucher.start_date) > now) {
+      return { valid: false, discount: 0, message: 'Periode promo voucher ini belum dimulai.' };
+    }
+    if (voucher.end_date && new Date(voucher.end_date) < now) {
+      return { valid: false, discount: 0, message: 'Masa berlaku voucher ini telah berakhir.' };
+    }
+
+    if (subtotal < (voucher.minimum_transaction || 0)) {
+      return {
+        valid: false,
+        discount: 0,
+        message: `Minimal transaksi untuk voucher ini adalah Rp ${(voucher.minimum_transaction || 0).toLocaleString('id-ID')}.`,
+      };
+    }
+
+    if (voucher.usage_limit && (voucher.used_count || 0) >= voucher.usage_limit) {
+      return { valid: false, discount: 0, message: 'Kuota penggunaan voucher ini sudah habis.' };
+    }
+
+    let discount = 0;
+    if (voucher.discount_type === 'PERCENTAGE') {
+      discount = (subtotal * voucher.discount_value) / 100;
+      if (voucher.maximum_discount && discount > voucher.maximum_discount) {
+        discount = voucher.maximum_discount;
+      }
+    } else {
+      discount = voucher.discount_value;
+    }
+
+    if (discount > subtotal) discount = subtotal;
+
+    return {
+      valid: true,
+      discount,
+      message: `Voucher "${voucher.name}" berhasil diterapkan! Potongan Rp ${discount.toLocaleString('id-ID')}.`,
+      voucher,
+    };
+  },
+
+  async saveVoucher(v: Partial<Voucher>): Promise<Voucher> {
+    const admin = createAdminClient();
+    const cleanCode = (v.code || 'PROMO').toUpperCase().trim();
+    const startDate = v.start_date
+      ? new Date(v.start_date).toISOString()
+      : new Date().toISOString();
+    const endDate = v.end_date
+      ? new Date(v.end_date).toISOString()
+      : new Date(Date.now() + 86400000 * 30).toISOString();
+
+    const voucherPayload = {
+      code: cleanCode,
+      name: v.name || 'Promo Spesial',
+      discount_type: v.discount_type || 'PERCENTAGE',
+      discount_value: Number(v.discount_value) || 0,
+      minimum_transaction: Number(v.minimum_transaction) || 0,
+      maximum_discount: v.maximum_discount ? Number(v.maximum_discount) : undefined,
+      usage_limit: Number(v.usage_limit) || 100,
+      used_count: Number(v.used_count) || 0,
+      start_date: startDate,
+      end_date: endDate,
+      is_active: v.is_active ?? true,
+    };
+
+    if (admin) {
+      try {
+        if (v.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.id)) {
+          const { data, error } = await admin
+            .from('vouchers')
+            .update(voucherPayload)
+            .eq('id', v.id)
+            .select()
+            .single();
+          if (!error && data) {
+            const idx = (globalStore._vouchersStore || []).findIndex(item => item.id === data.id);
+            if (idx !== -1) globalStore._vouchersStore![idx] = data as Voucher;
+            else (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(data as Voucher);
+            return data as Voucher;
+          }
+          if (error) console.error('Supabase update voucher error:', error);
+        } else {
+          const { data, error } = await admin
+            .from('vouchers')
+            .insert(voucherPayload)
+            .select()
+            .single();
+          if (!error && data) {
+            (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(data as Voucher);
+            return data as Voucher;
+          }
+          if (error) console.error('Supabase insert voucher error:', error);
+        }
+      } catch (e) {
+        console.warn('Supabase save voucher fallback:', e);
+      }
+    }
+
+    // In-memory fallback
+    if (v.id) {
+      const idx = (globalStore._vouchersStore || []).findIndex(item => item.id === v.id);
+      if (idx !== -1) {
+        globalStore._vouchersStore![idx] = { ...globalStore._vouchersStore![idx], ...v, ...voucherPayload };
+        return globalStore._vouchersStore![idx];
+      }
+    }
+    const newVoucher: Voucher = {
+      id: v.id || `v_${Date.now()}`,
+      ...voucherPayload,
+    };
+    (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(newVoucher);
+    return newVoucher;
+  },
+
+  async deleteVoucher(id: string): Promise<{ success: boolean; error?: string }> {
+    const admin = createAdminClient();
+    if (admin && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      try {
+        const { error } = await admin.from('vouchers').delete().eq('id', id);
+        if (error) return { success: false, error: error.message };
+      } catch (e) {
+        console.warn('Supabase delete voucher fallback:', e);
+      }
+    }
+    globalStore._vouchersStore = (globalStore._vouchersStore || []).filter(v => v.id !== id);
+    return { success: true };
+  },
+
+  // 5. MEDIA PARTNERS & SPONSORS
+  async getMediaPartners(): Promise<MediaPartner[]> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('media_partners')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true });
+        if (!error && data) return data as MediaPartner[];
+      } catch (e) {
+        console.warn('Supabase media partners fallback:', e);
+      }
+    }
+    return (globalStore._mediaStore || []).filter(m => m.is_active);
+  },
+
+  async getAllMediaPartnersAdmin(): Promise<MediaPartner[]> {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('media_partners')
+          .select('*')
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: false });
+        if (!error && data) return data as MediaPartner[];
+      } catch (e) {
+        console.warn('Supabase all media partners fallback:', e);
+      }
+    }
+    return globalStore._mediaStore || [];
+  },
+
+  async saveMediaPartner(media: Partial<MediaPartner>): Promise<MediaPartner> {
+    const admin = createAdminClient();
+
+    let eventId: string = defaultEvent.id;
+    if (media.event_id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(media.event_id)) {
+      eventId = media.event_id;
+    } else if (admin) {
+      const { data: existingEvents } = await admin.from('events').select('id').limit(1);
+      if (existingEvents?.[0]?.id) {
+        eventId = existingEvents[0].id;
+      }
+    }
+
+    const payload = {
+      event_id: eventId,
+      name: (media.name || 'Partner Baru').trim(),
+      type: media.type || 'SPONSOR',
+      logo_url: media.logo_url || 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=200',
+      website_url: media.website_url?.trim() || undefined,
+      is_active: media.is_active ?? true,
+      sort_order: Number(media.sort_order) || 1,
+    };
+
+    if (admin) {
+      try {
+        if (media.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(media.id)) {
+          const { data, error } = await admin
+            .from('media_partners')
+            .update(payload)
+            .eq('id', media.id)
+            .select()
+            .single();
+          if (!error && data) {
+            const idx = (globalStore._mediaStore || []).findIndex(m => m.id === data.id);
+            if (idx !== -1) globalStore._mediaStore![idx] = data as MediaPartner;
+            else (globalStore._mediaStore || (globalStore._mediaStore = [])).push(data as MediaPartner);
+            return data as MediaPartner;
+          }
+          if (error) console.error('Supabase update media partner error:', error);
+        } else {
+          const { data, error } = await admin
+            .from('media_partners')
+            .insert(payload)
+            .select()
+            .single();
+          if (!error && data) {
+            (globalStore._mediaStore || (globalStore._mediaStore = [])).push(data as MediaPartner);
+            return data as MediaPartner;
+          }
+          if (error) console.error('Supabase insert media partner error:', error);
+        }
+      } catch (e) {
+        console.warn('Supabase save media partner fallback:', e);
+      }
+    }
+
+    // In-memory fallback
+    if (media.id) {
+      const idx = (globalStore._mediaStore || []).findIndex(m => m.id === media.id);
+      if (idx !== -1) {
+        globalStore._mediaStore![idx] = { ...globalStore._mediaStore![idx], ...media, ...payload };
+        return globalStore._mediaStore![idx];
+      }
+    }
+    const newMedia: MediaPartner = {
+      id: media.id || `m_${Date.now()}`,
+      ...payload,
+    };
+    (globalStore._mediaStore || (globalStore._mediaStore = [])).push(newMedia);
+    return newMedia;
+  },
+
+  async deleteMediaPartner(id: string): Promise<{ success: boolean; error?: string }> {
+    const admin = createAdminClient();
+    if (admin && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      try {
+        const { error } = await admin.from('media_partners').delete().eq('id', id);
+        if (error) return { success: false, error: error.message };
+      } catch (e) {
+        console.warn('Supabase delete media partner fallback:', e);
+      }
+    }
+    globalStore._mediaStore = (globalStore._mediaStore || []).filter(m => m.id !== id);
+    return { success: true };
+  },
+
+  // 6. DUPLICATE CHECK
+  async checkDuplicateParticipant(
+    eventId: string,
+    identityNumber: string,
+    email: string
+  ): Promise<{ isDuplicate: boolean; reason?: string }> {
+    const cleanId = identityNumber.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    // Check in Supabase first (most reliable)
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data } = await admin
+          .from('participants')
+          .select('identity_number, email, full_name, registrations!inner(registration_code, status, event_id)')
+          .eq('registrations.event_id', eventId)
+          .in('registrations.status', ['PENDING_PAYMENT', 'WAITING_VERIFICATION', 'APPROVED'])
+          .or(`identity_number.eq.${cleanId},email.eq.${cleanEmail}`)
+          .limit(1);
+
+        if (data && data.length > 0) {
+          const p = data[0] as { identity_number: string; email: string; full_name: string; registrations: { registration_code: string }[] };
+          const reg = p.registrations?.[0];
+          if (p.identity_number?.trim() === cleanId) {
+            return {
+              isDuplicate: true,
+              reason: `Nomor identitas "${cleanId}" atas nama ${p.full_name} sudah terdaftar aktif (Kode: ${reg?.registration_code}).`,
+            };
+          }
+          return {
+            isDuplicate: true,
+            reason: `Email "${cleanEmail}" sudah terdaftar aktif pada event ini (Kode: ${reg?.registration_code}).`,
+          };
+        }
+        return { isDuplicate: false };
+      } catch (e) {
+        console.warn('Supabase duplicate check fallback:', e);
+      }
+    }
+
+    // Fallback: Check against in-memory store
+    for (const reg of globalStore._registrationsStore!) {
+      if (
+        reg.event_id === eventId &&
+        ['PENDING_PAYMENT', 'WAITING_VERIFICATION', 'APPROVED'].includes(reg.status)
+      ) {
+        for (const p of reg.participants || []) {
+          if (p.identity_number.trim() === cleanId) {
+            return {
+              isDuplicate: true,
+              reason: `Nomor identitas "${cleanId}" atas nama ${p.full_name} sudah terdaftar aktif (Kode: ${reg.registration_code}).`,
+            };
+          }
+          if (p.email.trim().toLowerCase() === cleanEmail) {
+            return {
+              isDuplicate: true,
+              reason: `Email "${cleanEmail}" sudah terdaftar aktif pada event ini (Kode: ${reg.registration_code}).`,
+            };
+          }
+        }
+      }
+    }
+    return { isDuplicate: false };
+  },
+
+  // 7. REGISTRATION CREATION (TRANSACTION-SAFE)
+  async createRegistration(input: {
+    packageId: string;
+    picName: string;
+    picEmail: string;
+    picWhatsapp: string;
+    voucherCode?: string;
+    notes?: string;
+    participants: {
+      fullName: string;
+      bibName?: string;
+      categoryVariant?: string;
+      birthDate: string;
+      gender: 'L' | 'P';
+      identityType: IdentityType;
+      identityNumber: string;
+      email: string;
+      whatsapp?: string;
+      jerseySize: JerseySize;
+      bloodType?: BloodType;
+      community?: string;
+      emergencyName: string;
+      emergencyRelation: string;
+      emergencyPhone: string;
+    }[];
+  }): Promise<{ success: boolean; registration?: Registration; error?: string }> {
+    const pkg = await this.getPackageById(input.packageId);
+    if (!pkg) {
+      return { success: false, error: 'Paket tiket yang dipilih tidak ditemukan.' };
+    }
+
+    // Verify participant count matches package specification
+    if (input.participants.length < pkg.participant_count) {
+      return {
+        success: false,
+        error: `Paket ${pkg.name} membutuhkan ${pkg.participant_count} peserta (terisi: ${input.participants.length}).`,
+      };
+    }
+
+    const event = await this.getEvent();
+
+    // Duplicate check for every participant
+    for (const p of input.participants) {
+      const dupCheck = await this.checkDuplicateParticipant(event.id, p.identityNumber, p.email);
+      if (dupCheck.isDuplicate) {
+        return { success: false, error: dupCheck.reason };
+      }
+    }
+
+    // Server-side calculation of price and discount
+    const subtotal = pkg.price;
+    let discount = 0;
+    let voucherId: string | undefined;
+    let voucherCode: string | undefined;
+
+    if (input.voucherCode) {
+      const vResult = await this.validateVoucher(input.voucherCode, subtotal);
+      if (vResult.valid) {
+        discount = vResult.discount;
+        voucherId = vResult.voucher?.id;
+        voucherCode = vResult.voucher?.code;
+      }
+    }
+
+    const totalAmount = Math.max(0, subtotal - discount);
+    const expiryHours = event.payment_expiry_hours || 24;
+    const paymentDeadline = new Date(Date.now() + expiryHours * 3600000).toISOString();
+
+    // Try Supabase-first approach using admin client
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        // 1. Allocate BIB numbers via DB function (atomic, concurrent-safe)
+        const participantsToInsert = [];
+        for (const p of input.participants) {
+          const { data: bibData } = await admin.rpc('next_bib_number');
+          const bibNumber = bibData as string;
+
+          const { data: usernameData } = await admin.rpc('generate_unique_username', {
+            p_full_name: p.fullName,
+          });
+          const username = usernameData as string;
+
+          participantsToInsert.push({
+            bib_number: bibNumber,
+            username,
+            full_name: p.fullName.trim(),
+            email: p.email.trim().toLowerCase(),
+            whatsapp: p.whatsapp?.trim() || null,
+            birth_date: p.birthDate,
+            gender: p.gender,
+            identity_type: p.identityType,
+            identity_number: p.identityNumber.trim(),
+            category_variant: p.categoryVariant || pkg.name,
+            jersey_size: p.jerseySize,
+            blood_type: p.bloodType || null,
+            community: p.community?.trim() || null,
+            emergency_name: p.emergencyName.trim(),
+            emergency_relation: p.emergencyRelation.trim(),
+            emergency_phone: p.emergencyPhone.trim(),
+            bib_name: (p.bibName || p.fullName).trim().slice(0, 16).toUpperCase(),
+          });
+        }
+
+        // 2. Generate registration code and token
+        const { count: regCount } = await admin
+          .from('registrations')
+          .select('*', { count: 'exact', head: true });
+        const regNumber = (regCount || 0) + 1;
+        const registrationCode = generateRegistrationCode(regNumber);
+        const accessToken = generateSecureToken(32);
+
+        // 3. Insert registration
+        const { data: regData, error: regError } = await admin
+          .from('registrations')
+          .insert({
+            registration_code: registrationCode,
+            access_token: accessToken,
+            event_id: event.id,
+            package_id: pkg.id,
+            pic_name: input.picName.trim(),
+            pic_email: input.picEmail.trim().toLowerCase(),
+            pic_whatsapp: input.picWhatsapp.trim(),
+            subtotal,
+            discount,
+            total_amount: totalAmount,
+            voucher_id: voucherId || null,
+            voucher_code: voucherCode || null,
+            status: 'PENDING_PAYMENT',
+            payment_deadline: paymentDeadline,
+            terms_accepted: true,
+            notes: input.notes || null,
+          })
+          .select()
+          .single();
+
+        if (regError || !regData) throw regError;
+
+        // 4. Insert participants (linked to new registration)
+        const participantsWithRegId = participantsToInsert.map(p => ({
+          ...p,
+          registration_id: regData.id,
+        }));
+
+        let participantsData = null;
+        const { data: pData, error: partError } = await admin
+          .from('participants')
+          .insert(participantsWithRegId)
+          .select();
+
+        if (partError) {
+          // If error is about bib_name column missing in DB schema, retry without bib_name
+          if (partError.message?.includes('bib_name')) {
+            const sanitizedParticipants = participantsWithRegId.map(
+              ({ bib_name, ...rest }) => rest
+            );
+            const { data: retryData, error: retryErr } = await admin
+              .from('participants')
+              .insert(sanitizedParticipants)
+              .select();
+
+            if (retryErr) {
+              await admin.from('registrations').delete().eq('id', regData.id);
+              throw retryErr;
+            }
+            participantsData = retryData;
+          } else {
+            await admin.from('registrations').delete().eq('id', regData.id);
+            throw partError;
+          }
+        } else {
+          participantsData = pData;
+        }
+
+        // 5. Increment package registered_count
+        await admin
+          .from('ticket_packages')
+          .update({ registered_count: (pkg.registered_count || 0) + 1 })
+          .eq('id', pkg.id);
+
+        // 6. Increment voucher used_count if applicable
+        if (voucherId) {
+          await admin.rpc('increment_voucher_usage', { voucher_id_input: voucherId }).maybeSingle();
+        }
+
+        const newRegistration: Registration = {
+          ...regData,
+          package: pkg,
+          participants: (participantsData || []) as Participant[],
+          payments: [],
+        };
+
+        // Also save to in-memory store for same-request consistency
+        globalStore._registrationsStore!.unshift(newRegistration);
+
+        // Send confirmation email
+        await sendNotificationEmail({
+          registrationId: newRegistration.id,
+          recipientEmail: newRegistration.pic_email,
+          recipientName: newRegistration.pic_name,
+          type: 'REGISTRATION_CREATED',
+          data: {
+            registrationCode: newRegistration.registration_code,
+            totalAmount: newRegistration.total_amount,
+            packageName: pkg.name,
+            paymentDeadline: `${expiryHours} Jam`,
+          },
+        });
+
+        return { success: true, registration: newRegistration };
+      } catch (e) {
+        console.error('Supabase createRegistration error, falling back to in-memory:', e);
+        // Fall through to in-memory implementation
+      }
+    }
+
+    // ── Fallback: In-memory implementation (for local dev without Supabase) ──
+    // Increment registration & BIB counters
+    globalStore._regCounter = (globalStore._regCounter || 3) + 1;
+    const registrationCode = generateRegistrationCode(globalStore._regCounter);
+    const accessToken = generateSecureToken(32);
+    const registrationId = `reg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+
+    // Generate participants with atomic BIBs and usernames
+    const participantsList: Participant[] = [];
+    const existingUsernames = new Set(
+      globalStore._registrationsStore!.flatMap(r => (r.participants || []).map(p => p.username))
+    );
+
+    for (const p of input.participants) {
+      globalStore._bibCounter = (globalStore._bibCounter || 4) + 1;
+      const bibNumber = generateBibNumber(globalStore._bibCounter);
+
+      // Generate unique username based on first name
+      let baseUsername = sanitizeUsername(p.fullName);
+      let usernameCandidate = baseUsername;
+      let counter = 1;
+      while (existingUsernames.has(usernameCandidate)) {
+        usernameCandidate = `${baseUsername}${String(counter).padStart(2, '0')}`;
+        counter++;
+      }
+      existingUsernames.add(usernameCandidate);
+
+      const participantRecord: Participant = {
+        id: `pt_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+        registration_id: registrationId,
+        bib_number: bibNumber,
+        bib_name: (p.bibName || p.fullName).trim().slice(0, 16).toUpperCase(),
+        username: usernameCandidate,
+        full_name: p.fullName.trim(),
+        email: p.email.trim().toLowerCase(),
+        whatsapp: p.whatsapp?.trim(),
+        birth_date: p.birthDate,
+        gender: p.gender,
+        identity_type: p.identityType,
+        identity_number: p.identityNumber.trim(),
+        category_variant: p.categoryVariant || `${pkg.name}`,
+        jersey_size: p.jerseySize,
+        blood_type: p.bloodType,
+        community: p.community?.trim(),
+        emergency_name: p.emergencyName.trim(),
+        emergency_relation: p.emergencyRelation.trim(),
+        emergency_phone: p.emergencyPhone.trim(),
+        created_at: new Date().toISOString(),
+      };
+      participantsList.push(participantRecord);
+    }
+
+    const newRegistration: Registration = {
+      id: registrationId,
+      registration_code: registrationCode,
+      access_token: accessToken,
+      event_id: event.id,
+      package_id: pkg.id,
+      package: pkg,
+      pic_name: input.picName.trim(),
+      pic_email: input.picEmail.trim().toLowerCase(),
+      pic_whatsapp: input.picWhatsapp.trim(),
+      subtotal,
+      discount,
+      total_amount: totalAmount,
+      voucher_id: voucherId,
+      voucher_code: voucherCode,
+      status: 'PENDING_PAYMENT',
+      payment_deadline: paymentDeadline,
+      terms_accepted: true,
+      notes: input.notes,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      participants: participantsList,
+      payments: [],
+    };
+
+    // Update package registered count
+    pkg.registered_count = (pkg.registered_count || 0) + 1;
+
+    // Save to store
+    globalStore._registrationsStore!.unshift(newRegistration);
+
+    // Send email notification to PIC
+    await sendNotificationEmail({
+      registrationId: newRegistration.id,
+      recipientEmail: newRegistration.pic_email,
+      recipientName: newRegistration.pic_name,
+      type: 'REGISTRATION_CREATED',
+      data: {
+        registrationCode: newRegistration.registration_code,
+        totalAmount: newRegistration.total_amount,
+        packageName: pkg.name,
+        paymentDeadline: `${expiryHours} Jam`,
+      },
+    });
+
+    return { success: true, registration: newRegistration };
+  },
+
+  // 8. GET REGISTRATION
+  async getRegistrationByToken(token: string): Promise<Registration | null> {
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token);
+    const orFilter = isUuid
+      ? `id.eq.${token},access_token.eq.${token},registration_code.eq.${token}`
+      : `access_token.eq.${token},registration_code.eq.${token}`;
+
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('registrations')
+          .select(`
+            *,
+            package:ticket_packages(*),
+            participants(*),
+            payments(*, bank_account:bank_accounts(*))
+          `)
+          .or(orFilter)
+          .limit(1)
+          .maybeSingle();
+
+        if (!error && data) return data as Registration;
+      } catch (e) {
+        console.warn('Supabase getRegistrationByToken fallback:', e);
+      }
+    }
+
+    // Fallback to in-memory
+    const reg = globalStore._registrationsStore!.find(
+      r => r.access_token === token || r.id === token || r.registration_code === token
+    );
+    return reg || null;
+  },
+
+  async getRegistrationByCode(code: string): Promise<Registration | null> {
+    const clean = code.trim().toUpperCase();
+
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('registrations')
+          .select(`
+            *,
+            package:ticket_packages(*),
+            participants(*),
+            payments(*, bank_account:bank_accounts(*))
+          `)
+          .or(`registration_code.eq.${clean},access_token.eq.${code}`)
+          .limit(1)
+          .maybeSingle();
+
+        if (!error && data) return data as Registration;
+      } catch (e) {
+        console.warn('Supabase getRegistrationByCode fallback:', e);
+      }
+    }
+
+    // Fallback to in-memory
+    const reg = globalStore._registrationsStore!.find(
+      r => r.registration_code.toUpperCase() === clean || r.access_token === code
+    );
+    return reg || null;
+  },
+
+  // 9. SUBMIT PAYMENT PROOF
+  async submitPaymentProof(
+    token: string,
+    bankAccountId: string,
+    proofUrl: string,
+    proofPath?: string
+  ): Promise<{ success: boolean; error?: string; registration?: Registration }> {
+    const reg = await this.getRegistrationByToken(token);
+    if (!reg) {
+      return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+    }
+
+    if (reg.status === 'APPROVED') {
+      return { success: false, error: 'Pembayaran pendaftaran ini sudah diverifikasi dan lunas.' };
+    }
+
+    if (reg.status === 'EXPIRED') {
+      return { success: false, error: 'Batas waktu pembayaran untuk pendaftaran ini telah habis.' };
+    }
+
+    const verifiedAt = new Date().toISOString();
+
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        // Insert payment record
+        const { data: paymentData, error: paymentError } = await admin
+          .from('payments')
+          .insert({
+            registration_id: reg.id,
+            bank_account_id: bankAccountId,
+            amount: reg.total_amount,
+            proof_url: proofUrl,
+            proof_path: proofPath || null,
+            status: 'WAITING_VERIFICATION',
+            uploaded_at: verifiedAt,
+          })
+          .select('*, bank_account:bank_accounts(*)')
+          .single();
+
+        if (paymentError) throw paymentError;
+
+        // Update registration status
+        const { data: updatedReg, error: regError } = await admin
+          .from('registrations')
+          .update({ status: 'WAITING_VERIFICATION', updated_at: verifiedAt })
+          .eq('id', reg.id)
+          .select(`*, package:ticket_packages(*), participants(*), payments(*, bank_account:bank_accounts(*))`)
+          .single();
+
+        if (regError) throw regError;
+
+        const finalReg = updatedReg as Registration;
+
+        // Update in-memory cache for consistency
+        const idx = globalStore._registrationsStore?.findIndex(r => r.id === reg.id);
+        if (idx !== undefined && idx !== -1) {
+          globalStore._registrationsStore![idx] = finalReg;
+        }
+
+        // Send email: bukti diterima
+        await sendNotificationEmail({
+          registrationId: finalReg.id,
+          recipientEmail: finalReg.pic_email,
+          recipientName: finalReg.pic_name,
+          type: 'PAYMENT_PROOF_RECEIVED',
+          data: {
+            registrationCode: finalReg.registration_code,
+            totalAmount: finalReg.total_amount,
+            packageName: finalReg.package?.name || 'Paket Lari',
+          },
+        });
+
+        return { success: true, registration: finalReg };
+      } catch (e) {
+        console.error('Supabase submitPaymentProof error, falling back:', e);
+      }
+    }
+
+    // ── Fallback: in-memory ──
+    const bank = (globalStore._bankStore || defaultBankAccounts).find(b => b.id === bankAccountId);
+    const newPayment: Payment = {
+      id: `pm_${Date.now()}`,
+      registration_id: reg.id,
+      bank_account_id: bankAccountId,
+      bank_account: bank,
+      amount: reg.total_amount,
+      proof_url: proofUrl,
+      proof_path: proofPath,
+      status: 'WAITING_VERIFICATION',
+      uploaded_at: verifiedAt,
+      created_at: verifiedAt,
+    };
+
+    reg.payments = [newPayment, ...(reg.payments || [])];
+    reg.status = 'WAITING_VERIFICATION';
+    reg.updated_at = verifiedAt;
+
+    await sendNotificationEmail({
+      registrationId: reg.id,
+      recipientEmail: reg.pic_email,
+      recipientName: reg.pic_name,
+      type: 'PAYMENT_PROOF_RECEIVED',
+      data: {
+        registrationCode: reg.registration_code,
+        totalAmount: reg.total_amount,
+        packageName: reg.package?.name || 'Paket Lari',
+      },
+    });
+
+    return { success: true, registration: reg };
+  },
+
+  // 10. ADMIN VERIFY (APPROVE)
+  async adminApprovePayment(
+    registrationId: string,
+    adminName: string = 'Admin Panitia'
+  ): Promise<{ success: boolean; error?: string; emailSent?: boolean; emailError?: string }> {
+    const verifiedAt = new Date().toISOString();
+
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        // Fetch registration with participants for email
+        const { data: reg, error: fetchError } = await admin
+          .from('registrations')
+          .select('*, package:ticket_packages(*), participants(*), payments(*)')
+          .eq('id', registrationId)
+          .single();
+
+        if (fetchError || !reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+
+        // Update registration status
+        await admin
+          .from('registrations')
+          .update({ status: 'APPROVED', updated_at: verifiedAt })
+          .eq('id', registrationId);
+
+        // Update latest payment
+        const latestPayment = (reg.payments as Payment[])?.[0];
+        if (latestPayment?.id) {
+          await admin
+            .from('payments')
+            .update({
+              status: 'APPROVED',
+              verified_by_name: adminName,
+              verified_at: verifiedAt,
+            })
+            .eq('id', latestPayment.id);
+        }
+
+        // Update in-memory cache
+        const idx = globalStore._registrationsStore?.findIndex(r => r.id === registrationId);
+        if (idx !== undefined && idx !== -1) {
+          globalStore._registrationsStore![idx].status = 'APPROVED';
+          globalStore._registrationsStore![idx].updated_at = verifiedAt;
+        }
+
+        // Send Approval Email
+        const typedReg = reg as Registration;
+        const emailResult = await sendNotificationEmail({
+          registrationId: typedReg.id,
+          recipientEmail: typedReg.pic_email,
+          recipientName: typedReg.pic_name,
+          type: 'PAYMENT_APPROVED',
+          data: {
+            registrationCode: typedReg.registration_code,
+            totalAmount: typedReg.total_amount,
+            packageName: typedReg.package?.name || 'Paket Lari',
+            participants: (typedReg.participants || []).map(p => ({
+              fullName: p.full_name,
+              bibNumber: p.bib_number,
+              username: p.username,
+              jerseySize: p.jersey_size,
+            })),
+          },
+        });
+
+        return { success: true, emailSent: emailResult.success, emailError: emailResult.error };
+      } catch (e) {
+        console.error('Supabase adminApprovePayment error, falling back:', e);
+      }
+    }
+
+    // ── Fallback: in-memory ──
+    const reg = globalStore._registrationsStore!.find(r => r.id === registrationId);
+    if (!reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+
+    reg.status = 'APPROVED';
+    reg.updated_at = verifiedAt;
+    if (reg.payments && reg.payments.length > 0) {
+      reg.payments[0].status = 'APPROVED';
+      reg.payments[0].verified_by_name = adminName;
+      reg.payments[0].verified_at = verifiedAt;
+    }
+
+    const emailResult = await sendNotificationEmail({
+      registrationId: reg.id,
+      recipientEmail: reg.pic_email,
+      recipientName: reg.pic_name,
+      type: 'PAYMENT_APPROVED',
+      data: {
+        registrationCode: reg.registration_code,
+        totalAmount: reg.total_amount,
+        packageName: reg.package?.name || 'Paket Lari',
+        participants: (reg.participants || []).map(p => ({
+          fullName: p.full_name,
+          bibNumber: p.bib_number,
+          username: p.username,
+          jerseySize: p.jersey_size,
+        })),
+      },
+    });
+
+    return { success: true, emailSent: emailResult.success, emailError: emailResult.error };
+  },
+
+  // 11. ADMIN VERIFY (REJECT)
+  async adminRejectPayment(
+    registrationId: string,
+    reason: string,
+    description?: string,
+    adminName: string = 'Admin Panitia'
+  ): Promise<{ success: boolean; error?: string; emailSent?: boolean; emailError?: string }> {
+    const verifiedAt = new Date().toISOString();
+
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data: reg, error: fetchError } = await admin
+          .from('registrations')
+          .select('*, package:ticket_packages(*), participants(*), payments(*)')
+          .eq('id', registrationId)
+          .single();
+
+        if (fetchError || !reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+
+        // Update registration status back to PENDING_PAYMENT so user can re-upload
+        await admin
+          .from('registrations')
+          .update({ status: 'REJECTED', updated_at: verifiedAt })
+          .eq('id', registrationId);
+
+        // Update latest payment
+        const latestPayment = (reg.payments as Payment[])?.[0];
+        if (latestPayment?.id) {
+          await admin
+            .from('payments')
+            .update({
+              status: 'REJECTED',
+              rejection_reason: reason,
+              rejection_description: description || null,
+              verified_by_name: adminName,
+              verified_at: verifiedAt,
+            })
+            .eq('id', latestPayment.id);
+        }
+
+        // Update in-memory cache
+        const idx = globalStore._registrationsStore?.findIndex(r => r.id === registrationId);
+        if (idx !== undefined && idx !== -1) {
+          globalStore._registrationsStore![idx].status = 'REJECTED';
+          globalStore._registrationsStore![idx].updated_at = verifiedAt;
+        }
+
+        // Send Rejection Email
+        const typedReg = reg as Registration;
+        const emailResult = await sendNotificationEmail({
+          registrationId: typedReg.id,
+          recipientEmail: typedReg.pic_email,
+          recipientName: typedReg.pic_name,
+          type: 'PAYMENT_REJECTED',
+          data: {
+            registrationCode: typedReg.registration_code,
+            totalAmount: typedReg.total_amount,
+            packageName: typedReg.package?.name || 'Paket Lari',
+            rejectionReason: reason,
+            rejectionDescription: description,
+          },
+        });
+
+        return { success: true, emailSent: emailResult.success, emailError: emailResult.error };
+      } catch (e) {
+        console.error('Supabase adminRejectPayment error, falling back:', e);
+      }
+    }
+
+    // ── Fallback: in-memory ──
+    const reg = globalStore._registrationsStore!.find(r => r.id === registrationId);
+    if (!reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+
+    reg.status = 'REJECTED';
+    reg.updated_at = verifiedAt;
+    if (reg.payments && reg.payments.length > 0) {
+      reg.payments[0].status = 'REJECTED';
+      reg.payments[0].rejection_reason = reason;
+      reg.payments[0].rejection_description = description;
+      reg.payments[0].verified_by_name = adminName;
+      reg.payments[0].verified_at = verifiedAt;
+    }
+
+    const emailResult = await sendNotificationEmail({
+      registrationId: reg.id,
+      recipientEmail: reg.pic_email,
+      recipientName: reg.pic_name,
+      type: 'PAYMENT_REJECTED',
+      data: {
+        registrationCode: reg.registration_code,
+        totalAmount: reg.total_amount,
+        packageName: reg.package?.name || 'Paket Lari',
+        rejectionReason: reason,
+        rejectionDescription: description,
+      },
+    });
+
+    return { success: true, emailSent: emailResult.success, emailError: emailResult.error };
+  },
+
+  // 12. ADMIN STATS & CHARTS
+  async getAdminStats() {
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data: regs } = await admin
+          .from('registrations')
+          .select('status, total_amount');
+
+        const { data: parts } = await admin
+          .from('participants')
+          .select('id', { count: 'exact', head: false });
+
+        const { data: pkgs } = await admin
+          .from('ticket_packages')
+          .select('quota, registered_count');
+
+        if (regs) {
+          const totalRegistrations = regs.length;
+          const totalParticipants = parts?.length || 0;
+          const waitingVerification = regs.filter(r => r.status === 'WAITING_VERIFICATION').length;
+          const approved = regs.filter(r => r.status === 'APPROVED').length;
+          const rejected = regs.filter(r => r.status === 'REJECTED').length;
+          const expired = regs.filter(r => r.status === 'EXPIRED').length;
+          const pendingPayment = regs.filter(r => r.status === 'PENDING_PAYMENT').length;
+          const totalRevenue = regs
+            .filter(r => r.status === 'APPROVED')
+            .reduce((acc, r) => acc + (r.total_amount || 0), 0);
+          const totalQuota = (pkgs || []).reduce((acc, p) => acc + (p.quota || 0), 0);
+          const usedQuota = (pkgs || []).reduce((acc, p) => acc + (p.registered_count || 0), 0);
+
+          return {
+            totalRegistrations,
+            totalParticipants,
+            waitingVerification,
+            approved,
+            rejected,
+            expired,
+            pendingPayment,
+            totalRevenue,
+            totalQuota,
+            usedQuota,
+            remainingQuota: Math.max(0, totalQuota - usedQuota),
+          };
+        }
+      } catch (e) {
+        console.warn('Supabase getAdminStats fallback:', e);
+      }
+    }
+
+    // Fallback: in-memory
+    const registrations = globalStore._registrationsStore || [];
+    const totalRegistrations = registrations.length;
+    const totalParticipants = registrations.reduce((acc, r) => acc + (r.participants?.length || 0), 0);
+    const waitingVerification = registrations.filter(r => r.status === 'WAITING_VERIFICATION').length;
+    const approved = registrations.filter(r => r.status === 'APPROVED').length;
+    const rejected = registrations.filter(r => r.status === 'REJECTED').length;
+    const expired = registrations.filter(r => r.status === 'EXPIRED').length;
+    const pendingPayment = registrations.filter(r => r.status === 'PENDING_PAYMENT').length;
+    const totalRevenue = registrations
+      .filter(r => r.status === 'APPROVED')
+      .reduce((acc, r) => acc + r.total_amount, 0);
+    const packages = globalStore._packagesStore || defaultPackages;
+    const totalQuota = packages.reduce((acc, p) => acc + p.quota, 0);
+    const usedQuota = packages.reduce((acc, p) => acc + (p.registered_count || 0), 0);
+
+    return {
+      totalRegistrations,
+      totalParticipants,
+      waitingVerification,
+      approved,
+      rejected,
+      expired,
+      pendingPayment,
+      totalRevenue,
+      totalQuota,
+      usedQuota,
+      remainingQuota: Math.max(0, totalQuota - usedQuota),
+    };
+  },
+
+  // 13. ADMIN LIST REGISTRATIONS
+  async getAdminRegistrations(filters?: {
+    search?: string;
+    status?: RegistrationStatus;
+    packageId?: string;
+  }): Promise<Registration[]> {
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        let query = admin
+          .from('registrations')
+          .select(`
+            *,
+            package:ticket_packages(*),
+            participants(*),
+            payments(*, bank_account:bank_accounts(*))
+          `)
+          .order('created_at', { ascending: false });
+
+        if (filters?.status) query = query.eq('status', filters.status);
+        if (filters?.packageId) query = query.eq('package_id', filters.packageId);
+
+        const { data, error } = await query;
+        if (!error && data) {
+          let list = data as Registration[];
+          if (filters?.search) {
+            const q = filters.search.toLowerCase().trim();
+            list = list.filter(
+              r =>
+                r.registration_code.toLowerCase().includes(q) ||
+                r.pic_name.toLowerCase().includes(q) ||
+                r.pic_email.toLowerCase().includes(q) ||
+                r.pic_whatsapp.includes(q) ||
+                (r.participants || []).some(
+                  p =>
+                    p.full_name.toLowerCase().includes(q) ||
+                    p.bib_number.toLowerCase().includes(q) ||
+                    p.username.toLowerCase().includes(q)
+                )
+            );
+          }
+          return list;
+        }
+      } catch (e) {
+        console.warn('Supabase getAdminRegistrations fallback:', e);
+      }
+    }
+
+    // Fallback: in-memory
+    let list = [...(globalStore._registrationsStore || [])];
+    if (filters?.status) list = list.filter(r => r.status === filters.status);
+    if (filters?.packageId) list = list.filter(r => r.package_id === filters.packageId);
+    if (filters?.search) {
+      const q = filters.search.toLowerCase().trim();
+      list = list.filter(
+        r =>
+          r.registration_code.toLowerCase().includes(q) ||
+          r.pic_name.toLowerCase().includes(q) ||
+          r.pic_email.toLowerCase().includes(q) ||
+          r.pic_whatsapp.includes(q) ||
+          (r.participants || []).some(
+            p =>
+              p.full_name.toLowerCase().includes(q) ||
+              p.bib_number.toLowerCase().includes(q) ||
+              p.username.toLowerCase().includes(q)
+          )
+      );
+    }
+    return list;
+  },
+
+  // 14. ADMIN PARTICIPANTS LIST
+  async getAdminParticipants(filters?: { search?: string; jerseySize?: string }): Promise<
+    (Participant & { registration_code: string; status: RegistrationStatus; pic_name: string })[]
+  > {
+    // Try Supabase first
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        let query = admin
+          .from('participants')
+          .select('*, registrations!inner(registration_code, status, pic_name)')
+          .order('created_at', { ascending: false });
+
+        if (filters?.jerseySize) query = query.eq('jersey_size', filters.jerseySize);
+
+        const { data, error } = await query;
+        if (!error && data) {
+          type ParticipantRow = Participant & {
+            registrations: { registration_code: string; status: RegistrationStatus; pic_name: string }[];
+          };
+          let list = (data as ParticipantRow[]).map(p => ({
+            ...p,
+            registration_code: p.registrations?.[0]?.registration_code || '',
+            status: p.registrations?.[0]?.status || 'PENDING_PAYMENT' as RegistrationStatus,
+            pic_name: p.registrations?.[0]?.pic_name || '',
+          }));
+
+          if (filters?.search) {
+            const q = filters.search.toLowerCase().trim();
+            list = list.filter(
+              p =>
+                p.full_name.toLowerCase().includes(q) ||
+                p.bib_number.toLowerCase().includes(q) ||
+                p.username.toLowerCase().includes(q) ||
+                p.email.toLowerCase().includes(q) ||
+                p.registration_code.toLowerCase().includes(q)
+            );
+          }
+          return list;
+        }
+      } catch (e) {
+        console.warn('Supabase getAdminParticipants fallback:', e);
+      }
+    }
+
+    // Fallback: in-memory
+    const result: (Participant & { registration_code: string; status: RegistrationStatus; pic_name: string })[] = [];
+    for (const reg of globalStore._registrationsStore || []) {
+      for (const p of reg.participants || []) {
+        result.push({ ...p, registration_code: reg.registration_code, status: reg.status, pic_name: reg.pic_name });
+      }
+    }
+
+    let filtered = result;
+    if (filters?.jerseySize) filtered = filtered.filter(p => p.jersey_size === filters.jerseySize);
+    if (filters?.search) {
+      const q = filters.search.toLowerCase().trim();
+      filtered = filtered.filter(
+        p =>
+          p.full_name.toLowerCase().includes(q) ||
+          p.bib_number.toLowerCase().includes(q) ||
+          p.username.toLowerCase().includes(q) ||
+          p.email.toLowerCase().includes(q) ||
+          p.registration_code.toLowerCase().includes(q)
+      );
+    }
+    return filtered;
+  },
+
+  // 15. CLEANUP EXPIRED REGISTRATIONS (CRON ROUTE)
+  async cleanupExpiredRegistrations(): Promise<number> {
+    // Try Supabase first (uses DB function)
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin.rpc('cleanup_expired_registrations');
+        if (!error && typeof data === 'number') {
+          return data;
+        }
+      } catch (e) {
+        console.warn('Supabase cleanupExpired fallback:', e);
+      }
+    }
+
+    // Fallback: in-memory
+    let count = 0;
+    const now = Date.now();
+    for (const reg of globalStore._registrationsStore || []) {
+      if (reg.status === 'PENDING_PAYMENT') {
+        const deadline = new Date(reg.payment_deadline).getTime();
+        if (deadline < now) {
+          reg.status = 'EXPIRED';
+          reg.updated_at = new Date().toISOString();
+          count++;
+          const pkg = globalStore._packagesStore?.find(p => p.id === reg.package_id);
+          if (pkg && pkg.registered_count > 0) pkg.registered_count--;
+        }
+      }
+    }
+    return count;
+  },
+
+  // 16. EMAIL LOGS
+  async getEmailLogs(limit = 100): Promise<(EmailLog & { registration?: { registration_code: string; pic_name: string } })[]> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('email_logs')
+          .select(`
+            id,
+            registration_id,
+            recipient_email,
+            email_type,
+            status,
+            error_message,
+            retry_count,
+            sent_at,
+            created_at,
+            registrations:registration_id (
+              registration_code,
+              pic_name
+            )
+          `)
+          .order('created_at', { ascending: false })
+          .limit(limit);
+
+        if (!error && data) {
+          return data.map((item: any) => ({
+            id: item.id,
+            registration_id: item.registration_id,
+            recipient_email: item.recipient_email,
+            email_type: item.email_type,
+            status: item.status,
+            error_message: item.error_message,
+            retry_count: item.retry_count ?? 0,
+            sent_at: item.sent_at,
+            created_at: item.created_at,
+            registration: item.registrations || undefined,
+          }));
+        }
+      } catch (e) {
+        console.warn('Supabase getEmailLogs fallback:', e);
+      }
+    }
+
+    return (globalStore._emailLogsStore || []).slice(0, limit);
+  },
+};
