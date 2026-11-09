@@ -29,7 +29,7 @@ import { sendNotificationEmail } from './email';
 
 const defaultEvent: EventInfo = {
   id: 'e0000000-0000-0000-0000-000000000001',
-  name: 'Kesamben Fest 2026',
+  name: 'KESAMBENFEST',
   slug: 'kesamben-fest-2026',
   tagline: 'Run On Sunday 5K - Lari Sehat Minggu Pagi Warga Kesamben Blitar',
   description:

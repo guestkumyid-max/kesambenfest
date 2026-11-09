@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Flame, Shield, Radio, Share2, Globe, Mail, Phone, MapPin } from 'lucide-react';
+import { Flame, Radio, Share2, Globe, Mail, Phone, MapPin } from 'lucide-react';
 
 interface FooterProps {
   eventData?: {
@@ -41,7 +41,7 @@ export function Footer({ eventData }: FooterProps) {
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2 mb-3">
               <span className="font-heading text-3xl font-black uppercase text-white tracking-wider">
-                {eventData?.name || 'KESAMBEN FEST'}
+                KESAMBENFEST
               </span>
               <span className="font-label-caps text-[10px] text-[#b0f032] uppercase bg-[#1d1e2d] border border-[#282938] px-2 py-0.5 rounded-[2px] font-bold">
                 RUN ON SUNDAY 5K
@@ -90,13 +90,6 @@ export function Footer({ eventData }: FooterProps) {
                   </svg>
                 </a>
               )}
-              <a
-                href="/admin/login"
-                className="w-9 h-9 rounded-[2px] bg-[#1d1e2d] border border-[#282938] flex items-center justify-center text-[#c7c5d3] hover:text-[#b0f032] hover:border-[#b0f032]/50 transition-colors"
-                title="Portal Panitia"
-              >
-                <Shield className="w-4 h-4" />
-              </a>
             </div>
           </div>
 
@@ -158,12 +151,6 @@ export function Footer({ eventData }: FooterProps) {
               <li>
                 <Link href="/#faq" className="hover:text-[#b0f032] transition-colors">
                   FAQ & Pertanyaan Umum
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin/login" className="hover:text-[#b0f032] text-[#bfc2ff] font-semibold transition-colors flex items-center gap-1">
-                  <Shield className="w-3 h-3 text-[#b0f032]" />
-                  Login Portal Panitia
                 </Link>
               </li>
             </ul>

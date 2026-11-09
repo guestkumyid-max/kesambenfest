@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Flame, Search, Menu, X, Shield, ArrowRight, User } from 'lucide-react';
+import { Flame, Search, Menu, X, ArrowRight, User } from 'lucide-react';
 
 interface NavbarProps {
   eventName?: string;
@@ -42,8 +42,8 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             </div>
           )}
           <div className="flex items-center gap-2">
-            <span className="font-heading text-xl sm:text-2xl font-black uppercase tracking-wider text-white max-w-[200px] sm:max-w-none truncate">
-              {eventName || 'KESAMBEN FEST'}
+            <span className="font-heading text-xl sm:text-2xl font-black uppercase tracking-wider text-white whitespace-nowrap">
+              KESAMBENFEST
             </span>
             <span className="hidden sm:inline-block font-label-caps text-[10px] uppercase px-2 py-0.5 rounded-[2px] bg-[#04045e] text-[#bfc2ff] border border-[#bfc2ff]/20 font-bold">
               RUN ON SUNDAY 5K
@@ -73,14 +73,6 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
 
         {/* Action CTAs */}
         <div className="flex items-center gap-3">
-          <Link
-            href="/admin/login"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#191a29] border border-[#282938] hover:border-[#b0f032]/40 text-[#c7c5d3] hover:text-white text-xs font-bold uppercase tracking-wider transition-colors"
-          >
-            <Shield className="w-3.5 h-3.5 text-[#b0f032]" />
-            <span className="hidden xl:inline">Portal</span> Panitia
-          </Link>
-
           <Link
             href="/#races"
             className="inline-flex items-center justify-center bg-[#b0f032] text-[#233600] font-heading text-lg font-black tracking-wider uppercase px-5 sm:px-6 py-2 rounded-[2px] transition-transform duration-150 hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(176,240,50,0.3)] hover:bg-[#b6f638]"
@@ -138,15 +130,6 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             <Search className="w-4 h-4 text-[#b0f032]" />
             Cek Status Pendaftaran & Tiket
           </Link>
-          <div className="pt-2 border-t border-[#282938]">
-            <Link
-              href="/admin/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2.5 bg-[#191a29] border border-[#282938] text-center text-xs font-bold uppercase tracking-wider text-white block rounded-[2px]"
-            >
-              Login Dashboard Panitia
-            </Link>
-          </div>
         </div>
       )}
     </header>
