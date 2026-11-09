@@ -8,7 +8,7 @@ function getResendClient() {
 }
 
 function getFromEmail() {
-  return process.env.EMAIL_FROM || 'Nusantara Marathon <onboarding@resend.dev>';
+  return process.env.EMAIL_FROM || 'Kesamben Fest <tiket@kesambenfest.my.id>';
 }
 
 async function saveEmailLog({
@@ -102,11 +102,11 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
       htmlContent = `
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; color: #f8fafc; padding: 32px; border-radius: 12px;">
           <div style="border-bottom: 2px solid #22c55e; padding-bottom: 16px; margin-bottom: 24px;">
-            <h1 style="color: #22c55e; margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 1px;">Nusantara Marathon 2026</h1>
+            <h1 style="color: #22c55e; margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 1px;">Kesamben Fest 2026</h1>
             <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 14px;">Konfirmasi Pendaftaran Tiket Lari</p>
           </div>
           <p>Halo <strong>${recipientName}</strong>,</p>
-          <p>Terima kasih telah mendaftar di <strong>Nusantara Marathon 2026</strong>. Pendaftaran kamu telah kami terima dan saat ini menunggu proses pembayaran.</p>
+          <p>Terima kasih telah mendaftar di <strong>Kesamben Fest 2026</strong>. Pendaftaran kamu telah kami terima dan saat ini menunggu proses pembayaran.</p>
           
           <div style="background: #1e293b; padding: 20px; border-radius: 8px; margin: 24px 0; border: 1px solid #334155;">
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
@@ -145,7 +145,6 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
           <div style="background: #090d16; padding: 12px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #334155;">
             <p style="margin: 0; font-weight: bold; color: #f8fafc;">${p.fullName}</p>
             <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">
-              Nomor BIB: <span style="color: #22c55e; font-weight: bold;">${p.bibNumber}</span> | 
               Username: <span style="color: #38bdf8; font-weight: bold;">${p.username}</span> | 
               Jersey: ${p.jerseySize}
             </p>
@@ -156,7 +155,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
       htmlContent = `
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; color: #f8fafc; padding: 32px; border-radius: 12px;">
           <div style="border-bottom: 2px solid #22c55e; padding-bottom: 16px; margin-bottom: 24px;">
-            <h1 style="color: #22c55e; margin: 0; font-size: 24px;">Nusantara Marathon 2026</h1>
+            <h1 style="color: #22c55e; margin: 0; font-size: 24px;">Kesamben Fest 2026</h1>
             <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 14px;">Pembayaran Terverifikasi (LUNAS)</p>
           </div>
           <p>Halo <strong>${recipientName}</strong>,</p>
