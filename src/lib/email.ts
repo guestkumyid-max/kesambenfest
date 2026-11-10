@@ -81,9 +81,11 @@ export interface SendEmailParams {
     rejectionDescription?: string;
     participants?: {
       fullName: string;
-      bibNumber: string;
-      username: string;
-      jerseySize: string;
+      bibNumber?: string;
+      bibName?: string;
+      email?: string;
+      username?: string;
+      jerseySize?: string;
     }[];
   };
 }
@@ -143,10 +145,10 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
       const participantsListHtml = data.participants && data.participants.length > 0
         ? data.participants.map(p => `
           <div style="background: #090d16; padding: 12px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #334155;">
-            <p style="margin: 0; font-weight: bold; color: #f8fafc;">${p.fullName}</p>
+            <p style="margin: 0; font-weight: bold; color: #f8fafc; font-size: 14px;">${p.fullName}</p>
             <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">
-              Nomor BIB: <span style="color: #22c55e; font-weight: bold;">${p.bibNumber || '-'}</span> | 
-              Username: <span style="color: #38bdf8; font-weight: bold;">${p.username}</span>
+              Email: <span style="color: #38bdf8; font-weight: bold;">${p.email || '-'}</span> | 
+              Nama BIB: <span style="color: #22c55e; font-weight: bold;">${p.bibName || p.username || p.fullName}</span>
             </p>
           </div>
         `).join('')

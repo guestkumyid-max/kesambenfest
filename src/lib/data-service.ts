@@ -1357,6 +1357,8 @@ export const dataService = {
             participants: (typedReg.participants || []).map(p => ({
               fullName: p.full_name,
               bibNumber: p.bib_number,
+              bibName: p.bib_name || p.username || p.full_name,
+              email: p.email,
               username: p.username,
               jerseySize: p.jersey_size,
             })),
@@ -1393,6 +1395,8 @@ export const dataService = {
         participants: (reg.participants || []).map(p => ({
           fullName: p.full_name,
           bibNumber: p.bib_number,
+          bibName: p.bib_name || p.username || p.full_name,
+          email: p.email,
           username: p.username,
           jerseySize: p.jersey_size,
         })),
