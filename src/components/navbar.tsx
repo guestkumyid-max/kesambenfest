@@ -73,7 +73,7 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
         <div className="flex items-center gap-3">
           <Link
             href="/#races"
-            className="inline-flex items-center justify-center bg-[#b0f032] text-[#233600] font-heading text-lg font-black tracking-wider uppercase px-5 sm:px-6 py-2 rounded-[2px] transition-transform duration-150 hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(176,240,50,0.3)] hover:bg-[#b6f638]"
+            className="hidden lg:inline-flex items-center justify-center bg-[#b0f032] text-[#233600] font-heading text-lg font-black tracking-wider uppercase px-5 sm:px-6 py-2 rounded-[2px] transition-transform duration-150 hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(176,240,50,0.3)] hover:bg-[#b6f638]"
           >
             Daftar Sekarang
           </Link>
@@ -128,6 +128,16 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             <Search className="w-4 h-4 text-[#b0f032]" />
             Cek Status Pendaftaran & Tiket
           </Link>
+
+          <div className="pt-2">
+            <Link
+              href="/#races"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full inline-flex items-center justify-center bg-[#b0f032] text-[#233600] font-heading text-base font-black tracking-wider uppercase py-3 rounded-[2px] shadow-[0_4px_16px_rgba(176,240,50,0.3)] hover:bg-[#b6f638] transition-colors"
+            >
+              Daftar Sekarang
+            </Link>
+          </div>
         </div>
       )}
     </header>
