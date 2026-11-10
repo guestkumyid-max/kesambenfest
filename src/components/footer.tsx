@@ -27,9 +27,7 @@ export function Footer({ eventData }: FooterProps) {
           <div className="flex items-center gap-6 sm:gap-10 text-xs font-heading font-black tracking-wider text-[#918f9c] uppercase">
             <span className="hover:text-white transition-colors">KARANG TARUNA KESAMBEN</span>
             <span className="hover:text-white transition-colors">KECAMATAN KESAMBEN</span>
-            <span className="hover:text-white transition-colors">POCARI SWEAT</span>
-            <span className="hover:text-white transition-colors">KOMUNITAS LARI BLITAR</span>
-            <span className="hover:text-white transition-colors">UMKM KESAMBEN</span>
+            <span className="hover:text-white transition-colors">SMK PEMUDA 3</span>
           </div>
         </div>
       </div>
