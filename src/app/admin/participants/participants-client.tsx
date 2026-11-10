@@ -164,7 +164,13 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
                       <div className="text-[10px] text-[#918f9c]">{p.community || 'Individu'}</div>
                     </td>
                     <td className="py-3.5 px-4 font-mono text-[#918f9c]">
-                      <span className="text-[#918f9c]">{p.identity_type}:</span> {p.identity_number}
+                      {p.identity_number && p.identity_number !== '-' ? (
+                        <>
+                          <span className="text-[#918f9c]">{p.identity_type}:</span> {p.identity_number}
+                        </>
+                      ) : (
+                        <span className="text-slate-600">-</span>
+                      )}
                     </td>
                     <td className="py-3.5 px-4 text-[#918f9c]">
                       <div className="text-white">{p.email}</div>

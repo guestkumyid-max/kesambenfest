@@ -10,7 +10,7 @@ export type PaymentStatus = 'WAITING_VERIFICATION' | 'APPROVED' | 'REJECTED';
 
 export type DiscountType = 'PERCENTAGE' | 'NOMINAL';
 
-export type IdentityType = 'KTP' | 'KK' | 'Kartu Pelajar' | 'SIM' | 'Paspor';
+export type IdentityType = 'KTP' | 'KK' | 'Kartu Pelajar' | 'SIM' | 'Paspor' | '-';
 
 export type JerseySize = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL';
 

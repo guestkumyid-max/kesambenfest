@@ -33,8 +33,8 @@ interface ParticipantFormData {
   categoryVariant: string;
   birthDate: string;
   gender: 'L' | 'P';
-  identityType: IdentityType;
-  identityNumber: string;
+  identityType?: IdentityType;
+  identityNumber?: string;
   email: string;
   whatsapp: string;
   jerseySize: JerseySize;
@@ -63,7 +63,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
       birthDate: '',
       gender: 'L',
       identityType: 'KTP',
-      identityNumber: '',
+      identityNumber: '-',
       email: '',
       whatsapp: '',
       jerseySize: 'L',
@@ -118,7 +118,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
         birthDate: '',
         gender: 'L',
         identityType: 'KTP',
-        identityNumber: '',
+        identityNumber: '-',
         email: '',
         whatsapp: '',
         jerseySize: 'L',
@@ -186,7 +186,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
     for (let i = 0; i < participants.length; i++) {
       const p = participants[i];
       const pEmail = p.email?.trim() || picEmail?.trim();
-      if (!p.fullName || !p.birthDate || !p.identityNumber || !pEmail || !p.emergencyName || !p.emergencyPhone) {
+      if (!p.fullName || !p.birthDate || !pEmail || !p.emergencyName || !p.emergencyPhone) {
         setSubmitError(`Harap lengkapi semua field wajib pada Peserta ke-${i + 1}.`);
         return;
       }
@@ -205,6 +205,8 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
         participants: participants.map(p => ({
           ...p,
           bibName: (p.bibName || p.fullName).trim().slice(0, 16).toUpperCase(),
+          identityType: p.identityType || 'KTP',
+          identityNumber: p.identityNumber || '-',
           email: p.email || picEmail, // default to PIC email if empty
         })),
       };
@@ -390,7 +392,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
               {/* Full Name */}
               <div className="md:col-span-2">
                 <label className="block text-xs font-semibold text-slate-200 mb-2">
-                  Nama Lengkap Peserta (Sesuai KTP/Identitas) <span className="text-rose-400">*</span>
+                  Nama Lengkap Peserta <span className="text-rose-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -404,7 +406,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
                       handleParticipantChange(index, 'bibName', val.slice(0, 16).toUpperCase());
                     }
                   }}
-                  placeholder="Nama Lengkap Sesuai KTP"
+                  placeholder="Nama Lengkap Peserta"
                   className="form-input-field"
                 />
               </div>
@@ -457,39 +459,6 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
                   value={participant.birthDate}
                   onChange={e => handleParticipantChange(index, 'birthDate', e.target.value)}
                   className="form-input-field"
-                />
-              </div>
-
-              {/* Identity Type */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-2">
-                  Jenis Identitas <span className="text-rose-400">*</span>
-                </label>
-                <select
-                  value={participant.identityType}
-                  onChange={e => handleParticipantChange(index, 'identityType', e.target.value as IdentityType)}
-                  className="form-input-field"
-                >
-                  <option value="KTP">KTP (Kartu Tanda Penduduk)</option>
-                  <option value="KK">KK (Kartu Keluarga)</option>
-                  <option value="Kartu Pelajar">Kartu Pelajar (Anak/Remaja)</option>
-                  <option value="SIM">SIM</option>
-                  <option value="Paspor">Paspor</option>
-                </select>
-              </div>
-
-              {/* Identity Number */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-2">
-                  Nomor Identitas (NIK KTP / No KK) <span className="text-rose-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={participant.identityNumber}
-                  onChange={e => handleParticipantChange(index, 'identityNumber', e.target.value)}
-                  placeholder="NIK KTP / Nomor KK"
-                  className="form-input-field font-mono"
                 />
               </div>
 

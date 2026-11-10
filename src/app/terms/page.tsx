@@ -60,11 +60,11 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2 font-heading">
               <Users className="w-4 h-4 text-[#b0f032]" />
-              2. Ketentuan Peserta & Identitas
+              2. Ketentuan Peserta
             </h2>
             <ul className="list-disc list-inside space-y-1.5 pl-2">
               <li><strong>Batasan Usia:</strong> <strong>Tidak ada batas usia</strong>. Terbuka untuk umum, anak-anak, remaja, pemuda, keluarga, lansia, dan seluruh komunitas lari.</li>
-              <li><strong>Identitas Resmi:</strong> Pendaftaran diverifikasi menggunakan kartu identitas <strong>KTP atau Kartu Keluarga (KK)</strong>, atau Kartu Pelajar bagi anak/remaja.</li>
+              <li><strong>Data Peserta:</strong> Pendaftaran mencantumkan nama lengkap, nomor WhatsApp, email aktif, dan kontak darurat yang dapat dihubungi.</li>
               <li><strong>Kesehatan Fisik:</strong> Peserta menyatakan dalam kondisi fisik yang sehat dan siap mengikuti aktivitas jalan/lari santai 5K.</li>
             </ul>
           </section>

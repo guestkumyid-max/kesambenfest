@@ -396,7 +396,6 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                 <th className="py-3 px-3">Nama Lengkap</th>
                 <th className="py-3 px-3">Identitas</th>
                 <th className="py-3 px-3">Gender / Usia</th>
-                <th className="py-3 px-3">Jersey</th>
                 <th className="py-3 px-3">Gol. Darah</th>
                 <th className="py-3 px-3">Kontak Darurat</th>
               </tr>
@@ -416,13 +415,18 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                     <div className="text-[10px] text-[#918f9c]">{p.email}</div>
                   </td>
                   <td className="py-3 px-3">
-                    <span className="text-[#918f9c]">{p.identity_type}:</span> {p.identity_number}
+                    {p.identity_number && p.identity_number !== '-' ? (
+                      <>
+                        <span className="text-[#918f9c]">{p.identity_type}:</span> {p.identity_number}
+                      </>
+                    ) : (
+                      <span className="text-slate-600">-</span>
+                    )}
                   </td>
                   <td className="py-3 px-3">
                     {p.gender === 'L' ? 'Laki-laki' : 'Perempuan'}
                     <div className="text-[10px] text-[#918f9c]">Lahir: {p.birth_date}</div>
                   </td>
-                  <td className="py-3 px-3 font-bold text-[#b0f032] font-mono">{p.jersey_size}</td>
                   <td className="py-3 px-3">{p.blood_type || '-'}</td>
                   <td className="py-3 px-3 text-[#918f9c]">
                     <div className="font-semibold text-white">{p.emergency_name}</div>

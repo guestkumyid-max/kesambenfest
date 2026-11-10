@@ -47,7 +47,7 @@ const defaultEvent: EventInfo = {
   route_info:
     'Rute 5K melintasi kawasan asri dan udara sejuk pedesaan Kecamatan Kesamben, Kabupaten Blitar. Lintasan datar (flat) ramah pemula dan keluarga, dilengkapi pos hidrasi, tim medis siaga, serta marshal Karang Taruna di setiap titik persimpangan. Tidak ada batas Cut Off Time (COT).',
   regulations:
-    '1. Aktivitas Fun Run 5K: Event ini bertema lari santai (fun run) dan TIDAK ADA batas Cut Off Time (COT).\n2. Waktu Pelaksanaan: Start race dimulai pukul 05:30 WIB (Minggu, 20 Desember 2026). Seluruh peserta wajib hadir di lokasi kumpul 30 menit sebelum race dimulai (pukul 05:00 WIB).\n3. Batasan Usia & Identitas: Tidak ada batasan usia untuk mengikuti kegiatan ini (terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari). Identitas pendaftaran menggunakan KTP / KK.\n4. Nomor BIB & Eliminasi: Seluruh peserta wajib memasang nomor BIB resmi selama perlombaan. Panitia berhak mengeliminasi peserta yang tanpa menggunakan nomor BIB ketika race berlangsung.\n5. Pengambilan Nomor BIB: Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.\n6. Larangan Minuman Keras & Diskriminasi: Dilarang membawa alkohol serta zat terlarang lainnya. No space for rasisme, ujaran kebencian, SARA, dan LGBT.\n7. Ganti Rugi Kerusuhan: Melakukan kerusuhan di lokasi acara atau radius kurang dari 5 km dari lokasi wajib mengganti seluruh biaya kerugian yang ditimbulkan.\n8. Tanggung Jawab Barang Pribadi: Untuk barang pribadi peserta yang hilang 100% adalah tanggung jawab peserta.\n9. Dokumentasi & Publikasi: Peserta menyetujui seluruh dokumen baik foto maupun video peserta yang diambil oleh tim official akan dipublish di akun official sosial media Kesamben Fest.\n10. Fasilitas Peserta: Official Medic siaga, Free Fast Cleaning Shoes, Nomor BIB Resmi, Medali Finisher, Refreshment & Isotonik, serta Kupon Doorprize.',
+    '1. Aktivitas Fun Run 5K: Event ini bertema lari santai (fun run) dan TIDAK ADA batas Cut Off Time (COT).\n2. Waktu Pelaksanaan: Start race dimulai pukul 05:30 WIB (Minggu, 20 Desember 2026). Seluruh peserta wajib hadir di lokasi kumpul 30 menit sebelum race dimulai (pukul 05:00 WIB).\n3. Batasan Usia: Tidak ada batasan usia untuk mengikuti kegiatan ini (terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari).\n4. Nomor BIB & Eliminasi: Seluruh peserta wajib memasang nomor BIB resmi selama perlombaan. Panitia berhak mengeliminasi peserta yang tanpa menggunakan nomor BIB ketika race berlangsung.\n5. Pengambilan Nomor BIB: Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.\n6. Larangan Minuman Keras & Diskriminasi: Dilarang membawa alkohol serta zat terlarang lainnya. No space for rasisme, ujaran kebencian, SARA, dan LGBT.\n7. Ganti Rugi Kerusuhan: Melakukan kerusuhan di lokasi acara atau radius kurang dari 5 km dari lokasi wajib mengganti seluruh biaya kerugian yang ditimbulkan.\n8. Tanggung Jawab Barang Pribadi: Untuk barang pribadi peserta yang hilang 100% adalah tanggung jawab peserta.\n9. Dokumentasi & Publikasi: Peserta menyetujui seluruh dokumen baik foto maupun video peserta yang diambil oleh tim official akan dipublish di akun official sosial media Kesamben Fest.\n10. Fasilitas Peserta: Official Medic siaga, Free Fast Cleaning Shoes, Nomor BIB Resmi, Medali Finisher, Refreshment & Isotonik, serta Kupon Doorprize.',
   faq: [
     {
       question: 'Kapan dan di mana pengambilan Nomor BIB?',
@@ -57,7 +57,7 @@ const defaultEvent: EventInfo = {
     {
       question: 'Apakah ada batasan usia dan Cut Off Time (COT)?',
       answer:
-        'Tidak ada batasan usia (semua usia boleh ikut, identitas KTP/KK). Aktivitas bertema Fun Run 5K sehingga tidak ada batasan Cut Off Time (COT).',
+        'Tidak ada batasan usia (semua usia boleh ikut, terbuka untuk umum, keluarga, dan komunitas). Aktivitas bertema Fun Run 5K sehingga tidak ada batasan Cut Off Time (COT).',
     },
     {
       question: 'Apa saja fasilitas yang didapatkan peserta?',
@@ -748,11 +748,16 @@ export const dataService = {
   // 6. DUPLICATE CHECK
   async checkDuplicateParticipant(
     eventId: string,
-    identityNumber: string,
-    email: string
+    identityNumber?: string,
+    email?: string
   ): Promise<{ isDuplicate: boolean; reason?: string }> {
-    const cleanId = identityNumber.trim();
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanId = (identityNumber || '').trim();
+    const cleanEmail = (email || '').trim().toLowerCase();
+
+    // Skip duplicate check if identity number is not collected
+    if (!cleanId || cleanId === '-' || cleanId === 'NIK_TIDAK_DIPERLUKAN') {
+      return { isDuplicate: false };
+    }
 
     // Check in Supabase first (most reliable)
     const admin = createAdminClient();
@@ -813,8 +818,8 @@ export const dataService = {
       categoryVariant?: string;
       birthDate: string;
       gender: 'L' | 'P';
-      identityType: IdentityType;
-      identityNumber: string;
+      identityType?: IdentityType;
+      identityNumber?: string;
       email: string;
       whatsapp?: string;
       jerseySize?: JerseySize;
@@ -890,8 +895,8 @@ export const dataService = {
             whatsapp: p.whatsapp?.trim() || null,
             birth_date: p.birthDate,
             gender: p.gender,
-            identity_type: p.identityType,
-            identity_number: p.identityNumber.trim(),
+            identity_type: p.identityType || 'KTP',
+            identity_number: (p.identityNumber || '-').trim(),
             category_variant: p.categoryVariant || pkg.name,
             jersey_size: p.jerseySize || 'M',
             blood_type: p.bloodType || null,
@@ -1053,8 +1058,8 @@ export const dataService = {
         whatsapp: p.whatsapp?.trim(),
         birth_date: p.birthDate,
         gender: p.gender,
-        identity_type: p.identityType,
-        identity_number: p.identityNumber.trim(),
+        identity_type: p.identityType || 'KTP',
+        identity_number: (p.identityNumber || '-').trim(),
         category_variant: p.categoryVariant || `${pkg.name}`,
         jersey_size: p.jerseySize || 'M',
         blood_type: p.bloodType,

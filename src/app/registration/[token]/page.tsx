@@ -200,12 +200,14 @@ export default async function RegistrationDetailPage({ params }: RegistrationDet
                       <span className="text-[#918f9c] block font-label-caps text-[10px]">Gol. Darah:</span>
                       <span className="font-mono text-white font-bold">{participant.blood_type || '-'}</span>
                     </div>
-                    <div className="col-span-2">
-                      <span className="text-[#918f9c] block font-label-caps text-[10px]">
-                        Identitas ({participant.identity_type}):
-                      </span>
-                      <span className="font-mono text-white">{participant.identity_number}</span>
-                    </div>
+                    {participant.identity_number && participant.identity_number !== '-' && (
+                      <div className="col-span-2">
+                        <span className="text-[#918f9c] block font-label-caps text-[10px]">
+                          Identitas ({participant.identity_type}):
+                        </span>
+                        <span className="font-mono text-white">{participant.identity_number}</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Emergency Contact */}
