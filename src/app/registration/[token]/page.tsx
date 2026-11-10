@@ -222,7 +222,7 @@ export default async function RegistrationDetailPage({ params }: RegistrationDet
               <div className="flex items-center gap-2">
                 <Ticket className="w-4 h-4 text-[#b0f032]" />
                 <h4 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider font-heading">
-                  Informasi Pengambilan Nomor BIB (Race Pack)
+                  Informasi Pengambilan Nomor BIB
                 </h4>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#c7c5d3] pt-2 border-t border-[#282938]/60">

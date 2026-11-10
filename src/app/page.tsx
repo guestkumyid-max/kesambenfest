@@ -509,7 +509,7 @@ export default async function HomePage() {
                 FASILITAS PESERTA // KESAMBEN FEST
               </span>
               <h2 className="font-headline-xl text-4xl sm:text-5xl uppercase text-white tracking-tight font-black">
-                RACE PACK & FASILITAS PESERTA
+                NOMOR BIB & FASILITAS PESERTA
               </h2>
               <p className="font-body text-sm sm:text-base text-[#c7c5d3] mt-2">
                 Setiap peserta resmi berhak mendapatkan perlengkapan lari berkualitas dari panitia Karang Taruna Kesamben Fest.
@@ -920,7 +920,7 @@ export default async function HomePage() {
                     </div>
                     <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <Activity className="w-5 h-5 text-[#b0f032] shrink-0" />
-                      <span className="font-semibold text-white">E-Ticket & QR Race Pack</span>
+                      <span className="font-semibold text-white">E-Ticket & QR Nomor BIB</span>
                     </div>
                     <div className="flex items-center gap-2.5 p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <Shield className="w-5 h-5 text-[#b0f032] shrink-0" />

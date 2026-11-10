@@ -31,7 +31,7 @@ const defaultFaqs: FaqItem[] = [
   {
     question: 'Apa saja fasilitas yang didapatkan peserta?',
     answer:
-      'Setiap peserta mendapatkan Nomor BIB resmi, Medali Finisher 3D, Free Fast Cleaning Shoes di venue, dukungan Official Medic siaga, hidrasi & refreshment, serta kupon doorprize. Paket pendaftaran saat ini tidak mencakup jersey lari.',
+      'Setiap peserta mendapatkan Nomor BIB resmi, Medali Finisher 3D, Free Fast Cleaning Shoes di venue, dukungan Official Medic siaga, hidrasi & refreshment, serta kupon doorprize.',
   },
 ];
 

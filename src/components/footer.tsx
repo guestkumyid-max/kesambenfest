@@ -113,7 +113,7 @@ export function Footer({ eventData }: FooterProps) {
               </li>
               <li>
                 <Link href="/#loot" className="hover:text-[#b0f032] transition-colors">
-                  Jersey & Medali Finisher
+                  Medali Finisher 3D
                 </Link>
               </li>
               <li>
@@ -147,7 +147,7 @@ export function Footer({ eventData }: FooterProps) {
               </li>
               <li>
                 <Link href="/#loot" className="hover:text-[#b0f032] transition-colors">
-                  Pengambilan Race Pack
+                  Pengambilan Nomor BIB
                 </Link>
               </li>
               <li>

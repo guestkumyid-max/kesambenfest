@@ -11,7 +11,7 @@ export default async function AdminParticipantsPage() {
           Master Peserta & Nomor BIB
         </h1>
         <p className="text-xs sm:text-sm text-slate-400">
-          Data seluruh pelari resmi, alokasi nomor BIB, username sistem, ukuran jersey, dan kontak darurat.
+          Data seluruh pelari resmi, alokasi nomor BIB, username sistem, dan kontak darurat.
         </p>
       </div>
 

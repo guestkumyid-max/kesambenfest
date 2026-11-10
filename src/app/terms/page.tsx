@@ -73,7 +73,7 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2 font-heading">
               <Ticket className="w-4 h-4 text-[#b0f032]" />
-              3. Pendaftaran & Pengambilan Nomor BIB (Race Pack)
+              3. Pendaftaran & Pengambilan Nomor BIB
             </h2>
             <ul className="list-disc list-inside space-y-1.5 pl-2">
               <li><strong>Jadwal Pengambilan BIB:</strong> Dilayani pada <strong>tanggal 16 - 17 Desember 2026</strong>.</li>
@@ -145,7 +145,6 @@ export default function TermsPage() {
               <li><strong>Medali Finisher 3D:</strong> Diberikan kepada pelari yang berhasil menyelesaikan rute 5K.</li>
               <li><strong>Nomor BIB Resmi & Kupon Doorprize:</strong> Mendapatkan nomor BIB fisik dan kesempatan memenangkan doorprize.</li>
               <li><strong>Refreshment:</strong> Air mineral dingin dan minuman isotonik hidrasi di pos lintasan dan garis finish.</li>
-              <li><em>Catatan: Paket pendaftaran saat ini tidak mencakup jersey lari.</em></li>
             </ul>
           </section>
 

@@ -17,7 +17,6 @@ interface ParticipantsClientProps {
 export function ParticipantsClient({ participants, initialParticipants }: ParticipantsClientProps) {
   const allParticipants = participants || initialParticipants || [];
   const [search, setSearch] = useState('');
-  const [jerseyFilter, setJerseyFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
   // Filter logic
@@ -29,17 +28,10 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
       p.email.toLowerCase().includes(search.toLowerCase()) ||
       p.registration_code.toLowerCase().includes(search.toLowerCase());
 
-    const matchesJersey = !jerseyFilter || p.jersey_size === jerseyFilter;
     const matchesStatus = !statusFilter || p.status === statusFilter;
 
-    return matchesSearch && matchesJersey && matchesStatus;
+    return matchesSearch && matchesStatus;
   });
-
-  // Jersey size count summary
-  const jerseyCounts = allParticipants.reduce<Record<string, number>>((acc, p) => {
-    acc[p.jersey_size] = (acc[p.jersey_size] || 0) + 1;
-    return acc;
-  }, {});
 
   // Export to CSV
   const handleExportCSV = () => {
@@ -55,7 +47,6 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
       'Identity Number',
       'Email',
       'WhatsApp',
-      'Jersey Size',
       'Blood Type',
       'Community',
       'Emergency Name',
@@ -77,7 +68,6 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
       `"${p.identity_number}"`,
       `"${p.email}"`,
       `"${p.whatsapp || ''}"`,
-      `"${p.jersey_size}"`,
       `"${p.blood_type || ''}"`,
       `"${p.community || ''}"`,
       `"${p.emergency_name}"`,
@@ -99,29 +89,6 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
 
   return (
     <div className="space-y-6 font-body">
-      {/* Jersey Size Summary Chips */}
-      <div className="bg-[#1d1e2d] border border-[#282938] rounded-xl p-4 shadow-md">
-        <div className="font-label-caps text-[10px] font-bold text-[#918f9c] uppercase tracking-wider mb-2">
-          Rekap Ukuran Jersey ({filtered.length} Peserta):
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'].map(size => (
-            <div
-              key={size}
-              onClick={() => setJerseyFilter(jerseyFilter === size ? '' : size)}
-              className={`px-3 py-1.5 rounded-[2px] border text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors ${
-                jerseyFilter === size
-                  ? 'bg-[#b0f032] text-[#233600] border-[#b0f032]'
-                  : 'bg-[#111220] border-[#282938] text-[#c7c5d3] hover:border-[#b0f032]/40'
-              }`}
-            >
-              <span className="font-label-caps">{size}:</span>
-              <span className="font-mono">{jerseyCounts[size] || 0}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Search & Filter Toolbar */}
       <div className="bg-[#1d1e2d] border border-[#282938] rounded-xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-md">
         <div className="relative flex-1">
@@ -136,19 +103,6 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <select
-            value={jerseyFilter}
-            onChange={e => setJerseyFilter(e.target.value)}
-            className="form-input-field !w-auto text-xs"
-          >
-            <option value="">Semua Jersey</option>
-            {['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'].map(s => (
-              <option key={s} value={s}>
-                Jersey {s}
-              </option>
-            ))}
-          </select>
-
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
@@ -181,7 +135,6 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
                 <th className="py-3.5 px-4">Username</th>
                 <th className="py-3.5 px-4">Nama Peserta</th>
                 <th className="py-3.5 px-4">Identitas (NIK)</th>
-                <th className="py-3.5 px-4">Jersey</th>
                 <th className="py-3.5 px-4">Kontak</th>
                 <th className="py-3.5 px-4">Status Pembayaran</th>
                 <th className="py-3.5 px-4 text-right">ID Registrasi</th>
@@ -190,7 +143,7 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
             <tbody className="divide-y divide-[#282938]/60">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-[#918f9c]">
+                  <td colSpan={7} className="py-12 text-center text-[#918f9c]">
                     Tidak ada data peserta yang ditemukan.
                   </td>
                 </tr>
@@ -212,11 +165,6 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
                     </td>
                     <td className="py-3.5 px-4 font-mono text-[#918f9c]">
                       <span className="text-[#918f9c]">{p.identity_type}:</span> {p.identity_number}
-                    </td>
-                    <td className="py-3.5 px-4 font-bold text-white">
-                      <span className="px-2 py-0.5 rounded-[2px] bg-[#111220] border border-[#282938] text-[#b0f032] font-mono">
-                        {p.jersey_size}
-                      </span>
                     </td>
                     <td className="py-3.5 px-4 text-[#918f9c]">
                       <div className="text-white">{p.email}</div>

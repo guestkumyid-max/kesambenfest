@@ -186,7 +186,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
           </div>
 
           <div style="background: #090d16; border: 1px solid #334155; padding: 16px; border-radius: 8px; margin: 20px 0; font-size: 13px;">
-            <p style="margin: 0 0 8px 0; font-weight: bold; color: #22c55e; font-size: 14px;">📌 PENGAMBILAN NOMOR BIB (RACE PACK):</p>
+            <p style="margin: 0 0 8px 0; font-weight: bold; color: #22c55e; font-size: 14px;">📌 PENGAMBILAN NOMOR BIB:</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Tanggal:</strong> 16 - 17 Desember 2026</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Lokasi:</strong> Raya Coffe Kesamben</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Syarat:</strong> Membawa bukti nomor registrasi (<strong>${data.registrationCode}</strong>)</p>
