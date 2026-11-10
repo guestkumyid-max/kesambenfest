@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Flame, Search, Menu, X, ArrowRight, User } from 'lucide-react';
+import { Search, Menu, X, ArrowRight, User } from 'lucide-react';
 
 interface NavbarProps {
   eventName?: string;
@@ -32,15 +32,13 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          {logoUrl ? (
-            <div className="h-10 max-w-[140px] flex items-center justify-center p-1 bg-white/95 rounded-md shadow-sm group-hover:scale-105 transition-transform">
-              <img src={logoUrl} alt={eventName || 'Logo Event'} className="max-h-full max-w-full object-contain" />
-            </div>
-          ) : (
-            <div className="w-9 h-9 rounded-sm bg-[#b0f032] flex items-center justify-center text-[#233600] font-black shadow-[0_0_15px_rgba(176,240,50,0.35)] group-hover:scale-105 transition-transform">
-              <Flame className="w-5 h-5 fill-current stroke-[2.5]" />
-            </div>
-          )}
+          <div className="h-11 sm:h-12 px-2 py-1 bg-white rounded-lg shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+            <img
+              src={logoUrl && !logoUrl.includes('images.unsplash.com') ? logoUrl : '/images/logo-run-on-sunday.png'}
+              alt={eventName || 'Run On Sunday 5K - Kesamben Fest'}
+              className="h-full w-auto object-contain"
+            />
+          </div>
           <div className="flex items-center gap-2">
             <span className="font-heading text-xl sm:text-2xl font-black uppercase tracking-wider text-white whitespace-nowrap">
               KESAMBENFEST

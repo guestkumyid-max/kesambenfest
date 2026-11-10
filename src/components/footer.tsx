@@ -1,13 +1,14 @@
 import Link from 'next/link';
-import { Flame, Radio, Share2, Globe, Mail, Phone, MapPin } from 'lucide-react';
+import { Radio, Share2, Globe, Mail, Phone, MapPin } from 'lucide-react';
 
 interface FooterProps {
   eventData?: {
-    name: string;
-    whatsapp_number: string;
-    contact_email: string;
-    instagram_url: string;
-    event_location: string;
+    name?: string;
+    logo_url?: string;
+    whatsapp_number?: string;
+    contact_email?: string;
+    instagram_url?: string;
+    event_location?: string;
   };
 }
 
@@ -15,6 +16,10 @@ export function Footer({ eventData }: FooterProps) {
   const whatsapp = (eventData?.whatsapp_number || '6285152043694').replace(/\D/g, '') || '6285152043694';
   const email = eventData?.contact_email || 'tiket@kesambenfest.my.id';
   const location = eventData?.event_location || 'Kecamatan Kesamben, Kabupaten Blitar, Jawa Timur';
+  const logo =
+    eventData?.logo_url && !eventData.logo_url.includes('images.unsplash.com')
+      ? eventData.logo_url
+      : '/images/logo-run-on-sunday.png';
 
   return (
     <footer className="w-full bg-[#0c0d1b] text-[#e2e1f5] border-t border-[#282938] mt-auto">
@@ -37,13 +42,28 @@ export function Footer({ eventData }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
           {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-heading text-3xl font-black uppercase text-white tracking-wider">
-                KESAMBENFEST
-              </span>
-              <span className="font-label-caps text-[10px] text-[#b0f032] uppercase bg-[#1d1e2d] border border-[#282938] px-2 py-0.5 rounded-[2px] font-bold">
-                RUN ON SUNDAY 5K
-              </span>
+            <div className="flex items-center gap-3.5 mb-3">
+              <Link
+                href="/"
+                className="h-14 sm:h-16 px-2.5 py-1.5 bg-white rounded-lg shadow-sm flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
+                title="Run On Sunday 5K - Kesamben Fest"
+              >
+                <img
+                  src={logo}
+                  alt={eventData?.name || 'Run On Sunday 5K - Kesamben Fest'}
+                  className="h-full w-auto object-contain"
+                />
+              </Link>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-heading text-2xl sm:text-3xl font-black uppercase text-white tracking-wider">
+                    KESAMBENFEST
+                  </span>
+                </div>
+                <span className="inline-block mt-0.5 font-label-caps text-[10px] text-[#b0f032] uppercase bg-[#1d1e2d] border border-[#282938] px-2 py-0.5 rounded-[2px] font-bold">
+                  RUN ON SUNDAY 5K
+                </span>
+              </div>
             </div>
             <p className="font-body-sm text-xs sm:text-sm text-[#c7c5d3] max-w-sm leading-relaxed">
               Ajang lari santai 5K yang diinisiasi oleh Kesamben Fest bersama Karang Taruna warga Kecamatan Kesamben, Kabupaten Blitar. Menyehatkan warga, mempererat silaturahmi, dan memajukan potensi lokal.
