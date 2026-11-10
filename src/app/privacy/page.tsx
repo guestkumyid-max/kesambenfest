@@ -35,7 +35,7 @@ export default function PrivacyPage() {
               1. PENGUMPULAN DATA PRIBADI
             </h2>
             <p>
-              Kami mengumpulkan data nama lengkap, nomor identitas (NIK/Passport), tanggal lahir, kontak darurat, golongan darah, dan ukuran jersey atlet semata-mata untuk keperluan operasional perlombaan, asuransi pelari, pencatatan timing chip RFID, dan penanganan medis darurat.
+              Kami mengumpulkan data nama lengkap, nomor identitas (NIK KTP / KK / Kartu Pelajar), tanggal lahir, kontak darurat, golongan darah, dan nomor WhatsApp semata-mata untuk keperluan operasional perlombaan, verifikasi nomor BIB, dan penanganan medis darurat.
             </p>
           </section>
 

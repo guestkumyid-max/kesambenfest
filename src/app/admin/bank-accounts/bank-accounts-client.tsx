@@ -18,7 +18,7 @@ export function BankAccountsClient({ initialBankAccounts }: BankAccountsClientPr
     setEditingBank({
       bank_name: '',
       account_number: '',
-      account_holder: 'PT NUSANTARA EVENT LARI',
+      account_holder: 'PANITIA KESAMBEN FEST',
       logo_url: '',
       is_active: true,
       sort_order: banks.length + 1,
@@ -173,7 +173,7 @@ export function BankAccountsClient({ initialBankAccounts }: BankAccountsClientPr
                   required
                   value={editingBank.account_holder || ''}
                   onChange={e => setEditingBank({ ...editingBank, account_holder: e.target.value })}
-                  placeholder="Contoh: PT NUSANTARA EVENT LARI"
+                  placeholder="Contoh: PANITIA KESAMBEN FEST"
                   className="form-input-field"
                 />
               </div>

@@ -14,24 +14,24 @@ interface FaqAccordionProps {
 
 const defaultFaqs: FaqItem[] = [
   {
-    question: 'Kapan dan di mana pengambilan race pack (BIB & jersey) dilaksanakan?',
+    question: 'Kapan dan di mana pengambilan Nomor BIB dilaksanakan?',
     answer:
-      'Pengambilan Race Pack akan diselenggarakan H-2 hingga H-1 sebelum hari acara di Sekretariat Panitia Kesamben Fest (Kecamatan Kesamben, Kabupaten Blitar). Peserta cukup menunjukkan email konfirmasi pendaftaran atau E-Ticket digital.',
+      'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben. Peserta wajib membawa bukti nomor registrasi (e-ticket). Pengambilan Nomor BIB dapat diwakilkan dengan membawa bukti nomor registrasi peserta yang diwakilkan. Pelayanan hanya dilayani pada tempat, tanggal, dan jam yang ditentukan panitia.',
   },
   {
-    question: 'Apakah nomor BIB dan tiket pendaftaran bisa dipindahtangankan?',
+    question: 'Apakah ada batasan usia dan Cut Off Time (COT)?',
     answer:
-      'Nomor dada (BIB) dan tiket terdaftar atas nama peserta bersangkutan untuk keperluan keselamatan dan undian doorprize. Jika ada perubahan data darurat, silakan konfirmasi ke panitia Karang Taruna via WhatsApp.',
+      'Tidak ada batasan usia! Kegiatan ini terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari dengan syarat identitas KTP / KK. Acara berkonsep Fun Run 5K sehingga tidak ada batasan Cut Off Time (COT).',
   },
   {
-    question: 'Bagaimana kondisi rute Run On Sunday 5K?',
+    question: 'Kapan jadwal Race Day dan jam berapa peserta harus hadir?',
     answer:
-      'Rute sepanjang 5 Kilometer melintasi jalanan asri Kecamatan Kesamben yang sejuk dan aman. Marshall dari Karang Taruna serta pihak keamanan setempat siaga di setiap persimpangan jalan untuk memandu peserta.',
+      'Race Day diselenggarakan pada hari Minggu, 20 Desember 2026. Start (flag-off) dimulai tepat pukul 05:30 WIB. Seluruh peserta wajib hadir di lokasi kumpul minimal 30 menit sebelum race dimulai (pukul 05:00 WIB).',
   },
   {
-    question: 'Bagaimana mekanisme verifikasi pembayaran transfer?',
+    question: 'Apa saja fasilitas yang didapatkan peserta?',
     answer:
-      'Setelah mengunggah bukti transfer, panitia Kesamben Fest akan memverifikasi dalam waktu 1x24 jam. Setelah disetujui, notifikasi email otomatis dan E-Ticket resmi akan langsung terbit.',
+      'Setiap peserta mendapatkan Nomor BIB resmi, Medali Finisher 3D, Free Fast Cleaning Shoes di venue, dukungan Official Medic siaga, hidrasi & refreshment, serta kupon doorprize. Paket pendaftaran saat ini tidak mencakup jersey lari.',
   },
 ];
 

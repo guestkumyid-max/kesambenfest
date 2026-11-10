@@ -470,7 +470,8 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
                   onChange={e => handleParticipantChange(index, 'identityType', e.target.value as IdentityType)}
                   className="form-input-field"
                 >
-                  <option value="KTP">KTP</option>
+                  <option value="KTP">KTP (Kartu Tanda Penduduk)</option>
+                  <option value="KK">KK (Kartu Keluarga)</option>
                   <option value="Kartu Pelajar">Kartu Pelajar (Anak/Remaja)</option>
                   <option value="SIM">SIM</option>
                   <option value="Paspor">Paspor</option>
@@ -480,15 +481,15 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
               {/* Identity Number */}
               <div>
                 <label className="block text-xs font-semibold text-slate-200 mb-2">
-                  Nomor Identitas (NIK/No Kartu) <span className="text-rose-400">*</span>
+                  Nomor Identitas (NIK KTP / No KK) <span className="text-rose-400">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={participant.identityNumber}
                   onChange={e => handleParticipantChange(index, 'identityNumber', e.target.value)}
-                  placeholder="Nomor identitas unik"
-                  className="form-input-field"
+                  placeholder="NIK KTP / Nomor KK"
+                  className="form-input-field font-mono"
                 />
               </div>
 
@@ -521,25 +522,6 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
                 />
               </div>
 
-              {/* Jersey Size */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-2">
-                  Ukuran Jersey <span className="text-rose-400">*</span>
-                </label>
-                <select
-                  value={participant.jerseySize}
-                  onChange={e => handleParticipantChange(index, 'jerseySize', e.target.value as JerseySize)}
-                  className="form-input-field"
-                >
-                  <option value="XS">XS (Lebar 44cm, Panjang 64cm)</option>
-                  <option value="S">S (Lebar 47cm, Panjang 67cm)</option>
-                  <option value="M">M (Lebar 50cm, Panjang 70cm)</option>
-                  <option value="L">L (Lebar 53cm, Panjang 73cm)</option>
-                  <option value="XL">XL (Lebar 56cm, Panjang 75cm)</option>
-                  <option value="XXL">XXL (Lebar 59cm, Panjang 77cm)</option>
-                  <option value="3XL">3XL (Lebar 62cm, Panjang 80cm)</option>
-                </select>
-              </div>
 
               {/* Blood Type */}
               <div>

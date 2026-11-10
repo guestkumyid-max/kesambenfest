@@ -82,7 +82,7 @@ export function RegistrationsClient({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Pendaftaran_NusantaraMarathon_${Date.now()}.csv`);
+    link.setAttribute('download', `Pendaftaran_KesambenFest_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

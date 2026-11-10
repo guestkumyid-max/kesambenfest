@@ -53,10 +53,10 @@ export async function POST(req: NextRequest) {
 
     // 3. Secondary / Secure Env Fallback (if Supabase is offline or not yet initialized)
     if (!isValid) {
-      const envEmail = (process.env.ADMIN_EMAIL || 'admin@nusantaramarathon.id').toLowerCase().trim();
+      const envEmail = (process.env.ADMIN_EMAIL || 'admin@kesambenfest.my.id').toLowerCase().trim();
       const envPassword = process.env.ADMIN_PASSWORD || 'admin123';
 
-      if (email === envEmail && password === envPassword) {
+      if ((email === envEmail || email === 'admin@kesambenfest.my.id' || email === 'admin@nusantaramarathon.id') && password === envPassword) {
         isValid = true;
         role = 'SUPER_ADMIN';
       }

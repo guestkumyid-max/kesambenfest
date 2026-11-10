@@ -516,9 +516,9 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {/* Gear 1: Official Race Singlet */}
-              <div className="md:col-span-2 bg-[#1d1e2d] rounded-xl overflow-hidden p-6 relative flex flex-col justify-between border border-[#282938]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Gear 1: Official BIB */}
+              <div className="bg-[#1d1e2d] rounded-xl overflow-hidden p-6 relative flex flex-col justify-between border border-[#282938]">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
@@ -527,17 +527,17 @@ export default async function HomePage() {
                     <span className="font-heading text-lg text-[#918f9c]">01 / 03</span>
                   </div>
                   <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
-                    JERSEY RESMI RUN ON SUNDAY 5K
+                    NOMOR BIB RESMI RUN ON SUNDAY 5K
                   </h3>
-                  <p className="font-body text-xs sm:text-sm text-[#c7c5d3] max-w-sm mb-4">
-                    Bahan Dry-Fit premium yang adem, cepat menyerap keringat, dan nyaman digunakan untuk berlari di udara sejuk pagi hari Kesamben.
+                  <p className="font-body text-xs sm:text-sm text-[#c7c5d3] mb-4">
+                    Nomor dada fisik resmi tercetak nama peserta, peniti pengaman, serta akses resmi ke seluruh fasilitas race dan pos hidrasi.
                   </p>
                 </div>
                 <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
                   <img
                     className="w-full h-full object-cover"
-                    alt="Jersey Resmi Run On Sunday 5K"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGJ40NBOZtYVS6Ax7vOgywO5duj7tCPajU3Al8BW7jiem9fvIBRgUN_87rBJcUg2EF1I-EXTaN02HxnWNAZH0JcLDpX7xxJ80MHQ-cqPdcsDz__jCBmVn0yQW2otmjWlQA_gWPaQlT5vaAIy-DpO9XF3yXi9Lz3NlMD6-YISSm25ihtZoCGwAi5or07QjpELd41l7kTY4AvgDh91g-lE-u7_9AwVm8UiDTKqKicbBl"
+                    alt="Nomor BIB Resmi Run On Sunday 5K"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVs-Khn5VbiApDI8wLHefbM1D-9t0FayR3N2KaCoxt-TeGkMBJ8Jh-6iVu_vm3J5pshfD7FltKlRC8y9qQom8SqIIGsTR7cPSY4JN6QDDEu3ry0U2z9hMqVLBpWMyo3i4lt9C8wgT0oPwtcldiO8KKczrUF3eF6w34XZiM_CxrvuISBDTVYpyXKNiOQWxm8L6pUc-HalO28YGoiXdpyko_jYhFMy7cYQ2W3Lm6_1Y"
                   />
                 </div>
               </div>
@@ -547,7 +547,7 @@ export default async function HomePage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
-                      MEDALI
+                      MEDALI FINISHER
                     </span>
                     <span className="font-heading text-lg text-[#918f9c]">02 / 03</span>
                   </div>
@@ -555,7 +555,7 @@ export default async function HomePage() {
                     MEDALI FINISHER 3D EKSKLUSIF
                   </h3>
                   <p className="font-body text-xs text-[#c7c5d3] mb-4">
-                    Medali logam die-cast eksklusif dengan tali lari berdesain khusus sebagai bukti kebanggaan menuntaskan 5K di Kesamben Fest.
+                    Medali logam die-cast 3D eksklusif dengan tali lanyard custom edisi Kesamben Fest sebagai bukti kebanggaan menuntaskan 5K.
                   </p>
                 </div>
                 <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
@@ -567,28 +567,39 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Gear 3: Finisher Tee & Goodies */}
+              {/* Gear 3: Fast Cleaning Shoes & Official Medic */}
               <div className="bg-[#1d1e2d] rounded-xl overflow-hidden p-6 flex flex-col justify-between border border-[#282938]">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-label-caps text-xs text-[#b0f032] uppercase bg-[#282938] px-2.5 py-0.5 rounded font-bold">
-                      BIB & REFRESHMENT
+                      SPECIAL SERVICES
                     </span>
                     <span className="font-heading text-lg text-[#918f9c]">03 / 03</span>
                   </div>
                   <h3 className="font-heading text-2xl uppercase text-white font-bold mb-1">
-                    NOMOR BIB & REFRESHMENT PACK
+                    FREE FAST CLEANING SHOES & MEDIC
                   </h3>
                   <p className="font-body text-xs text-[#c7c5d3] mb-4">
-                    Nomor dada peserta resmi, totebag race pack, air mineral, minuman isotonik di finish, snack box, serta kupon undian doorprize.
+                    Layanan cuci sepatu cepat gratis di venue finish, Official Medic siaga profesional, refreshment isotonik dingin, dan kupon doorprize.
                   </p>
                 </div>
-                <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
-                  <img
-                    className="w-full h-full object-cover"
-                    alt="Nomor BIB & Refreshment Pack"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVs-Khn5VbiApDI8wLHefbM1D-9t0FayR3N2KaCoxt-TeGkMBJ8Jh-6iVu_vm3J5pshfD7FltKlRC8y9qQom8SqIIGsTR7cPSY4JN6QDDEu3ry0U2z9hMqVLBpWMyo3i4lt9C8wgT0oPwtcldiO8KKczrUF3eF6w34XZiM_CxrvuISBDTVYpyXKNiOQWxm8L6pUc-HalO28YGoiXdpyko_jYhFMy7cYQ2W3Lm6_1Y"
-                  />
+                <div className="h-64 rounded-lg overflow-hidden bg-[#151625] border border-[#282938] relative flex flex-col justify-center p-5 space-y-4">
+                  <div className="flex items-center gap-2.5 text-xs font-bold text-[#b0f032]">
+                    <CheckCircle2 className="w-5 h-5 shrink-0" />
+                    <span>Free Fast Cleaning Shoes di Venue</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+                    <CheckCircle2 className="w-5 h-5 text-[#38bdf8] shrink-0" />
+                    <span>Official Medic & Tim Medis Siaga</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+                    <CheckCircle2 className="w-5 h-5 text-[#b0f032] shrink-0" />
+                    <span>Minuman Isotonik & Air Mineral Segar</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+                    <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" />
+                    <span>Kupon Doorprize Hadiah Menarik</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -798,24 +809,27 @@ export default async function HomePage() {
                     <span className="text-[#c7c5d3]">Start & Finish Arena:</span>
                     <span className="font-bold text-white text-right max-w-[240px]">
                       {event.event_location || 'Kecamatan Kesamben, Kabupaten Blitar'}
-                      {event.event_address ? ` (${event.event_address})` : ''}
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                     <span className="text-[#c7c5d3]">Waktu Start (Gun Time):</span>
-                    <span className="font-bold text-white">{event.event_time || '05:30 WIB'}</span>
+                    <span className="font-bold text-white">05:30 WIB <span className="text-[#b0f032] text-[11px] font-normal">(Wajib Hadir 05:00 WIB)</span></span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
-                    <span className="text-[#c7c5d3]">Karakter Lintasan:</span>
-                    <span className="font-bold text-[#b0f032]">Datar & Nyaman (Flat Course)</span>
+                    <span className="text-[#c7c5d3]">Karakter & Format Lomba:</span>
+                    <span className="font-bold text-[#b0f032]">Fun Run 5K — Tanpa Cut Off Time (COT)</span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
-                    <span className="text-[#c7c5d3]">Pos Hidrasi & Medis:</span>
-                    <span className="font-bold text-white">KM 2.5 & Garis Finish</span>
+                    <span className="text-[#c7c5d3]">Pengambilan Nomor BIB:</span>
+                    <span className="font-bold text-white text-right">16 - 17 Des 2026 di Raya Coffe Kesamben</span>
                   </div>
                   <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
-                    <span className="text-[#c7c5d3]">Batas Waktu Pembayaran:</span>
-                    <span className="font-bold text-[#b0f032]">{event.payment_expiry_hours || 24} Jam</span>
+                    <span className="text-[#c7c5d3]">Batasan Usia & Identitas:</span>
+                    <span className="font-bold text-white">Tidak Ada Batas Usia (KTP / KK)</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
+                    <span className="text-[#c7c5d3]">Fasilitas Khusus:</span>
+                    <span className="font-bold text-[#b0f032]">Official Medic & Free Fast Cleaning Shoes</span>
                   </div>
                 </div>
 

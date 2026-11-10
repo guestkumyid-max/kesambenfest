@@ -111,7 +111,7 @@ function LoginForm() {
                   disabled={loading || isLockedOut}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="admin@nusantaramarathon.id"
+                  placeholder="admin@kesambenfest.my.id"
                   className="w-full bg-[#141522] border border-[#282938] rounded-xl pl-10 pr-4 py-3 text-white placeholder:text-[#918f9c] text-xs focus:outline-none focus:border-[#b0f032] transition-colors disabled:opacity-50"
                 />
                 <Mail className="w-4 h-4 text-[#918f9c] absolute left-3.5 top-1/2 -translate-y-1/2" />

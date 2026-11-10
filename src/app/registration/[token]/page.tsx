@@ -13,6 +13,7 @@ import {
   Users,
   CreditCard,
   User,
+  Ticket,
   MessageCircle,
   ExternalLink,
   Shield,
@@ -196,18 +197,14 @@ export default async function RegistrationDetailPage({ params }: RegistrationDet
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#918f9c] block font-label-caps text-[10px]">Ukuran Jersey:</span>
-                      <span className="font-bold text-[#b0f032] font-mono">{participant.jersey_size}</span>
+                      <span className="text-[#918f9c] block font-label-caps text-[10px]">Gol. Darah:</span>
+                      <span className="font-mono text-white font-bold">{participant.blood_type || '-'}</span>
                     </div>
-                    <div>
+                    <div className="col-span-2">
                       <span className="text-[#918f9c] block font-label-caps text-[10px]">
                         Identitas ({participant.identity_type}):
                       </span>
                       <span className="font-mono text-white">{participant.identity_number}</span>
-                    </div>
-                    <div>
-                      <span className="text-[#918f9c] block font-label-caps text-[10px]">Gol. Darah:</span>
-                      <span className="font-mono text-white">{participant.blood_type || '-'}</span>
                     </div>
                   </div>
 
@@ -218,6 +215,29 @@ export default async function RegistrationDetailPage({ params }: RegistrationDet
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Jadwal Pengambilan Nomor BIB Resmi */}
+            <div className="p-4 sm:p-5 rounded-lg bg-[#0c0d1b] border border-[#282938] space-y-2">
+              <div className="flex items-center gap-2">
+                <Ticket className="w-4 h-4 text-[#b0f032]" />
+                <h4 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider font-heading">
+                  Informasi Pengambilan Nomor BIB (Race Pack)
+                </h4>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#c7c5d3] pt-2 border-t border-[#282938]/60">
+                <div>
+                  <span className="text-[#918f9c] block font-label-caps text-[10px]">Tanggal Pengambilan:</span>
+                  <span className="font-bold text-white">16 - 17 Desember 2026</span>
+                </div>
+                <div>
+                  <span className="text-[#918f9c] block font-label-caps text-[10px]">Lokasi Pengambilan BIB:</span>
+                  <span className="font-bold text-[#b0f032]">Raya Coffe Kesamben</span>
+                </div>
+              </div>
+              <p className="text-[11px] text-[#918f9c] pt-2 border-t border-[#282938]/40 leading-relaxed">
+                📌 <strong>Ketentuan:</strong> Pengambilan nomor BIB wajib membawa bukti nomor registrasi (<span className="text-[#b0f032] font-mono font-bold">{registration.registration_code}</span>). Pengambilan nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.
+              </p>
             </div>
           </div>
         </div>

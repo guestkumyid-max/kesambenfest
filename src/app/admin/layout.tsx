@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <div className="text-xs font-bold text-white uppercase tracking-wider font-heading leading-tight">
                   Admin Panitia
                 </div>
-                <div className="text-[10px] text-[#918f9c] font-mono">admin@nusantaramarathon.id</div>
+                <div className="text-[10px] text-[#918f9c] font-mono">admin@kesambenfest.my.id</div>
               </div>
             </div>
           </div>

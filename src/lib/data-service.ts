@@ -31,43 +31,48 @@ const defaultEvent: EventInfo = {
   id: 'e0000000-0000-0000-0000-000000000001',
   name: 'KESAMBENFEST',
   slug: 'kesamben-fest-2026',
-  tagline: 'Run On Sunday 5K - Lari Sehat Minggu Pagi Warga Kesamben Blitar',
+  tagline: 'Run On Sunday 5K - Blitar',
   description:
-    'Run On Sunday 5K adalah ajang lari santai yang diinisiasi oleh Kesamben Fest bersama Karang Taruna warga Kecamatan Kesamben, Kabupaten Blitar. Mengajak seluruh pemuda, keluarga, dan komunitas lari Blitar Raya untuk merayakan gaya hidup sehat, kebersamaan, dan menyemarakkan potensi lokal di Blitar.',
+    'Run on Sunday adalah event lari kali kedua yang dipersembahkan untuk seluruh penggiat olahraga yang diperuntukkan untuk umum, pemuda, keluarga, dan seluruh komunitas lari.',
   logo_url: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=200&auto=format&fit=crop&q=80',
   banner_url: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=1600&auto=format&fit=crop&q=80',
-  event_date: '2026-10-25T05:30:00+07:00',
+  event_date: '2026-12-20T05:30:00+07:00',
   event_time: '05:30 WIB',
   event_location: 'Kecamatan Kesamben, Kabupaten Blitar',
-  event_address: 'Jl. Raya Kesamben, Kec. Kesamben, Kab. Blitar, Jawa Timur',
+  event_address: 'Raya Kesamben, Kec. Kesamben, Kab. Blitar, Jawa Timur',
   maps_url: 'https://maps.google.com/?q=Kesamben+Blitar',
   whatsapp_number: '6281234567890',
   contact_email: 'tiket@kesambenfest.my.id',
   instagram_url: 'https://instagram.com/kesambenfest',
   route_info:
-    'Rute 5K melintasi kawasan asri dan udara sejuk pedesaan Kecamatan Kesamben, Kabupaten Blitar. Lintasan datar (flat) ramah pemula dan keluarga, dilengkapi pos hidrasi, tim medis siaga, serta marshal Karang Taruna di setiap titik persimpangan.',
+    'Rute 5K melintasi kawasan asri dan udara sejuk pedesaan Kecamatan Kesamben, Kabupaten Blitar. Lintasan datar (flat) ramah pemula dan keluarga, dilengkapi pos hidrasi, tim medis siaga, serta marshal Karang Taruna di setiap titik persimpangan. Tidak ada batas Cut Off Time (COT).',
   regulations:
-    '1. Peserta wajib hadir minimal 30 menit sebelum flag-off (pukul 05.30 WIB) di lokasi kumpul.\n2. Nomor BIB wajib dipasang di pakaian bagian depan selama kegiatan.\n3. Terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari.\n4. Peserta wajib menjaga ketertiban, kebersihan lingkungan rute, dan mengikuti arahan panitia/marshal.',
+    '1. Aktivitas Fun Run 5K: Event ini bertema lari santai (fun run) dan TIDAK ADA batas Cut Off Time (COT).\n2. Waktu Pelaksanaan: Start race dimulai pukul 05:30 WIB (Minggu, 20 Desember 2026). Seluruh peserta wajib hadir di lokasi kumpul 30 menit sebelum race dimulai (pukul 05:00 WIB).\n3. Batasan Usia & Identitas: Tidak ada batasan usia untuk mengikuti kegiatan ini (terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari). Identitas pendaftaran menggunakan KTP / KK.\n4. Nomor BIB & Eliminasi: Seluruh peserta wajib memasang nomor BIB resmi selama perlombaan. Panitia berhak mengeliminasi peserta yang tanpa menggunakan nomor BIB ketika race berlangsung.\n5. Pengambilan Nomor BIB (Race Pack Collection): Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.\n6. Larangan Minuman Keras & Diskriminasi: Dilarang membawa alkohol serta zat terlarang lainnya. No space for rasisme, ujaran kebencian, SARA, dan LGBT.\n7. Ganti Rugi Kerusuhan: Melakukan kerusuhan di lokasi acara atau radius kurang dari 5 km dari lokasi wajib mengganti seluruh biaya kerugian yang ditimbulkan.\n8. Tanggung Jawab Barang Pribadi: Untuk barang pribadi peserta yang hilang 100% adalah tanggung jawab peserta.\n9. Dokumentasi & Publikasi: Peserta menyetujui seluruh dokumen baik foto maupun video peserta yang diambil oleh tim official akan dipublish di akun official sosial media Kesamben Fest.\n10. Fasilitas Peserta: Official Medic siaga, Free Fast Cleaning Shoes, Nomor BIB Resmi, Medali Finisher, Refreshment & Isotonik, serta Kupon Doorprize. (Paket pendaftaran tidak termasuk jersey).',
   faq: [
     {
-      question: 'Siapa saja yang boleh mengikuti Run On Sunday 5K?',
+      question: 'Kapan dan di mana pengambilan Nomor BIB?',
       answer:
-        'Acara ini terbuka untuk semua kalangan! Mulai dari warga lokal Kecamatan Kesamben, pemuda karang taruna, keluarga, hingga komunitas pelari dari seluruh Blitar Raya dan sekitarnya.',
+        'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan Nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.',
     },
     {
-      question: 'Kapan dan di mana pengambilan Race Pack (Jersey & BIB)?',
+      question: 'Apakah ada batasan usia dan Cut Off Time (COT)?',
       answer:
-        'Pengambilan Race Pack akan dilaksanakan menjelang hari H di sekretariat panitia Kesamben Fest / Kantor Karang Taruna Kecamatan Kesamben. Informasi jadwal detail akan dikirimkan via WhatsApp dan email resmi.',
-    },
-    {
-      question: 'Apakah pendaftaran kelompok/komunitas bisa diwakilkan?',
-      answer:
-        'Bisa! Perwakilan PIC atau ketua komunitas dapat mengambil Race Pack untuk seluruh anggota yang terdaftar dengan menunjukkan bukti konfirmasi e-ticket pendaftaran.',
+        'Tidak ada batasan usia (semua usia boleh ikut, identitas KTP/KK). Aktivitas bertema Fun Run 5K sehingga tidak ada batasan Cut Off Time (COT).',
     },
     {
       question: 'Apa saja fasilitas yang didapatkan peserta?',
       answer:
-        'Setiap peserta mendapatkan Jersey eksklusif Run On Sunday 5K, nomor BIB, medali finisher, hidrasi air mineral/isotonik di rute, refreshment garis finish, dan kupon doorprize menarik dari UMKM Kesamben.',
+        'Setiap peserta mendapatkan Official Medic siaga, Free Fast Cleaning Shoes, Nomor BIB Resmi, Medali Finisher 3D, Refreshment hidrasi & isotonik, serta Kupon Doorprize. Paket pendaftaran saat ini tidak termasuk jersey.',
+    },
+    {
+      question: 'Jam berapa race dimulai dan kapan harus hadir?',
+      answer:
+        'Start race dimulai pukul 05:30 WIB pada hari Minggu, 20 Desember 2026. Peserta wajib hadir di lokasi 30 menit sebelum race dimulai (pukul 05:00 WIB) untuk pemanasan.',
+    },
+    {
+      question: 'Bagaimana jika pengambilan BIB diwakilkan?',
+      answer:
+        'Pengambilan Nomor BIB dapat diwakilkan dengan menunjukkan bukti nomor registrasi peserta yang diwakilkan kepada petugas panitia di Raya Coffe Kesamben pada tanggal 16 - 17 Desember 2026.',
     },
   ],
   payment_expiry_hours: 24,
@@ -812,7 +817,7 @@ export const dataService = {
       identityNumber: string;
       email: string;
       whatsapp?: string;
-      jerseySize: JerseySize;
+      jerseySize?: JerseySize;
       bloodType?: BloodType;
       community?: string;
       emergencyName: string;
@@ -888,7 +893,7 @@ export const dataService = {
             identity_type: p.identityType,
             identity_number: p.identityNumber.trim(),
             category_variant: p.categoryVariant || pkg.name,
-            jersey_size: p.jerseySize,
+            jersey_size: p.jerseySize || 'M',
             blood_type: p.bloodType || null,
             community: p.community?.trim() || null,
             emergency_name: p.emergencyName.trim(),
@@ -1051,7 +1056,7 @@ export const dataService = {
         identity_type: p.identityType,
         identity_number: p.identityNumber.trim(),
         category_variant: p.categoryVariant || `${pkg.name}`,
-        jersey_size: p.jerseySize,
+        jersey_size: p.jerseySize || 'M',
         blood_type: p.bloodType,
         community: p.community?.trim(),
         emergency_name: p.emergencyName.trim(),

@@ -28,14 +28,14 @@ export function PackagesClient({ initialPackages }: PackagesClientProps) {
       description: '',
       price: 75000,
       participant_count: 1,
-      min_age: 5,
+      min_age: 0,
       quota: 100,
       registered_count: 0,
       thumbnail_url: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600',
       is_active: true,
       sort_order: packages.length + 1,
     });
-    setFacilitiesText('BIB Number\nJersey Resmi Dry-Fit\nMedali Finisher Eksklusif\nHydration & Isotonik\nSnack Box & Refreshment\nKupon Doorprize UMKM');
+    setFacilitiesText('Nomor BIB Resmi\nMedali Finisher 3D\nOfficial Medic\nFree Fast Cleaning Shoes\nHydration & Isotonik\nSnack & Refreshment\nKupon Doorprize');
     setModalOpen(true);
   };
 
@@ -387,7 +387,7 @@ export function PackagesClient({ initialPackages }: PackagesClientProps) {
                   rows={4}
                   value={facilitiesText}
                   onChange={e => setFacilitiesText(e.target.value)}
-                  placeholder="BIB Number&#10;Jersey Dry-Fit&#10;Medali Finisher"
+                  placeholder="Nomor BIB Resmi&#10;Medali Finisher 3D&#10;Official Medic&#10;Free Fast Cleaning Shoes"
                   className="w-full bg-[#111220] text-white px-3.5 py-2.5 rounded-[2px] border border-[#333443] focus:border-[#b0f032] focus:outline-none font-mono text-xs"
                 />
               </div>

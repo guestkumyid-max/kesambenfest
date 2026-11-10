@@ -145,8 +145,8 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
           <div style="background: #090d16; padding: 12px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #334155;">
             <p style="margin: 0; font-weight: bold; color: #f8fafc;">${p.fullName}</p>
             <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">
-              Username: <span style="color: #38bdf8; font-weight: bold;">${p.username}</span> | 
-              Jersey: ${p.jerseySize}
+              Nomor BIB: <span style="color: #22c55e; font-weight: bold;">${p.bibNumber || '-'}</span> | 
+              Username: <span style="color: #38bdf8; font-weight: bold;">${p.username}</span>
             </p>
           </div>
         `).join('')
@@ -156,10 +156,10 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; color: #f8fafc; padding: 32px; border-radius: 12px;">
           <div style="border-bottom: 2px solid #22c55e; padding-bottom: 16px; margin-bottom: 24px;">
             <h1 style="color: #22c55e; margin: 0; font-size: 24px;">Kesamben Fest 2026</h1>
-            <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 14px;">Pembayaran Terverifikasi (LUNAS)</p>
+            <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 14px;">Pembayaran Terverifikasi (LUNAS) — Run On Sunday 5K</p>
           </div>
           <p>Halo <strong>${recipientName}</strong>,</p>
-          <p>Selamat! Pembayaran pendaftaran Running Event kamu telah <strong style="color: #22c55e;">BERHASIL DIVERIFIKASI</strong> oleh panitia.</p>
+          <p>Selamat! Pembayaran pendaftaran Running Event kamu telah <strong style="color: #22c55e;">BERHASIL DIVERIFIKASI</strong> oleh panitia Kesamben Fest.</p>
           
           <div style="background: #1e293b; padding: 20px; border-radius: 8px; margin: 24px 0; border: 1px solid #334155;">
             <p style="margin-top: 0; color: #94a3b8; font-size: 13px; text-transform: uppercase;">Informasi Peserta Terdaftar:</p>
@@ -169,8 +169,25 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
             </div>
           </div>
 
-          <p>Simpan email ini sebagai bukti pendaftaran resmi dan bawa saat pengambilan Race Pack di venue event.</p>
-          <p style="font-weight: bold; color: #f8fafc;">Sampai bertemu di garis start!</p>
+          <div style="background: #090d16; border: 1px solid #334155; padding: 16px; border-radius: 8px; margin: 20px 0; font-size: 13px;">
+            <p style="margin: 0 0 8px 0; font-weight: bold; color: #22c55e; font-size: 14px;">📌 PENGAMBILAN NOMOR BIB (RACE PACK):</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Tanggal:</strong> 16 - 17 Desember 2026</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Lokasi:</strong> Raya Coffe Kesamben</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Syarat:</strong> Membawa bukti nomor registrasi (<strong>${data.registrationCode}</strong>)</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Perwakilan:</strong> Pengambilan dapat diwakilkan dengan membawa bukti nomor registrasi peserta yang diwakilkan</p>
+            <p style="margin: 8px 0 0 0; color: #94a3b8; font-size: 12px;">*Pelayanan pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.</p>
+          </div>
+
+          <div style="background: #090d16; border: 1px solid #334155; padding: 16px; border-radius: 8px; margin: 20px 0; font-size: 13px;">
+            <p style="margin: 0 0 8px 0; font-weight: bold; color: #38bdf8; font-size: 14px;">🏃 JADWAL RACE DAY:</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Hari, Tanggal:</strong> Minggu, 20 Desember 2026</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Start Race:</strong> 05:30 WIB (Wajib hadir 30 menit sebelum start / 05:00 WIB)</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Kategori:</strong> Fun Run 5K (Tanpa Cut Off Time / COT)</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Fasilitas:</strong> Official Medic & Free Fast Cleaning Shoes siaga di venue</p>
+          </div>
+
+          <p>Simpan email ini sebagai bukti pendaftaran resmi dan bawa saat pengambilan nomor BIB di Raya Coffe Kesamben.</p>
+          <p style="font-weight: bold; color: #22c55e;">Sampai bertemu di garis start!</p>
         </div>
       `;
       break;
