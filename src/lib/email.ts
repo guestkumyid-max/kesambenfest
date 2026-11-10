@@ -11,6 +11,20 @@ function getFromEmail() {
   return process.env.EMAIL_FROM || 'Kesamben Fest <tiket@kesambenfest.my.id>';
 }
 
+function getSiteUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (envUrl && !envUrl.includes('localhost') && !envUrl.includes('127.0.0.1')) {
+    return envUrl.replace(/\/$/, '');
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return 'https://kesambenfest.my.id';
+}
+
 async function saveEmailLog({
   registrationId,
   registrationCode,
@@ -96,7 +110,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
   let subject = '';
   let htmlContent = '';
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl = getSiteUrl();
 
   switch (type) {
     case 'REGISTRATION_CREATED':
@@ -186,6 +200,10 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Start Race:</strong> 05:30 WIB (Wajib hadir 30 menit sebelum start / 05:00 WIB)</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Kategori:</strong> Fun Run 5K (Tanpa Cut Off Time / COT)</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Fasilitas:</strong> Official Medic & Free Fast Cleaning Shoes siaga di venue</p>
+          </div>
+
+          <div style="text-align: center; margin: 28px 0;">
+            <a href="${siteUrl}/registration/status?code=${data.registrationCode}" style="background: #22c55e; color: #0f172a; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 8px; display: inline-block; font-size: 14px;">Buka E-Ticket & Status Pendaftaran</a>
           </div>
 
           <p>Simpan email ini sebagai bukti pendaftaran resmi dan bawa saat pengambilan nomor BIB di Raya Coffe Kesamben.</p>
