@@ -12,7 +12,7 @@ interface FooterProps {
 }
 
 export function Footer({ eventData }: FooterProps) {
-  const whatsapp = eventData?.whatsapp_number || '6281234567890';
+  const whatsapp = (eventData?.whatsapp_number || '6285152043694').replace(/\D/g, '') || '6285152043694';
   const email = eventData?.contact_email || 'tiket@kesambenfest.my.id';
   const location = eventData?.event_location || 'Kecamatan Kesamben, Kabupaten Blitar, Jawa Timur';
 
@@ -50,10 +50,14 @@ export function Footer({ eventData }: FooterProps) {
             <p className="font-body-sm text-xs sm:text-sm text-[#c7c5d3] max-w-sm leading-relaxed">
               Ajang lari santai 5K yang diinisiasi oleh Kesamben Fest bersama Karang Taruna warga Kecamatan Kesamben, Kabupaten Blitar. Menyehatkan warga, mempererat silaturahmi, dan memajukan potensi lokal.
             </p>
-            <div className="text-xs text-[#918f9c] space-y-1">
+            <div className="text-xs text-[#918f9c] space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#b0f032] shrink-0" />
                 <span>{location}</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-[#c7c5d3]">
+                <Phone className="w-3.5 h-3.5 text-[#b0f032] shrink-0" />
+                <span>CP Konfirmasi: <strong className="text-white font-mono">+62 851-5204-3694</strong></span>
               </div>
             </div>
             <div className="flex items-center gap-2.5 pt-2">

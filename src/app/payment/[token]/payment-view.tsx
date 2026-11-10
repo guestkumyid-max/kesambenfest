@@ -172,8 +172,8 @@ export function PaymentView({ registration, bankAccounts, event }: PaymentViewPr
 
   // WhatsApp automatic message generator
   const activeBank = bankAccounts.find(b => b.id === selectedBank);
-  const waPanitia = event.whatsapp_number || '6281234567890';
-  const waMessage = `Halo Panitia, saya ingin mengonfirmasi pembayaran pendaftaran event lari.\n\nID Pendaftaran: ${currentReg.registration_code}\nNama PIC: ${currentReg.pic_name}\nTotal Pembayaran: ${formatRupiah(currentReg.total_amount)}\nStatus: Bukti transfer sudah diunggah.\n\nMohon bantuannya untuk melakukan pengecekan pembayaran. Terima kasih.`;
+  const waPanitia = (event.whatsapp_number || '6285152043694').replace(/\D/g, '') || '6285152043694';
+  const waMessage = `Halo Panitia Kesamben Fest, saya ingin mengonfirmasi pembayaran pendaftaran Run On Sunday 5K.\n\nID Pendaftaran: ${currentReg.registration_code}\nNama PIC: ${currentReg.pic_name}\nTotal Pembayaran: ${formatRupiah(currentReg.total_amount)}\nStatus: Bukti transfer sudah diunggah.\n\nMohon bantuannya untuk melakukan pengecekan dan verifikasi pembayaran. Terima kasih.`;
   const waLink = `https://wa.me/${waPanitia}?text=${encodeURIComponent(waMessage)}`;
 
   return (
@@ -491,18 +491,26 @@ export function PaymentView({ registration, bankAccounts, event }: PaymentViewPr
       )}
 
       {/* WhatsApp Panitia Help Section */}
-      <div className="p-4 rounded-xl bg-[#1d1e2d] border border-[#282938] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#c7c5d3]">
+      <div className="p-4 sm:p-5 rounded-xl bg-[#1d1e2d] border border-[#282938] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#c7c5d3]">
         <div>
-          Butuh bantuan kendala pembayaran atau verifikasi manual?
+          <span className="text-[#918f9c] block font-label-caps text-[10px] uppercase font-bold">
+            Contact Person (CP) Konfirmasi Pembayaran:
+          </span>
+          <span className="text-white font-bold font-mono text-sm tracking-wide">
+            +62 851-5204-3694
+          </span>
+          <p className="text-[11px] text-[#918f9c] mt-0.5">
+            Butuh bantuan kendala pembayaran atau percepatan verifikasi manual? Hubungi panitia via WhatsApp.
+          </p>
         </div>
         <a
           href={waLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 bg-[#191a29] border border-[#282938] hover:border-[#b0f032] text-white rounded-[2px] font-bold uppercase tracking-wider font-label-caps flex items-center gap-2 transition-colors shrink-0"
+          className="px-4 py-2.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] rounded-[2px] font-black uppercase tracking-wider font-heading text-xs flex items-center gap-2 shadow-[0_4px_16px_rgba(176,240,50,0.25)] transition-all shrink-0"
         >
-          <MessageCircle className="w-4 h-4 text-[#b0f032]" />
-          Hubungi WhatsApp Panitia
+          <MessageCircle className="w-4 h-4" />
+          Konfirmasi via WhatsApp CP
         </a>
       </div>
     </div>

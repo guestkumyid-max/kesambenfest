@@ -86,8 +86,8 @@ export default async function RegistrationDetailPage({ params }: RegistrationDet
   const currentStatus = statusConfig[registration.status] || statusConfig.PENDING_PAYMENT;
   const StatusIcon = currentStatus.icon;
 
-  const waPanitia = event.whatsapp_number || '6281234567890';
-  const waMessage = `Halo Panitia, saya ingin menanyakan status pendaftaran.\n\nID Pendaftaran: ${registration.registration_code}\nNama PIC: ${registration.pic_name}\nStatus: ${currentStatus.label}`;
+  const waPanitia = (event.whatsapp_number || '6285152043694').replace(/\D/g, '') || '6285152043694';
+  const waMessage = `Halo Panitia Kesamben Fest, saya ingin menanyakan status pendaftaran Run On Sunday 5K.\n\nID Pendaftaran: ${registration.registration_code}\nNama PIC: ${registration.pic_name}\nStatus: ${currentStatus.label}`;
   const waLink = `https://wa.me/${waPanitia}?text=${encodeURIComponent(waMessage)}`;
 
   return (

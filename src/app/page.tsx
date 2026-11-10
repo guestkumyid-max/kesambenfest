@@ -875,7 +875,7 @@ export default async function HomePage() {
                       rel="noopener noreferrer"
                       className="text-xs text-[#b0f032] hover:underline font-bold font-label-caps uppercase flex items-center gap-1"
                     >
-                      Bantuan WhatsApp Panitia →
+                      WhatsApp CP (+62 851-5204-3694) →
                     </a>
                   )}
                 </div>

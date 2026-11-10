@@ -148,6 +148,25 @@ export default function TermsPage() {
               <li><em>Catatan: Paket pendaftaran saat ini tidak mencakup jersey lari.</em></li>
             </ul>
           </section>
+
+          {/* Section 9 */}
+          <section className="space-y-3">
+            <h2 className="text-base sm:text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2 font-heading">
+              <Shield className="w-4 h-4 text-[#b0f032]" />
+              9. Kontak Person (CP) & Konfirmasi Pembayaran
+            </h2>
+            <p>
+              Untuk pertanyaan, konfirmasi bukti pembayaran, atau kendala pendaftaran, silakan hubungi Contact Person (CP) resmi panitia Kesamben Fest melalui WhatsApp di{' '}
+              <a
+                href="https://wa.me/6285152043694"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#b0f032] font-bold font-mono underline hover:text-[#b6f638]"
+              >
+                +62 851-5204-3694
+              </a>.
+            </p>
+          </section>
         </div>
       </main>
 

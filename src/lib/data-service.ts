@@ -41,7 +41,7 @@ const defaultEvent: EventInfo = {
   event_location: 'Kecamatan Kesamben, Kabupaten Blitar',
   event_address: 'Raya Kesamben, Kec. Kesamben, Kab. Blitar, Jawa Timur',
   maps_url: 'https://maps.google.com/?q=Kesamben+Blitar',
-  whatsapp_number: '6281234567890',
+  whatsapp_number: '6285152043694',
   contact_email: 'tiket@kesambenfest.my.id',
   instagram_url: 'https://instagram.com/kesambenfest',
   route_info:
