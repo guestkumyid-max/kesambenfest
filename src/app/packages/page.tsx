@@ -56,11 +56,8 @@ export default async function PackagesPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 px-2.5 py-1 rounded-[2px] bg-[#0c0d1b]/90 border border-[#282938] text-[11px] font-bold text-[#b0f032] uppercase flex items-center gap-1.5 font-label-caps">
-                    <Users className="w-3.5 h-3.5" />
-                    {pkg.participant_count === 1 ? '1 Peserta' : `${pkg.participant_count} Peserta`}
-                  </div>
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-[2px] bg-[#0c0d1b]/90 border border-[#282938] text-[11px] font-bold text-[#bfc2ff] uppercase font-label-caps">
-                    Min. {pkg.min_age} Thn
+                    <Ticket className="w-3.5 h-3.5" />
+                    {pkg.participant_count} Ticket
                   </div>
                 </div>
 

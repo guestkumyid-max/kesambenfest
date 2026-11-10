@@ -197,7 +197,7 @@ export function PackagesClient({ initialPackages }: PackagesClientProps) {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-3 left-3 px-2 py-0.5 rounded-[2px] bg-[#0c0d1b]/90 border border-[#282938] text-[10px] font-bold text-[#b0f032] uppercase font-label-caps">
-                  {pkg.participant_count} Peserta
+                  {pkg.participant_count} Ticket
                 </div>
 
                 {/* Quick Toggle Active Status */}
@@ -227,9 +227,6 @@ export function PackagesClient({ initialPackages }: PackagesClientProps) {
                   </div>
                   <div className="text-2xl font-black text-[#b0f032] font-heading">
                     {formatRupiah(pkg.price)}
-                  </div>
-                  <div className="text-xs text-[#c7c5d3]">
-                    Batas usia: <strong className="text-white">Min. {pkg.min_age} Tahun</strong>
                   </div>
                   <div className="text-xs text-[#c7c5d3]">
                     Kuota: <strong className="text-white">{pkg.registered_count || 0}</strong> / {pkg.quota} (Sisa {remaining})
@@ -332,18 +329,7 @@ export function PackagesClient({ initialPackages }: PackagesClientProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block font-semibold text-[#c7c5d3] mb-1">Usia Minimal *</label>
-                  <input
-                    type="number"
-                    min={0}
-                    required
-                    value={editingPkg.min_age ?? 5}
-                    onChange={e => setEditingPkg({ ...editingPkg, min_age: Number(e.target.value) })}
-                    className="w-full bg-[#111220] text-white px-3.5 py-2.5 rounded-[2px] border border-[#333443] focus:border-[#b0f032] focus:outline-none font-mono"
-                  />
-                </div>
+              <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-[#c7c5d3] mb-1">Total Kuota Tiket *</label>
                   <input

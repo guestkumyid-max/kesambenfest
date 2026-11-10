@@ -14,7 +14,7 @@ export default async function AdminPackagesPage() {
           Manajemen Paket Tiket & Kategori
         </h1>
         <p className="text-xs sm:text-sm text-slate-400">
-          Atur kategori Single, Duo, Triple, Quarted, harga, kuota, usia minimal, dan fasilitas peserta.
+          Atur kategori Single, Duo, Triple, Quarted, harga, kuota, jumlah tiket, dan fasilitas peserta.
         </p>
       </div>
 

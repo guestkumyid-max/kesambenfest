@@ -66,28 +66,26 @@ export default async function HomePage() {
               <div className="lg:col-span-6 flex flex-col justify-center relative z-20 pt-4 lg:pt-0">
                 <div className="inline-flex items-center gap-2 mb-4 bg-[#1d1e2d] border border-[#282938] px-3 py-1 rounded-[2px] w-fit">
                   <span
-                    className={`w-2 h-2 rounded-full animate-pulse ${
-                      event.registration_status === 'OPEN'
+                    className={`w-2 h-2 rounded-full animate-pulse ${event.registration_status === 'OPEN'
                         ? 'bg-[#b0f032]'
                         : event.registration_status === 'SOLD_OUT'
-                        ? 'bg-[#FF2D78]'
-                        : 'bg-amber-400'
-                    }`}
+                          ? 'bg-[#FF2D78]'
+                          : 'bg-amber-400'
+                      }`}
                   />
                   <span
-                    className={`font-label-caps text-[11px] uppercase tracking-widest font-bold ${
-                      event.registration_status === 'OPEN'
+                    className={`font-label-caps text-[11px] uppercase tracking-widest font-bold ${event.registration_status === 'OPEN'
                         ? 'text-[#b0f032]'
                         : event.registration_status === 'SOLD_OUT'
-                        ? 'text-[#FF2D78]'
-                        : 'text-amber-400'
-                    }`}
+                          ? 'text-[#FF2D78]'
+                          : 'text-amber-400'
+                      }`}
                   >
                     {event.registration_status === 'OPEN'
                       ? 'OFFICIAL 5K FUN RUN // REGISTRATION OPEN'
                       : event.registration_status === 'SOLD_OUT'
-                      ? 'OFFICIAL 5K FUN RUN // TICKETS SOLD OUT'
-                      : 'OFFICIAL 5K FUN RUN // REGISTRATION CLOSED'}
+                        ? 'OFFICIAL 5K FUN RUN // TICKETS SOLD OUT'
+                        : 'OFFICIAL 5K FUN RUN // REGISTRATION CLOSED'}
                   </span>
                 </div>
 
@@ -113,17 +111,16 @@ export default async function HomePage() {
                 <div className="flex flex-wrap items-center gap-4">
                   <Link
                     href="#races"
-                    className={`inline-flex items-center justify-center gap-2 font-heading text-lg font-black tracking-wider uppercase px-8 py-3.5 rounded-[2px] shadow-[0_8px_28px_rgba(176,240,50,0.35)] hover:-translate-y-0.5 transition-all duration-200 ${
-                      event.registration_status === 'OPEN'
+                    className={`inline-flex items-center justify-center gap-2 font-heading text-lg font-black tracking-wider uppercase px-8 py-3.5 rounded-[2px] shadow-[0_8px_28px_rgba(176,240,50,0.35)] hover:-translate-y-0.5 transition-all duration-200 ${event.registration_status === 'OPEN'
                         ? 'bg-[#b0f032] text-[#233600] hover:bg-[#b6f638]'
                         : 'bg-[#282938] text-slate-300 hover:bg-[#333446]'
-                    }`}
+                      }`}
                   >
                     {event.registration_status === 'OPEN'
                       ? 'DAFTAR TIKET 5K →'
                       : event.registration_status === 'SOLD_OUT'
-                      ? 'TIKET HABIS (SOLD OUT)'
-                      : 'PENDAFTARAN DITUTUP'}
+                        ? 'TIKET HABIS (SOLD OUT)'
+                        : 'PENDAFTARAN DITUTUP'}
                   </Link>
                   <Link
                     href="#route"
@@ -281,7 +278,7 @@ export default async function HomePage() {
                 <img
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt="Solo runner pacing during dawn"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXdjMM03siJjLb8lTLVZsBpuLV_p6qNBZRtTgS-DNfGHSuVjk3CSu-3-tGCgp0NVc5ulxSJR36dK_7ulQys1S79F84L3OE9x4zjko_FtgnFpsgKgSv8AYW0FFtnQieEqXGGkTqaH7dtdG7C5o-8KMebtXneOvEBPzLC5x_OWR5LtJvk9BbW5GcKI7Z67S-D3-lXsdjieqYgdLJYAC1kbXekVmsVp0mc12ov01CgUM-"
+                  src="https://iili.io/nmOLvzN.md.jpg"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
@@ -298,7 +295,7 @@ export default async function HomePage() {
                 <img
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt="Packed crowd of runners starting"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD7o7NCJpU9Z9Qa-EvUXiybVi3r_jEw60eqe0pxbBV7JnMOBQ5Zxr-BhXmxwV3xmwY2Bc_5J0e9Gy5UVYLdXHLC_xdHmI509sVil2RuMhnKl79PlG2QccBOnCMNqM6AWLRfb-A98wWxiwG4fkJujaIiAiiymJNLryiYl5Jiu7SscGJJxkAm__Rr_6rybN7V6CYyJeRfvwVIh-KHkmjwjFTZUwyYmyCr9OpsAAf3wKF"
+                  src="https://iili.io/nmOLebp.md.jpg"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
@@ -315,7 +312,7 @@ export default async function HomePage() {
                 <img
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt="Triumphant runners cheering with finisher medals"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm3eUOtyhnc0Px9HFxQCfCcRD05Lc8glCnSEnpXhMwP9N-VbwbkqO_f_r5Q5XKx2YXjhOSUtMl7_x9XM8XQ-mrngPyeM0VsJDa7fHHmPLQARfo7QhXkMUvDrA37tfwvn2L5ujc5n2lV5Q1fHtiEc66sav2jnbVcIhKTr_DOc5l2S8U7EJEsvxoOF3lFZAK5mKUa-abkPJOIQ5WA-HZUjcCq2KNKpCk9xvlfsoOlfKj"
+                  src="https://iili.io/nmOL8XI.jpg"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
@@ -382,20 +379,19 @@ export default async function HomePage() {
               </div>
               <div className="flex items-center gap-2 font-label-caps text-xs uppercase tracking-wider text-[#c7c5d3]">
                 <span
-                  className={`w-2 h-2 rounded-full animate-pulse ${
-                    event.registration_status === 'OPEN'
+                  className={`w-2 h-2 rounded-full animate-pulse ${event.registration_status === 'OPEN'
                       ? 'bg-[#b0f032]'
                       : event.registration_status === 'SOLD_OUT'
-                      ? 'bg-[#FF2D78]'
-                      : 'bg-amber-400'
-                  }`}
+                        ? 'bg-[#FF2D78]'
+                        : 'bg-amber-400'
+                    }`}
                 />
                 <span>
                   {event.registration_status === 'OPEN'
                     ? 'PENDAFTARAN DIBUKA'
                     : event.registration_status === 'SOLD_OUT'
-                    ? 'TIKET HABIS (SOLD OUT)'
-                    : 'PENDAFTARAN DITUTUP'}{' '}
+                      ? 'TIKET HABIS (SOLD OUT)'
+                      : 'PENDAFTARAN DITUTUP'}{' '}
                   • KESAMBEN FEST 2026
                 </span>
               </div>
@@ -429,9 +425,8 @@ export default async function HomePage() {
                   return (
                     <div
                       key={pkg.id}
-                      className={`bg-[#1d1e2d] rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 shadow-lg border ${
-                        isPopular ? 'border-[#FF2D78]/50 shadow-[0_0_20px_rgba(255,45,120,0.15)]' : 'border-[#282938]'
-                      }`}
+                      className={`bg-[#1d1e2d] rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 shadow-lg border ${isPopular ? 'border-[#FF2D78]/50 shadow-[0_0_20px_rgba(255,45,120,0.15)]' : 'border-[#282938]'
+                        }`}
                     >
                       <div>
                         <div className="relative h-52 overflow-hidden bg-[#282938]">
@@ -455,7 +450,7 @@ export default async function HomePage() {
 
                           <div className="absolute bottom-3 left-3">
                             <span className="font-label-caps text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#0c0d1b]/90 text-[#b0f032] border border-[#282938]">
-                              {pkg.participant_count} PESERTA • MIN {pkg.min_age} TAHUN
+                              {pkg.participant_count} TICKET
                             </span>
                           </div>
                         </div>
@@ -482,11 +477,10 @@ export default async function HomePage() {
                       <div className="p-5 pt-0">
                         <Link
                           href={`/register/${pkg.id}`}
-                          className={`w-full py-2.5 font-heading text-base uppercase text-center rounded-[2px] block font-black transition-all ${
-                            isPopular
+                          className={`w-full py-2.5 font-heading text-base uppercase text-center rounded-[2px] block font-black transition-all ${isPopular
                               ? 'bg-[#b0f032] text-[#233600] hover:bg-[#b6f638] shadow-[0_4px_16px_rgba(176,240,50,0.25)]'
                               : 'bg-[#282938] text-white hover:bg-[#b0f032] hover:text-[#233600]'
-                          }`}
+                            }`}
                         >
                           DAFTAR {pkg.name.toUpperCase()}
                         </Link>
@@ -655,9 +649,8 @@ export default async function HomePage() {
             const renderCard = (brand: PartnerItem, key: string | number, isTicker = false) => {
               const cardContent = (
                 <div
-                  className={`group relative bg-[#181928] border border-[#282938] hover:border-[#b0f032] rounded-xl p-3 sm:p-3.5 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.8),0_0_16px_-4px_rgba(176,240,50,0.2)] ${
-                    isTicker ? 'w-48 sm:w-52 shrink-0' : 'w-48 sm:w-52'
-                  }`}
+                  className={`group relative bg-[#181928] border border-[#282938] hover:border-[#b0f032] rounded-xl p-3 sm:p-3.5 flex flex-col justify-between backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.8),0_0_16px_-4px_rgba(176,240,50,0.2)] ${isTicker ? 'w-48 sm:w-52 shrink-0' : 'w-48 sm:w-52'
+                    }`}
                 >
                   {/* Top Header: Tag Badge & Optional Visit Link */}
                   <div className="flex items-center justify-between gap-1.5 mb-2">

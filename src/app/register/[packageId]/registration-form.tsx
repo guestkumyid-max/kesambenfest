@@ -261,17 +261,17 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 text-xs text-[#c7c5d3]">
           <div>
-            <span className="text-[#918f9c] block font-medium">Kapasitas Peserta:</span>
-            <span className="font-bold text-white text-sm">{packageData.participant_count} Orang</span>
+            <span className="text-[#918f9c] block font-medium">Jumlah Tiket:</span>
+            <span className="font-bold text-white text-sm">{packageData.participant_count} Ticket</span>
           </div>
           <div>
-            <span className="text-[#918f9c] block font-medium">Batas Usia Minimal:</span>
-            <span className="font-bold text-white text-sm">{packageData.min_age} Tahun</span>
+            <span className="text-[#918f9c] block font-medium">Batasan Usia:</span>
+            <span className="font-bold text-[#b0f032] text-sm">Semua Usia (Fun Run)</span>
           </div>
           <div>
             <span className="text-[#918f9c] block font-medium">Format Pendaftaran:</span>
-            <span className="font-bold text-[#b0f032] text-sm">
-              {packageData.participant_count === 1 ? 'Individu' : `Regu (${packageData.participant_count} Peserta)`}
+            <span className="font-bold text-white text-sm">
+              {packageData.participant_count === 1 ? 'Individu (1 Orang)' : `Grup (${packageData.participant_count} Orang)`}
             </span>
           </div>
         </div>

@@ -58,28 +58,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Verify age requirement for each participant
-    const event = await dataService.getEvent();
-    const eventDate = new Date(event.event_date);
-
-    for (const p of participants) {
-      const birth = new Date(p.birthDate);
-      let age = eventDate.getFullYear() - birth.getFullYear();
-      const m = eventDate.getMonth() - birth.getMonth();
-      if (m < 0 || (m === 0 && eventDate.getDate() < birth.getDate())) {
-        age--;
-      }
-
-      if (age < pkg.min_age) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: `Peserta ${p.fullName} berusia ${age} tahun, sedangkan persyaratan usia minimal untuk paket ${pkg.name} adalah ${pkg.min_age} tahun.`,
-          },
-          { status: 400 }
-        );
-      }
-    }
+    // Event ini bertema Fun Run 5K tanpa batasan usia (terbuka untuk seluruh usia)
 
     // Call atomic creation in dataService (which runs duplicate checks, BIB & username assignment, and pricing recalculation)
     const result = await dataService.createRegistration({
