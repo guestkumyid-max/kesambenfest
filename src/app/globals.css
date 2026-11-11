@@ -210,3 +210,267 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #333443;
 }
+
+/* ========================================================================= */
+/* ATHLETIC ANIMATIONS & RUNNER KINETICS */
+/* ========================================================================= */
+
+@keyframes runner-dash-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-240px) scale(0.88);
+    filter: blur(14px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(18px) scale(1.02);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes hero-fade-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes runner-stride {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-1.5deg) scale(1.01);
+  }
+  50% {
+    transform: translateY(-2px) rotate(0.5deg) scale(0.995);
+  }
+  75% {
+    transform: translateY(-12px) rotate(-1deg) scale(1.01);
+  }
+}
+
+@keyframes runner-shadow {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.9;
+  }
+  25% {
+    transform: scaleX(0.85) scaleY(0.75);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(0.98) scaleY(0.95);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scaleX(0.8) scaleY(0.7);
+    opacity: 0.4;
+  }
+}
+
+@keyframes speed-streak-ltr {
+  0% {
+    transform: translateX(-120%) scaleX(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+    transform: translateX(-40%) scaleX(1.4);
+  }
+  65% {
+    opacity: 0.9;
+    transform: translateX(60%) scaleX(1.2);
+  }
+  100% {
+    transform: translateX(180%) scaleX(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes sprint-across-track {
+  0% {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 120px));
+    opacity: 0;
+  }
+}
+
+@keyframes track-stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 60px 0;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+@keyframes float-badge {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-badge-delayed {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    opacity: 0.5;
+    filter: drop-shadow(0 0 10px rgba(176, 240, 50, 0.4));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 25px rgba(176, 240, 50, 0.8));
+  }
+}
+
+@keyframes backdrop-text-glide {
+  0%, 100% {
+    transform: skewX(-6deg) translateX(-18px);
+  }
+  50% {
+    transform: skewX(-6deg) translateX(18px);
+  }
+}
+
+.animate-runner-dash {
+  animation: runner-dash-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards, runner-stride 3.4s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+/* Choreographed Hero Text Cascade Entrance */
+.hero-enter-1 {
+  opacity: 0;
+  animation: hero-fade-slide-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+  will-change: transform, opacity;
+}
+
+.hero-enter-2 {
+  opacity: 0;
+  animation: hero-fade-slide-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  will-change: transform, opacity;
+}
+
+.hero-enter-3 {
+  opacity: 0;
+  animation: hero-fade-slide-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+  will-change: transform, opacity;
+}
+
+.hero-enter-4 {
+  opacity: 0;
+  animation: hero-fade-slide-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  will-change: transform, opacity;
+}
+
+.hero-enter-5 {
+  opacity: 0;
+  animation: hero-fade-slide-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+  will-change: transform, opacity;
+}
+
+.hero-enter-stats {
+  opacity: 0;
+  animation: hero-fade-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+  will-change: transform, opacity;
+}
+
+.animate-runner-shadow {
+  animation: runner-shadow 3.4s ease-in-out 1.2s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-speed-streak-1 {
+  animation: speed-streak-ltr 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-speed-streak-2 {
+  animation: speed-streak-ltr 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-speed-streak-3 {
+  animation: speed-streak-ltr 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.5s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-badge {
+  animation: float-badge 4.5s ease-in-out infinite;
+}
+
+.animate-float-badge-delayed {
+  animation: float-badge-delayed 5s ease-in-out infinite;
+}
+
+.animate-backdrop-glide {
+  animation: backdrop-text-glide 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmer-sweep 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.card-hover-glow {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-glow:hover {
+  transform: translateY(-4px);
+  border-color: rgba(176, 240, 50, 0.7);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.7), 0 0 24px -2px rgba(176, 240, 50, 0.28);
+}
+
