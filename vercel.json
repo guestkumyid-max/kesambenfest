@@ -1,0 +1,9 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/cleanup-expired?key=super_secret_cron_token_2026",
+      "schedule": "*/15 * * * *"
+    }
+  ]
+}
+

@@ -12,6 +12,8 @@ import {
   ShieldAlert,
   XCircle,
   FileSpreadsheet,
+  ExternalLink,
+  ImageIcon,
 } from 'lucide-react';
 import { Registration, RegistrationStatus, TicketPackage } from '@/lib/types';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
@@ -31,11 +33,17 @@ export function RegistrationsClient({
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>(initialStatusFilter);
   const [packageFilter, setPackageFilter] = useState<string>('');
+  const [proofFilter, setProofFilter] = useState<string>('');
 
   // Filtering
   const filtered = registrations.filter(reg => {
     if (statusFilter && reg.status !== statusFilter) return false;
     if (packageFilter && reg.package_id !== packageFilter) return false;
+    if (proofFilter) {
+      const hasProof = Boolean(reg.payments?.[0]?.proof_url || reg.payments?.[0]?.proof_path);
+      if (proofFilter === 'UPLOADED' && !hasProof) return false;
+      if (proofFilter === 'NOT_UPLOADED' && hasProof) return false;
+    }
     if (search.trim()) {
       const q = search.toLowerCase().trim();
       const matchCode = reg.registration_code.toLowerCase().includes(q);
@@ -62,21 +70,26 @@ export function RegistrationsClient({
       'Paket',
       'Jumlah Peserta',
       'Total Pembayaran',
+      'Bukti Transfer',
       'Status Pembayaran',
       'Tanggal Daftar',
     ];
 
-    const rows = filtered.map(r => [
-      `"${r.registration_code}"`,
-      `"${r.pic_name}"`,
-      `"${r.pic_email}"`,
-      `"${r.pic_whatsapp}"`,
-      `"${r.package?.name || ''}"`,
-      r.participants?.length || 1,
-      r.total_amount,
-      `"${r.status}"`,
-      `"${r.created_at}"`,
-    ]);
+    const rows = filtered.map(r => {
+      const hasProof = Boolean(r.payments?.[0]?.proof_url || r.payments?.[0]?.proof_path);
+      return [
+        `"${r.registration_code}"`,
+        `"${r.pic_name}"`,
+        `"${r.pic_email}"`,
+        `"${r.pic_whatsapp}"`,
+        `"${r.package?.name || ''}"`,
+        r.participants?.length || 1,
+        r.total_amount,
+        `"${hasProof ? 'Sudah Kirim' : 'Belum Kirim'}"`,
+        `"${r.status}"`,
+        `"${r.created_at}"`,
+      ];
+    });
 
     const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
@@ -134,6 +147,17 @@ export function RegistrationsClient({
             ))}
           </select>
 
+          {/* Proof Upload Filter */}
+          <select
+            value={proofFilter}
+            onChange={e => setProofFilter(e.target.value)}
+            className="form-input-field !w-auto text-xs"
+          >
+            <option value="">Semua Bukti Transfer</option>
+            <option value="UPLOADED">Sudah Kirim Bukti</option>
+            <option value="NOT_UPLOADED">Belum Kirim Bukti</option>
+          </select>
+
           {/* Export CSV Button */}
           <button
             type="button"
@@ -159,6 +183,7 @@ export function RegistrationsClient({
                 <th className="py-3.5 px-4 text-center">Peserta</th>
                 <th className="py-3.5 px-4">Total Biaya</th>
                 <th className="py-3.5 px-4">Tanggal</th>
+                <th className="py-3.5 px-4">Bukti Transfer</th>
                 <th className="py-3.5 px-4">Status</th>
                 <th className="py-3.5 px-4 text-right">Aksi</th>
               </tr>
@@ -166,42 +191,66 @@ export function RegistrationsClient({
             <tbody className="divide-y divide-[#282938]/60">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-[#918f9c]">
+                  <td colSpan={10} className="py-12 text-center text-[#918f9c]">
                     Tidak ada data pendaftaran yang sesuai dengan filter pencarian.
                   </td>
                 </tr>
               ) : (
-                filtered.map(reg => (
-                  <tr key={reg.id} className="hover:bg-[#282938]/40 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#b0f032]">
-                      {reg.registration_code}
-                    </td>
-                    <td className="py-3.5 px-4 font-semibold text-white">
-                      {reg.pic_name}
-                      {reg.voucher_code && (
-                        <span className="block text-[10px] text-[#b0f032] font-mono">
-                          Voucher: {reg.voucher_code}
+                filtered.map(reg => {
+                  const payment = reg.payments?.[0];
+                  const hasProof = Boolean(payment?.proof_url || payment?.proof_path);
+
+                  return (
+                    <tr key={reg.id} className="hover:bg-[#282938]/40 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#b0f032]">
+                        {reg.registration_code}
+                      </td>
+                      <td className="py-3.5 px-4 font-semibold text-white">
+                        {reg.pic_name}
+                        {reg.voucher_code && (
+                          <span className="block text-[10px] text-[#b0f032] font-mono">
+                            Voucher: {reg.voucher_code}
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-[#918f9c]">
+                        <div className="text-white">{reg.pic_email}</div>
+                        <div className="text-[11px] text-[#918f9c]">{reg.pic_whatsapp}</div>
+                      </td>
+                      <td className="py-3.5 px-4 font-bold text-white uppercase font-heading text-sm">
+                        {reg.package?.name || '-'}
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        <span className="px-2 py-0.5 rounded-[2px] bg-[#111220] border border-[#282938] text-white font-bold font-mono">
+                          {reg.participants?.length || 1}
                         </span>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4 text-[#918f9c]">
-                      <div className="text-white">{reg.pic_email}</div>
-                      <div className="text-[11px] text-[#918f9c]">{reg.pic_whatsapp}</div>
-                    </td>
-                    <td className="py-3.5 px-4 font-bold text-white uppercase font-heading text-sm">
-                      {reg.package?.name || '-'}
-                    </td>
-                    <td className="py-3.5 px-4 text-center">
-                      <span className="px-2 py-0.5 rounded-[2px] bg-[#111220] border border-[#282938] text-white font-bold font-mono">
-                        {reg.participants?.length || 1}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4 font-bold text-[#b0f032] font-heading text-base">
-                      {formatRupiah(reg.total_amount)}
-                    </td>
-                    <td className="py-3.5 px-4 text-[#918f9c]">
-                      {formatDateIndo(reg.created_at)}
-                    </td>
+                      </td>
+                      <td className="py-3.5 px-4 font-bold text-[#b0f032] font-heading text-base">
+                        {formatRupiah(reg.total_amount)}
+                      </td>
+                      <td className="py-3.5 px-4 text-[#918f9c]">
+                        {formatDateIndo(reg.created_at)}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        {payment?.proof_url ? (
+                          <a
+                            href={payment.proof_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-label-caps font-bold uppercase hover:bg-emerald-500/20 transition-colors"
+                            title="Klik untuk membuka bukti transfer di tab baru"
+                          >
+                            <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                            <span>Sudah Kirim</span>
+                            <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-slate-500/10 text-slate-400 border border-slate-500/25 text-[10px] font-label-caps font-bold uppercase">
+                            <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                            <span>Belum Kirim</span>
+                          </span>
+                        )}
+                      </td>
                     <td className="py-3.5 px-4">
                       <span
                         className={`inline-block px-2.5 py-0.5 rounded-[2px] font-label-caps text-[10px] font-bold uppercase tracking-wider ${
@@ -211,6 +260,8 @@ export function RegistrationsClient({
                             ? 'bg-[#bfc2ff]/10 text-[#bfc2ff] border border-[#bfc2ff]/30'
                             : reg.status === 'REJECTED'
                             ? 'bg-[#FF2D78]/10 text-[#FF2D78] border border-[#FF2D78]/30'
+                            : reg.status === 'EXPIRED'
+                            ? 'bg-red-500/10 text-red-400 border border-red-500/30'
                             : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                         }`}
                       >
@@ -227,8 +278,9 @@ export function RegistrationsClient({
                       </Link>
                     </td>
                   </tr>
-                ))
-              )}
+                );
+              })
+            )}
             </tbody>
           </table>
         </div>

@@ -126,7 +126,7 @@ export default async function HomePage() {
                         : 'PENDAFTARAN DITUTUP'}
                   </Link>
                   <Link
-                    href="#route"
+                    href="/rute"
                     className="inline-flex items-center gap-2 text-[#e2e1f5] hover:text-[#b0f032] font-heading text-lg uppercase tracking-wider px-6 py-3.5 border border-[#282938] rounded-[2px] hover:border-[#b0f032] transition-colors duration-200 backdrop-blur-sm bg-[#111220]/50"
                   >
                     LIHAT RUTE 5K
@@ -342,7 +342,7 @@ export default async function HomePage() {
                 </div>
 
                 <Link
-                  href="#route"
+                  href="/rute"
                   className="font-label-caps text-xs text-[#b0f032] uppercase font-bold tracking-widest hover:underline flex items-center gap-1"
                 >
                   LIHAT DETAIL RUTE 5K →
@@ -669,15 +669,22 @@ export default async function HomePage() {
                     </div>
                   )}
 
-                  <div className="pt-4">
+                  <div className="pt-4 flex flex-wrap items-center gap-3">
+                    <Link
+                      href="/rute"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#38bdf8] hover:bg-[#38bdf8]/90 text-xs font-bold text-[#041527] uppercase tracking-wider transition-colors shadow-lg shadow-[#38bdf8]/20"
+                    >
+                      <MapPin className="w-4 h-4" />
+                      Lihat Peta Visual Rute Satelit
+                    </Link>
                     <a
                       href={event.maps_url || 'https://maps.google.com'}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#1d1e2d] border border-[#282938] hover:border-[#b0f032] text-xs font-bold text-white uppercase tracking-wider transition-colors"
                     >
-                      <MapPin className="w-4 h-4 text-[#b0f032]" />
-                      Buka Panduan Lokasi di Google Maps
+                      <ExternalLink className="w-4 h-4 text-[#b0f032]" />
+                      Buka di Google Maps
                     </a>
                   </div>
                 </ScrollReveal>

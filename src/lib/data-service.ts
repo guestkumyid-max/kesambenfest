@@ -1143,7 +1143,17 @@ export const dataService = {
           .limit(1)
           .maybeSingle();
 
-        if (!error && data) return data as Registration;
+        if (!error && data) {
+          const reg = data as Registration;
+          if (reg.status === 'PENDING_PAYMENT' && new Date(reg.payment_deadline).getTime() < Date.now()) {
+            await admin
+              .from('registrations')
+              .update({ status: 'EXPIRED', updated_at: new Date().toISOString() })
+              .eq('id', reg.id);
+            reg.status = 'EXPIRED';
+          }
+          return reg;
+        }
       } catch (e) {
         console.warn('Supabase getRegistrationByToken fallback:', e);
       }
@@ -1175,7 +1185,17 @@ export const dataService = {
           .limit(1)
           .maybeSingle();
 
-        if (!error && data) return data as Registration;
+        if (!error && data) {
+          const reg = data as Registration;
+          if (reg.status === 'PENDING_PAYMENT' && new Date(reg.payment_deadline).getTime() < Date.now()) {
+            await admin
+              .from('registrations')
+              .update({ status: 'EXPIRED', updated_at: new Date().toISOString() })
+              .eq('id', reg.id);
+            reg.status = 'EXPIRED';
+          }
+          return reg;
+        }
       } catch (e) {
         console.warn('Supabase getRegistrationByCode fallback:', e);
       }
@@ -1515,6 +1535,13 @@ export const dataService = {
 
   // 12. ADMIN STATS & CHARTS
   async getAdminStats() {
+    // Proactively clean up expired pending registrations before calculating stats
+    try {
+      await this.cleanupExpiredRegistrations();
+    } catch (e) {
+      console.warn('Error running cleanupExpiredRegistrations before stats:', e);
+    }
+
     // Try Supabase first
     const admin = createAdminClient();
     if (admin) {
@@ -1601,6 +1628,13 @@ export const dataService = {
     status?: RegistrationStatus;
     packageId?: string;
   }): Promise<Registration[]> {
+    // Proactively clean up expired pending registrations before fetching list
+    try {
+      await this.cleanupExpiredRegistrations();
+    } catch (e) {
+      console.warn('Error running cleanupExpiredRegistrations before list:', e);
+    }
+
     // Try Supabase first
     const admin = createAdminClient();
     if (admin) {
@@ -1671,6 +1705,13 @@ export const dataService = {
   async getAdminParticipants(filters?: { search?: string; jerseySize?: string }): Promise<
     (Participant & { registration_code: string; status: RegistrationStatus; pic_name: string })[]
   > {
+    // Proactively clean up expired pending registrations before fetching participants
+    try {
+      await this.cleanupExpiredRegistrations();
+    } catch (e) {
+      console.warn('Error running cleanupExpiredRegistrations before participants:', e);
+    }
+
     // Try Supabase first
     const admin = createAdminClient();
     if (admin) {
@@ -1684,15 +1725,15 @@ export const dataService = {
 
         const { data, error } = await query;
         if (!error && data) {
-          type ParticipantRow = Participant & {
-            registrations: { registration_code: string; status: RegistrationStatus; pic_name: string }[];
-          };
-          let list = (data as ParticipantRow[]).map(p => ({
-            ...p,
-            registration_code: p.registrations?.[0]?.registration_code || '',
-            status: p.registrations?.[0]?.status || 'PENDING_PAYMENT' as RegistrationStatus,
-            pic_name: p.registrations?.[0]?.pic_name || '',
-          }));
+          let list = (data as any[]).map(p => {
+            const reg = Array.isArray(p.registrations) ? p.registrations[0] : p.registrations;
+            return {
+              ...p,
+              registration_code: reg?.registration_code || '',
+              status: (reg?.status || 'PENDING_PAYMENT') as RegistrationStatus,
+              pic_name: reg?.pic_name || '',
+            };
+          });
 
           if (filters?.search) {
             const q = filters.search.toLowerCase().trim();
@@ -1736,36 +1777,80 @@ export const dataService = {
     return filtered;
   },
 
-  // 15. CLEANUP EXPIRED REGISTRATIONS (CRON ROUTE)
+  // 15. CLEANUP EXPIRED REGISTRATIONS (CRON ROUTE & ON-THE-FLY TRIGGER)
   async cleanupExpiredRegistrations(): Promise<number> {
-    // Try Supabase first (uses DB function)
+    let count = 0;
+    const nowIso = new Date().toISOString();
+    const now = Date.now();
+
+    // 1. Supabase direct check & update
     const admin = createAdminClient();
     if (admin) {
       try {
-        const { data, error } = await admin.rpc('cleanup_expired_registrations');
-        if (!error && typeof data === 'number') {
-          return data;
+        // Query overdue PENDING_PAYMENT registrations
+        const { data: expiredRecords, error: selectErr } = await admin
+          .from('registrations')
+          .select('id, package_id, voucher_code')
+          .eq('status', 'PENDING_PAYMENT')
+          .lt('payment_deadline', nowIso);
+
+        if (!selectErr && expiredRecords && expiredRecords.length > 0) {
+          const expiredIds = expiredRecords.map(r => r.id);
+
+          // Update them to EXPIRED
+          const { error: updateErr } = await admin
+            .from('registrations')
+            .update({ status: 'EXPIRED', updated_at: nowIso })
+            .in('id', expiredIds);
+
+          if (!updateErr) {
+            count = expiredIds.length;
+
+            // Restore package quotas
+            for (const r of expiredRecords) {
+              if (r.package_id) {
+                const { data: pkg } = await admin
+                  .from('ticket_packages')
+                  .select('registered_count')
+                  .eq('id', r.package_id)
+                  .single();
+
+                if (pkg && (pkg.registered_count || 0) > 0) {
+                  await admin
+                    .from('ticket_packages')
+                    .update({ registered_count: Math.max(0, (pkg.registered_count || 0) - 1) })
+                    .eq('id', r.package_id);
+                }
+              }
+            }
+          }
+        } else {
+          // As a secondary safety net, trigger the RPC if defined in Supabase
+          try {
+            await admin.rpc('cleanup_expired_registrations');
+          } catch {
+            // Ignore if RPC doesn't exist
+          }
         }
       } catch (e) {
-        console.warn('Supabase cleanupExpired fallback:', e);
+        console.warn('Supabase cleanupExpired error:', e);
       }
     }
 
-    // Fallback: in-memory
-    let count = 0;
-    const now = Date.now();
+    // 2. Also sync in-memory store
     for (const reg of globalStore._registrationsStore || []) {
       if (reg.status === 'PENDING_PAYMENT') {
         const deadline = new Date(reg.payment_deadline).getTime();
         if (deadline < now) {
           reg.status = 'EXPIRED';
-          reg.updated_at = new Date().toISOString();
+          reg.updated_at = nowIso;
           count++;
           const pkg = globalStore._packagesStore?.find(p => p.id === reg.package_id);
           if (pkg && pkg.registered_count > 0) pkg.registered_count--;
         }
       }
     }
+
     return count;
   },
 

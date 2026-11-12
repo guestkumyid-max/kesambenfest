@@ -112,6 +112,8 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
             <option value="APPROVED">Disetujui (Lunas)</option>
             <option value="WAITING_VERIFICATION">Menunggu Verifikasi</option>
             <option value="PENDING_PAYMENT">Menunggu Pembayaran</option>
+            <option value="REJECTED">Ditolak</option>
+            <option value="EXPIRED">Kedaluwarsa</option>
           </select>
 
           <button
@@ -183,6 +185,10 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
                             ? 'bg-[#b0f032]/10 text-[#b0f032] border border-[#b0f032]/30'
                             : p.status === 'WAITING_VERIFICATION'
                             ? 'bg-[#bfc2ff]/10 text-[#bfc2ff] border border-[#bfc2ff]/30'
+                            : p.status === 'REJECTED'
+                            ? 'bg-[#FF2D78]/10 text-[#FF2D78] border border-[#FF2D78]/30'
+                            : p.status === 'EXPIRED'
+                            ? 'bg-red-500/10 text-red-400 border border-red-500/30'
                             : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                         }`}
                       >
