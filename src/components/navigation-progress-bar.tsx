@@ -90,17 +90,11 @@ export function NavigationProgressBar() {
       aria-valuemax={100}
       aria-valuenow={progress}
     >
-      {/* Glow shadow and bar */}
+      {/* Sleek minimal 2px top line */}
       <div
-        className="h-[3px] bg-gradient-to-r from-[#b0f032] via-[#d4ff6e] to-[#b0f032] transition-all duration-300 ease-out relative"
-        style={{
-          width: `${progress}%`,
-          boxShadow: '0 0 12px #b0f032, 0 0 6px #b0f032',
-        }}
-      >
-        {/* Leading edge pulse */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white/80 rounded-full blur-[3px]" />
-      </div>
+        className="h-[2px] bg-[#b0f032] transition-all duration-300 ease-out shadow-[0_0_8px_#b0f032]"
+        style={{ width: `${progress}%` }}
+      />
     </div>
   );
 }

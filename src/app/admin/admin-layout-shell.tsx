@@ -50,3 +50,4 @@ export function AdminLayoutShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+

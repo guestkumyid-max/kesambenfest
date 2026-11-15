@@ -14,7 +14,6 @@ import {
   Eye,
   EyeOff,
   ShieldAlert,
-  CheckCircle2,
 } from 'lucide-react';
 import { startNavigationProgress } from '@/components/navigation-progress-bar';
 
@@ -83,13 +82,7 @@ function LoginForm() {
         </Link>
 
         {/* Card */}
-        <div className="bg-[#1d1e2d] border border-[#282938] rounded-2xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6 backdrop-blur-xl relative overflow-hidden">
-          {/* Top Progress Loading Line */}
-          {(loading || isSuccess) && (
-            <div className="absolute top-0 left-0 right-0 h-1 bg-[#141522] overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-[#b0f032] via-[#d4ff6e] to-[#b0f032] w-full animate-pulse shadow-[0_0_8px_#b0f032]" />
-            </div>
-          )}
+        <div className="bg-[#1d1e2d] border border-[#282938] rounded-2xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6 backdrop-blur-xl">
 
           <div className="text-center space-y-3 pb-5 border-b border-[#282938]">
             <div className="w-14 h-14 rounded-xl bg-[#b0f032] flex items-center justify-center text-[#233600] font-black mx-auto shadow-[0_0_24px_rgba(176,240,50,0.35)]">
@@ -123,13 +116,6 @@ function LoginForm() {
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 )}
                 <span className="leading-relaxed">{error}</span>
-              </div>
-            )}
-
-            {isSuccess && (
-              <div className="p-3.5 rounded-lg border border-[#b0f032]/40 bg-[#b0f032]/10 text-[#b0f032] flex items-center gap-2.5 text-xs font-semibold animate-pulse">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#b0f032]" />
-                <span className="leading-relaxed">Login berhasil! Memuat dashboard panitia...</span>
               </div>
             )}
 
@@ -181,22 +167,17 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading || isSuccess || isLockedOut}
-              className="w-full py-3.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-sm uppercase tracking-wider rounded-xl shadow-[0_4px_20px_rgba(176,240,50,0.3)] font-heading flex items-center justify-center gap-2 transition-all disabled:opacity-80 mt-2 cursor-pointer"
+              className="w-full py-3.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-sm uppercase tracking-wider rounded-xl shadow-[0_4px_20px_rgba(176,240,50,0.3)] font-heading flex items-center justify-center gap-2 transition-all disabled:opacity-60 mt-2 cursor-pointer"
             >
-              {isSuccess ? (
+              {loading || isSuccess ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-[#233600]" />
-                  MENGALIHKAN KE DASHBOARD...
-                </>
-              ) : loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#233600]" />
-                  MENGAUTENTIKASI SESI...
+                  <span>{isSuccess ? 'Memuat Dashboard...' : 'Memproses...'}</span>
                 </>
               ) : (
                 <>
                   <ShieldCheck className="w-4 h-4" />
-                  MASUK KE DASHBOARD
+                  <span>MASUK KE DASHBOARD</span>
                 </>
               )}
             </button>
