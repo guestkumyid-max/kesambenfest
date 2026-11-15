@@ -172,8 +172,11 @@ export function RegistrationsClient({
 
       {/* Registrations Data Table */}
       <div className="bg-[#1d1e2d] border border-[#282938] rounded-xl overflow-hidden p-0 shadow-lg">
+        <div className="sm:hidden px-4 py-2 bg-[#141522] border-b border-[#282938] text-[11px] text-[#918f9c]">
+          ↔ Geser tabel secara horizontal untuk melihat semua data
+        </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#c7c5d3]">
+          <table className="w-full text-left text-xs text-[#c7c5d3] min-w-[950px]">
             <thead className="bg-[#111220] text-[#918f9c] uppercase font-label-caps text-[10px] tracking-wider border-b border-[#282938]">
               <tr>
                 <th className="py-3.5 px-4">ID Registrasi</th>
