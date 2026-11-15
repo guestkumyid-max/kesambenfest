@@ -1038,7 +1038,7 @@ export const dataService = {
       const bibNumber = generateBibNumber(globalStore._bibCounter);
 
       // Generate unique username based on first name
-      let baseUsername = sanitizeUsername(p.fullName);
+      const baseUsername = sanitizeUsername(p.fullName);
       let usernameCandidate = baseUsername;
       let counter = 1;
       while (existingUsernames.has(usernameCandidate)) {
@@ -1725,7 +1725,10 @@ export const dataService = {
 
         const { data, error } = await query;
         if (!error && data) {
-          let list = (data as any[]).map(p => {
+          type ParticipantQueryRow = Participant & {
+            registrations?: { registration_code?: string; status?: string; pic_name?: string } | { registration_code?: string; status?: string; pic_name?: string }[];
+          };
+          let list = (data as unknown as ParticipantQueryRow[]).map(p => {
             const reg = Array.isArray(p.registrations) ? p.registrations[0] : p.registrations;
             return {
               ...p,
@@ -1880,7 +1883,10 @@ export const dataService = {
           .limit(limit);
 
         if (!error && data) {
-          return data.map((item: any) => ({
+          type EmailLogQueryRow = EmailLog & {
+            registrations?: { registration_code?: string; pic_name?: string };
+          };
+          return (data as unknown as EmailLogQueryRow[]).map(item => ({
             id: item.id,
             registration_id: item.registration_id,
             recipient_email: item.recipient_email,
@@ -1890,7 +1896,12 @@ export const dataService = {
             retry_count: item.retry_count ?? 0,
             sent_at: item.sent_at,
             created_at: item.created_at,
-            registration: item.registrations || undefined,
+            registration: item.registrations
+              ? {
+                  registration_code: item.registrations.registration_code || '',
+                  pic_name: item.registrations.pic_name || '',
+                }
+              : undefined,
           }));
         }
       } catch (e) {

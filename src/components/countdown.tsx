@@ -18,7 +18,11 @@ export function Countdown({ targetDate, variant = 'inline' }: CountdownProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     const target = new Date(targetDate).getTime();
 
     const calculateTime = () => {

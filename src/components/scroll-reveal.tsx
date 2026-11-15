@@ -32,8 +32,8 @@ export function ScrollReveal({
 
     // Fallback if browser doesn't support IntersectionObserver
     if (!('IntersectionObserver' in window)) {
-      setIsRevealed(true);
-      return;
+      const timer = setTimeout(() => setIsRevealed(true), 0);
+      return () => clearTimeout(timer);
     }
 
     const observer = new IntersectionObserver(

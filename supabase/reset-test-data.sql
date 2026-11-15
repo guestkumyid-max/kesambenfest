@@ -56,3 +56,4 @@ UNION ALL
 SELECT 'Participants' as tabel, count(*) as sisa_data FROM public.participants
 UNION ALL
 SELECT 'Payments' as tabel, count(*) as sisa_data FROM public.payments;
+
