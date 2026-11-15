@@ -21,6 +21,7 @@ import {
 import confetti from 'canvas-confetti';
 import { Registration, BankAccount, EventInfo } from '@/lib/types';
 import { formatRupiah, formatDateTimeIndo } from '@/lib/utils';
+import { startNavigationProgress, stopNavigationProgress } from '@/components/navigation-progress-bar';
 
 interface PaymentViewProps {
   registration: Registration;
@@ -142,6 +143,7 @@ export function PaymentView({ registration, bankAccounts, event }: PaymentViewPr
 
     setUploading(true);
     setUploadError('');
+    startNavigationProgress();
 
     try {
       const formData = new FormData();
@@ -159,14 +161,17 @@ export function PaymentView({ registration, bankAccounts, event }: PaymentViewPr
       if (!res.ok || !resData.success) {
         setUploadError(resData.error || 'Gagal mengunggah bukti pembayaran.');
         setUploading(false);
+        stopNavigationProgress();
         return;
       }
 
       setCurrentReg(resData.registration);
       setUploading(false);
+      stopNavigationProgress();
     } catch {
       setUploadError('Terjadi gangguan jaringan saat mengunggah. Coba lagi.');
       setUploading(false);
+      stopNavigationProgress();
     }
   };
 

@@ -3,7 +3,20 @@
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Flame, Lock, Mail, Loader2, AlertCircle, ArrowLeft, ShieldCheck, Eye, EyeOff, ShieldAlert } from 'lucide-react';
+import {
+  Flame,
+  Lock,
+  Mail,
+  Loader2,
+  AlertCircle,
+  ArrowLeft,
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  ShieldAlert,
+  CheckCircle2,
+} from 'lucide-react';
+import { startNavigationProgress } from '@/components/navigation-progress-bar';
 
 function LoginForm() {
   const router = useRouter();
@@ -14,11 +27,14 @@ function LoginForm() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
   const [isLockedOut, setIsLockedOut] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading || isSuccess || isLockedOut) return;
+
     setLoading(true);
     setError('');
 
@@ -32,7 +48,10 @@ function LoginForm() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        // Successful login with signed HTTP-only cookie
+        // Successful login
+        setIsSuccess(true);
+        startNavigationProgress();
+        // Trigger router navigation and keep loading state visible
         router.push(returnUrl);
         router.refresh();
       } else {
@@ -40,10 +59,10 @@ function LoginForm() {
         if (res.status === 429) {
           setIsLockedOut(true);
         }
+        setLoading(false);
       }
     } catch {
       setError('Gagal menghubungi server autentikasi. Pastikan koneksi internet stabil.');
-    } finally {
       setLoading(false);
     }
   };
@@ -64,7 +83,14 @@ function LoginForm() {
         </Link>
 
         {/* Card */}
-        <div className="bg-[#1d1e2d] border border-[#282938] rounded-2xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6 backdrop-blur-xl">
+        <div className="bg-[#1d1e2d] border border-[#282938] rounded-2xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6 backdrop-blur-xl relative overflow-hidden">
+          {/* Top Progress Loading Line */}
+          {(loading || isSuccess) && (
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[#141522] overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-[#b0f032] via-[#d4ff6e] to-[#b0f032] w-full animate-pulse shadow-[0_0_8px_#b0f032]" />
+            </div>
+          )}
+
           <div className="text-center space-y-3 pb-5 border-b border-[#282938]">
             <div className="w-14 h-14 rounded-xl bg-[#b0f032] flex items-center justify-center text-[#233600] font-black mx-auto shadow-[0_0_24px_rgba(176,240,50,0.35)]">
               <Flame className="w-8 h-8 fill-current stroke-[2.5]" />
@@ -100,6 +126,13 @@ function LoginForm() {
               </div>
             )}
 
+            {isSuccess && (
+              <div className="p-3.5 rounded-lg border border-[#b0f032]/40 bg-[#b0f032]/10 text-[#b0f032] flex items-center gap-2.5 text-xs font-semibold animate-pulse">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#b0f032]" />
+                <span className="leading-relaxed">Login berhasil! Memuat dashboard panitia...</span>
+              </div>
+            )}
+
             <div>
               <label className="block font-bold text-white uppercase tracking-wider font-label-caps text-[11px] mb-1.5">
                 Email Akun Panitia
@@ -108,7 +141,7 @@ function LoginForm() {
                 <input
                   type="email"
                   required
-                  disabled={loading || isLockedOut}
+                  disabled={loading || isSuccess || isLockedOut}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="admin@kesambenfest.my.id"
@@ -126,7 +159,7 @@ function LoginForm() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  disabled={loading || isLockedOut}
+                  disabled={loading || isSuccess || isLockedOut}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -136,8 +169,9 @@ function LoginForm() {
                 <button
                   type="button"
                   tabIndex={-1}
+                  disabled={loading || isSuccess}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -146,13 +180,18 @@ function LoginForm() {
 
             <button
               type="submit"
-              disabled={loading || isLockedOut}
-              className="w-full py-3.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-sm uppercase tracking-wider rounded-xl shadow-[0_4px_20px_rgba(176,240,50,0.3)] font-heading flex items-center justify-center gap-2 transition-all disabled:opacity-50 mt-2 cursor-pointer"
+              disabled={loading || isSuccess || isLockedOut}
+              className="w-full py-3.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-sm uppercase tracking-wider rounded-xl shadow-[0_4px_20px_rgba(176,240,50,0.3)] font-heading flex items-center justify-center gap-2 transition-all disabled:opacity-80 mt-2 cursor-pointer"
             >
-              {loading ? (
+              {isSuccess ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  Mengautentikasi Sesi...
+                  <Loader2 className="w-4 h-4 animate-spin text-[#233600]" />
+                  MENGALIHKAN KE DASHBOARD...
+                </>
+              ) : loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-[#233600]" />
+                  MENGAUTENTIKASI SESI...
                 </>
               ) : (
                 <>

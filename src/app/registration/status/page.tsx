@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Search, Ticket, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
+import { Search, Ticket, ArrowLeft, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { startNavigationProgress } from '@/components/navigation-progress-bar';
 
 export default function RegistrationStatusSearchPage() {
   const router = useRouter();
@@ -30,6 +31,7 @@ export default function RegistrationStatusSearchPage() {
         return;
       }
 
+      startNavigationProgress();
       router.push(`/registration/${data.accessToken}`);
     } catch {
       setError('Terjadi kendala saat mencari pendaftaran. Silakan coba lagi.');

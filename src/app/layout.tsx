@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
+import { NavigationProgressBar } from '@/components/navigation-progress-bar';
 
 export const metadata: Metadata = {
   title: 'Kesamben Fest 2026 — Run On Sunday 5K | Karang Taruna Kec. Kesamben Blitar',
@@ -45,6 +47,9 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-[#111220] text-[#e2e1f5] antialiased selection:bg-[#b0f032] selection:text-[#233600] flex flex-col font-sans"
       >
+        <Suspense fallback={null}>
+          <NavigationProgressBar />
+        </Suspense>
         {children}
       </body>
     </html>

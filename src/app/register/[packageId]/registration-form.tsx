@@ -20,6 +20,7 @@ import {
   Calendar,
   HeartHandshake,
 } from 'lucide-react';
+import { startNavigationProgress } from '@/components/navigation-progress-bar';
 import { TicketPackage, JerseySize, IdentityType, BloodType } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
 
@@ -90,6 +91,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
   // Agreement & State
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
   // Pricing calculations
@@ -225,7 +227,9 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
         return;
       }
 
-      // Redirect to payment page
+      // Success feedback & redirect to payment page
+      setIsRedirecting(true);
+      startNavigationProgress();
       router.push(resData.paymentUrl);
     } catch {
       setSubmitError('Koneksi bermasalah. Silakan periksa jaringan Anda dan coba lagi.');
@@ -681,16 +685,31 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
           </div>
         )}
 
+        {/* Success / Redirecting message */}
+        {isRedirecting && (
+          <div className="p-4 rounded-[2px] bg-[#b0f032]/10 border border-[#b0f032]/40 text-[#b0f032] text-xs flex items-center gap-3 animate-pulse">
+            <CheckCircle className="w-5 h-5 text-[#b0f032] shrink-0" />
+            <div className="font-semibold leading-relaxed">
+              Pendaftaran berhasil disimpan! Mengalihkan ke halaman rincian pembayaran...
+            </div>
+          </div>
+        )}
+
         {/* Action Button */}
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-4 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-lg rounded-[2px] shadow-[0_4px_24px_rgba(176,240,50,0.3)] uppercase tracking-wider font-heading flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+          className="w-full py-4 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-lg rounded-[2px] shadow-[0_4px_24px_rgba(176,240,50,0.3)] uppercase tracking-wider font-heading flex items-center justify-center gap-2 transition-all disabled:opacity-75"
         >
-          {submitting ? (
+          {isRedirecting ? (
             <>
               <Loader2 className="w-5 h-5 animate-spin" />
-              Memproses Pendaftaran...
+              MENGALIHKAN KE PEMBAYARAN...
+            </>
+          ) : submitting ? (
+            <>
+              <Loader2 className="w-5 h-5 animate-spin" />
+              MEMPROSES PENDAFTARAN...
             </>
           ) : (
             <>
