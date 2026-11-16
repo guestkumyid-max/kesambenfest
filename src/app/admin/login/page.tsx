@@ -104,11 +104,10 @@ function LoginForm() {
           <form onSubmit={handleLogin} className="space-y-4 text-xs font-body">
             {error && (
               <div
-                className={`p-3.5 rounded-lg border text-xs flex items-start gap-2.5 ${
-                  isLockedOut
+                className={`p-3.5 rounded-lg border text-xs flex items-start gap-2.5 ${isLockedOut
                     ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
                     : 'bg-[#FF2D78]/10 border-[#FF2D78]/30 text-[#FF2D78]'
-                }`}
+                  }`}
               >
                 {isLockedOut ? (
                   <ShieldAlert className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
@@ -130,7 +129,7 @@ function LoginForm() {
                   disabled={loading || isSuccess || isLockedOut}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="admin@kesambenfest.my.id"
+                  placeholder="Email Address"
                   className="w-full bg-[#141522] border border-[#282938] rounded-xl pl-10 pr-4 py-3 text-white placeholder:text-[#918f9c] text-xs focus:outline-none focus:border-[#b0f032] transition-colors disabled:opacity-50"
                 />
                 <Mail className="w-4 h-4 text-[#918f9c] absolute left-3.5 top-1/2 -translate-y-1/2" />

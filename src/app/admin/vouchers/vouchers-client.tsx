@@ -131,11 +131,10 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
     <div className="space-y-6">
       {statusMessage && (
         <div
-          className={`p-4 rounded-[2px] text-xs flex items-center gap-3 transition-all ${
-            statusMessage.type === 'success'
+          className={`p-4 rounded-[2px] text-xs flex items-center gap-3 transition-all ${statusMessage.type === 'success'
               ? 'bg-[#b0f032]/10 border border-[#b0f032]/30 text-[#b0f032]'
               : 'bg-[#FF2D78]/10 border border-[#FF2D78]/30 text-[#FF2D78]'
-          }`}
+            }`}
         >
           {statusMessage.type === 'success' ? (
             <CheckCircle2 className="w-5 h-5 text-[#b0f032] shrink-0" />
@@ -239,9 +238,8 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
                       {v.usage_limit ? (
                         <div className="w-full bg-[#191a29] h-1.5 rounded-full overflow-hidden">
                           <div
-                            className={`h-full transition-all ${
-                              usagePercent >= 100 ? 'bg-rose-500' : usagePercent >= 75 ? 'bg-amber-400' : 'bg-[#b0f032]'
-                            }`}
+                            className={`h-full transition-all ${usagePercent >= 100 ? 'bg-rose-500' : usagePercent >= 75 ? 'bg-amber-400' : 'bg-[#b0f032]'
+                              }`}
                             style={{ width: `${usagePercent}%` }}
                           />
                         </div>

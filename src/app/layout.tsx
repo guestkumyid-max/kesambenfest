@@ -17,10 +17,22 @@ export const metadata: Metadata = {
     'Kabupaten Blitar',
     'Tiket Lari',
   ],
+  icons: {
+    icon: [
+      { url: '/logo-browser.jpg', type: 'image/jpeg' },
+      { url: '/images/logo-browser.jpg', type: 'image/jpeg' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    shortcut: '/logo-browser.jpg',
+    apple: '/logo-browser.jpg',
+  },
   openGraph: {
     title: 'Run On Sunday 5K — Kesamben Fest 2026',
     description: 'Daftar sekarang untuk ajang lari santai Run On Sunday 5K bersama Karang Taruna warga Kec. Kesamben, Kab. Blitar.',
     images: ['https://lh3.googleusercontent.com/aida-public/AB6AXuDFe9-BLcTtgmd0pwpPUsWDzvAI-EapoR46nzVvkjEnuZZxLH7A0rtRxsmt0ZOp3uQUmWV5Si8yDPGH7k4sbL_3TpOR1ZMobV2xEXKCTxHn6Nuc5l9I8UWa10NWvZq-SUV0DTfq1Kg5j4sd8kGqZ9B68hbxt7y8H438edRlkrTd7n80n5F_9sz7-IHScTCPPPb6uZEbZqocjfFkzcb3ssTRLslLXJNN0f5fsCOxYKZCIG2wlg6rs0pcLQ'],
+  },
+  verification: {
+    google: 'ZCK1twL_6-rPGrgqRBU4NXW8yhXjmJIe2nCPrjD9hvA',
   },
 };
 
@@ -32,6 +44,10 @@ export default function RootLayout({
   return (
     <html lang="id" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
+        <meta name="google-site-verification" content="ZCK1twL_6-rPGrgqRBU4NXW8yhXjmJIe2nCPrjD9hvA" />
+        <link rel="icon" href="/logo-browser.jpg" type="image/jpeg" />
+        <link rel="shortcut icon" href="/logo-browser.jpg" />
+        <link rel="apple-touch-icon" href="/logo-browser.jpg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

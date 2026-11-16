@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Radio, Share2, Globe, Mail, Phone, MapPin } from 'lucide-react';
+import { Globe, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 
 interface FooterProps {
   eventData?: {
@@ -205,9 +205,23 @@ export function Footer({ eventData }: FooterProps) {
 
         {/* Bottom Legal bar */}
         <div className="pt-8 border-t border-[#282938] flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-xs text-[#918f9c]">
-          <p className="text-center md:text-left">
-            &copy; {new Date().getFullYear()} Kesamben Fest — Run On Sunday 5K. Diselenggarakan oleh Karang Taruna Kecamatan Kesamben, Kabupaten Blitar.
-          </p>
+          <div className="text-center md:text-left space-y-1">
+            <p>
+              &copy; {new Date().getFullYear()} Kesamben Fest — Run On Sunday 5K. Diselenggarakan oleh Karang Taruna Kecamatan Kesamben, Kabupaten Blitar.
+            </p>
+            <p className="text-[11px] text-[#716f7d]">
+              Website dibuat &amp; dikembangkan oleh{' '}
+              <a
+                href="https://gudangtech.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#b0f032] hover:text-white font-medium underline-offset-2 hover:underline transition-colors inline-flex items-center gap-1"
+              >
+                <span>Gudangtech</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6 font-label-caps text-[11px] uppercase tracking-wider">
             <Link href="/terms" className="hover:text-white transition-colors">
               Tata Tertib
