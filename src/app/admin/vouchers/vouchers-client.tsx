@@ -254,8 +254,8 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
                         Periode:
                       </span>
                       <span className="font-mono text-slate-300">
-                        {v.start_date ? new Date(v.start_date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) : '-'} s/d{' '}
-                        {v.end_date ? new Date(v.end_date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Seterusnya'}
+                        {v.start_date ? new Date(v.start_date).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short' }) : '-'} s/d{' '}
+                        {v.end_date ? new Date(v.end_date).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric' }) : 'Seterusnya'}
                       </span>
                     </div>
                   </div>

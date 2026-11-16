@@ -12,12 +12,19 @@ const formatForDateTimeLocal = (isoString?: string): string => {
   if (!isoString) return '';
   const d = new Date(isoString);
   if (isNaN(d.getTime())) return '';
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  const hours = String(d.getHours()).padStart(2, '0');
-  const minutes = String(d.getMinutes()).padStart(2, '0');
-  return `${year}-${month}-${day}T${hours}:${minutes}`;
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+  const parts = formatter.formatToParts(d);
+  const get = (type: string) => parts.find(p => p.type === type)?.value || '';
+  const hour = get('hour') === '24' ? '00' : get('hour');
+  return `${get('year')}-${get('month')}-${get('day')}T${hour}:${get('minute')}`;
 };
 
 const normalizeEvent = (ev: EventInfo | null | undefined): EventInfo => ({
@@ -240,7 +247,9 @@ export function SettingsClient({ initialEvent }: SettingsClientProps) {
               value={formatForDateTimeLocal(eventData.event_date)}
               onChange={e => {
                 if (e.target.value) {
-                  const d = new Date(e.target.value);
+                  const val = e.target.value;
+                  const isoWib = val.length === 16 ? `${val}:00+07:00` : `${val}+07:00`;
+                  const d = new Date(isoWib);
                   if (!isNaN(d.getTime())) {
                     setEventData({ ...eventData, event_date: d.toISOString() });
                   }
