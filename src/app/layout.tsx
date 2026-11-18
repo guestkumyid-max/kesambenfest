@@ -1,7 +1,23 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { Barlow_Condensed, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { NavigationProgressBar } from '@/components/navigation-progress-bar';
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+  variable: '--font-barlow',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-space',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Kesamben Fest 2026 — Run On Sunday 5K | Karang Taruna Kec. Kesamben Blitar',
@@ -42,22 +58,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="dark scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="id"
+      className={`dark scroll-smooth ${barlowCondensed.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="google-site-verification" content="ZCK1twL_6-rPGrgqRBU4NXW8yhXjmJIe2nCPrjD9hvA" />
         <link rel="icon" href="/logo-browser.jpg" type="image/jpeg" />
         <link rel="shortcut icon" href="/logo-browser.jpg" />
         <link rel="apple-touch-icon" href="/logo-browser.jpg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body
         suppressHydrationWarning

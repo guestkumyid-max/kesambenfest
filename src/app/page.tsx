@@ -261,6 +261,8 @@ export default async function HomePage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt="Solo runner pacing during dawn"
                     src="https://iili.io/nmOLvzN.md.jpg"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
@@ -280,6 +282,8 @@ export default async function HomePage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt="Packed crowd of runners starting"
                     src="https://iili.io/nmOLebp.md.jpg"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
@@ -299,6 +303,8 @@ export default async function HomePage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt="Triumphant runners cheering with finisher medals"
                     src="https://iili.io/nmOL8XI.jpg"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d1b]/95 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
@@ -428,6 +434,8 @@ export default async function HomePage() {
                                 pkg.thumbnail_url ||
                                 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800'
                               }
+                              loading="lazy"
+                              decoding="async"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#1d1e2d] via-transparent to-transparent" />
 
@@ -527,6 +535,8 @@ export default async function HomePage() {
                       className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-500"
                       alt="Nomor BIB Resmi Run On Sunday 5K"
                       src="/images/bib-number-5k.jpg"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
@@ -554,6 +564,8 @@ export default async function HomePage() {
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       alt="Medali Finisher 3D Eksklusif"
                       src="/images/medali-finisher-5k.jpg"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
@@ -777,7 +789,7 @@ export default async function HomePage() {
                         PORTAL CEK STATUS
                       </h3>
                       <p className="font-body text-xs text-[#c7c5d3] mt-1">
-                        Masukkan ID Registrasi (REG-2026-XXXX) untuk membuka status dan E-Ticket kamu.
+                        Masukkan ID Registrasi (REG-2026-XXXX) untuk membuka status dan E-Ticket kamu. Nomor registrasi sudah dikirimkan ke email masing-masing.
                       </p>
                     </div>
 

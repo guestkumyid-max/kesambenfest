@@ -36,6 +36,9 @@ export function Navbar({ eventName, logoUrl }: NavbarProps = {}) {
             <img
               src={logoUrl && !logoUrl.includes('images.unsplash.com') ? logoUrl : '/images/logo-run-on-sunday.png'}
               alt={eventName || 'Run On Sunday 5K - Kesamben Fest'}
+              width={160}
+              height={48}
+              decoding="async"
               className="h-full w-auto object-contain"
             />
           </div>

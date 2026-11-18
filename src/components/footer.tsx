@@ -51,6 +51,10 @@ export function Footer({ eventData }: FooterProps) {
                 <img
                   src={logo}
                   alt={eventData?.name || 'Run On Sunday 5K - Kesamben Fest'}
+                  width={200}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-auto object-contain"
                 />
               </Link>

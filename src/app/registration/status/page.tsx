@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Search, Ticket, ArrowLeft, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Search, Ticket, ArrowLeft, Loader2, AlertCircle, CheckCircle2, Mail } from 'lucide-react';
 import { startNavigationProgress } from '@/components/navigation-progress-bar';
 
 export default function RegistrationStatusSearchPage() {
@@ -59,8 +59,14 @@ export default function RegistrationStatusSearchPage() {
             Cek Status Pendaftaran Tiket
           </h1>
           <p className="text-xs sm:text-sm text-[#c7c5d3] leading-relaxed">
-            Masukkan Kode Pendaftaran (contoh: <code className="text-[#b0f032]">REG-2026-0005</code>) untuk memeriksa status pembayaran, verifikasi panitia, atau melihat e-ticket pendaftaran Anda.
+            Masukkan Kode Pendaftaran (contoh: <code className="text-[#b0f032]">REG-2026-0005</code>) untuk memeriksa status pembayaran, verifikasi panitia, atau melihat e-ticket pendaftaran Anda. Nomor registrasi sudah dikirimkan ke email masing-masing peserta.
           </p>
+          <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#191a29] border border-[#282938] text-xs text-[#c7c5d3]">
+            <Mail className="w-4 h-4 text-[#b0f032] shrink-0 mt-0.5" />
+            <span>
+              <strong className="text-white">Info:</strong> Nomor registrasi telah dikirimkan ke <strong className="text-[#b0f032]">email masing-masing</strong> saat pendaftaran. Silakan periksa folder <em>Inbox</em> atau <em>Spam</em> email Anda jika belum menemukannya.
+            </span>
+          </div>
         </div>
 
         <form onSubmit={handleSearch} className="form-section-container space-y-5">

@@ -130,6 +130,8 @@ export function HeroRunnerShowcase({ bannerUrl, eventName }: HeroRunnerShowcaseP
         <img
           src={runnerImgSrc}
           alt={eventName || '5K Fun Run Kesamben Fest Runner'}
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-contain object-bottom animate-runner-dash drop-shadow-[0_25px_40px_rgba(4,4,94,0.65)]"
         />
       </div>
