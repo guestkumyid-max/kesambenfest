@@ -58,6 +58,7 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
 
       const data = await res.json();
       if (data.success) {
+        router.refresh();
         setRegistration(prev => ({
           ...prev,
           status: 'APPROVED',
@@ -106,6 +107,7 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
 
       const data = await res.json();
       if (data.success) {
+        router.refresh();
         setRegistration(prev => ({
           ...prev,
           status: 'REJECTED',
@@ -160,15 +162,14 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
         {/* Verification Status Badge */}
         <div>
           <span
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold uppercase tracking-wider font-label-caps ${
-              registration.status === 'APPROVED'
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold uppercase tracking-wider font-label-caps ${registration.status === 'APPROVED'
                 ? 'bg-[#b0f032]/10 text-[#b0f032] border border-[#b0f032]/40'
                 : registration.status === 'WAITING_VERIFICATION'
-                ? 'bg-[#bfc2ff]/10 text-[#bfc2ff] border border-[#bfc2ff]/40'
-                : registration.status === 'REJECTED'
-                ? 'bg-[#FF2D78]/10 text-[#FF2D78] border border-[#FF2D78]/40'
-                : 'bg-amber-500/10 text-amber-400 border border-amber-500/40'
-            }`}
+                  ? 'bg-[#bfc2ff]/10 text-[#bfc2ff] border border-[#bfc2ff]/40'
+                  : registration.status === 'REJECTED'
+                    ? 'bg-[#FF2D78]/10 text-[#FF2D78] border border-[#FF2D78]/40'
+                    : 'bg-amber-500/10 text-amber-400 border border-amber-500/40'
+              }`}
           >
             {registration.status === 'APPROVED' && <CheckCircle2 className="w-4 h-4" />}
             {registration.status === 'WAITING_VERIFICATION' && <Clock className="w-4 h-4" />}
@@ -181,11 +182,10 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
       {/* Action Notification */}
       {actionMessage && (
         <div
-          className={`p-4 rounded-[2px] text-xs flex items-center gap-3 ${
-            actionMessage.type === 'success'
+          className={`p-4 rounded-[2px] text-xs flex items-center gap-3 ${actionMessage.type === 'success'
               ? 'bg-[#b0f032]/10 border border-[#b0f032]/30 text-[#b0f032]'
               : 'bg-[#FF2D78]/10 border border-[#FF2D78]/30 text-[#FF2D78]'
-          }`}
+            }`}
         >
           {actionMessage.type === 'success' ? (
             <CheckCircle2 className="w-5 h-5 text-[#b0f032] shrink-0" />

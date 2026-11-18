@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { Search, Download, Users, Tag, Filter } from 'lucide-react';
+import { useState, useEffect, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { Search, Download, Users, Tag, Filter, RefreshCw } from 'lucide-react';
 import { Participant, RegistrationStatus } from '@/lib/types';
 
 interface ParticipantRow extends Participant {
@@ -15,9 +16,43 @@ interface ParticipantsClientProps {
 }
 
 export function ParticipantsClient({ participants, initialParticipants }: ParticipantsClientProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const allParticipants = participants || initialParticipants || [];
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+
+  const handleRefresh = () => {
+    startTransition(() => {
+      router.refresh();
+    });
+  };
+
+  // Realtime live sync on focus, visibility change, and periodic poll
+  useEffect(() => {
+    const onSync = () => {
+      startTransition(() => {
+        router.refresh();
+      });
+    };
+
+    window.addEventListener('focus', onSync);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        onSync();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    // Auto-refresh poll every 12 seconds while on page
+    const interval = setInterval(onSync, 12000);
+
+    return () => {
+      window.removeEventListener('focus', onSync);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      clearInterval(interval);
+    };
+  }, [router]);
 
   // Filter logic
   const filtered = allParticipants.filter(p => {
@@ -115,6 +150,17 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
             <option value="REJECTED">Ditolak</option>
             <option value="EXPIRED">Kedaluwarsa</option>
           </select>
+
+          <button
+            type="button"
+            onClick={handleRefresh}
+            disabled={isPending}
+            className="px-3.5 py-2.5 rounded-[2px] bg-[#111220] border border-[#282938] hover:border-[#b0f032] text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2 transition-colors shrink-0 font-label-caps disabled:opacity-60 cursor-pointer"
+            title="Sinkronkan data peserta realtime"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 text-[#b0f032] ${isPending ? 'animate-spin' : ''}`} />
+            <span>{isPending ? 'Memuat...' : 'Refresh'}</span>
+          </button>
 
           <button
             type="button"

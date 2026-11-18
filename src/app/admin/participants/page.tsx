@@ -1,6 +1,9 @@
 import { dataService } from '@/lib/data-service';
 import { ParticipantsClient } from './participants-client';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminParticipantsPage() {
   const participants = await dataService.getAdminParticipants();
 

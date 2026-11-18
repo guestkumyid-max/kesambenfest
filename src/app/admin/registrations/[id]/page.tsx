@@ -6,6 +6,9 @@ interface RegistrationDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminRegistrationDetailPage({ params }: RegistrationDetailPageProps) {
   const { id } = await params;
   const registration = await dataService.getRegistrationByToken(id);

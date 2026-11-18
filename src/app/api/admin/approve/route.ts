@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { dataService } from '@/lib/data-service';
 
 export async function POST(req: NextRequest) {
@@ -14,6 +15,12 @@ export async function POST(req: NextRequest) {
     if (!result.success) {
       return NextResponse.json({ success: false, error: result.error }, { status: 400 });
     }
+
+    // Purge server caches so participants, registrations, and dashboard instantly update
+    revalidatePath('/admin/participants');
+    revalidatePath('/admin/dashboard');
+    revalidatePath('/admin/registrations');
+    revalidatePath(`/admin/registrations/${registrationId}`);
 
     return NextResponse.json({
       success: true,

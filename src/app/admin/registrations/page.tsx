@@ -5,6 +5,9 @@ interface RegistrationsPageProps {
   searchParams: Promise<{ status?: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminRegistrationsPage({ searchParams }: RegistrationsPageProps) {
   const { status } = await searchParams;
   const registrations = await dataService.getAdminRegistrations();

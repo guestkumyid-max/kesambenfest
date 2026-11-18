@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useTransition } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Search,
   Download,
@@ -14,6 +15,7 @@ import {
   FileSpreadsheet,
   ExternalLink,
   ImageIcon,
+  RefreshCw,
 } from 'lucide-react';
 import { Registration, RegistrationStatus, TicketPackage } from '@/lib/types';
 import { formatRupiah, formatDateIndo } from '@/lib/utils';
@@ -29,14 +31,45 @@ export function RegistrationsClient({
   packages,
   initialStatusFilter = '',
 }: RegistrationsClientProps) {
-  const [registrations, setRegistrations] = useState<Registration[]>(initialRegistrations);
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>(initialStatusFilter);
   const [packageFilter, setPackageFilter] = useState<string>('');
   const [proofFilter, setProofFilter] = useState<string>('');
 
-  // Filtering
-  const filtered = registrations.filter(reg => {
+  const handleRefresh = () => {
+    startTransition(() => {
+      router.refresh();
+    });
+  };
+
+  // Realtime live sync on focus, visibility change, and periodic poll
+  useEffect(() => {
+    const onSync = () => {
+      startTransition(() => {
+        router.refresh();
+      });
+    };
+
+    window.addEventListener('focus', onSync);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        onSync();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    const interval = setInterval(onSync, 12000);
+
+    return () => {
+      window.removeEventListener('focus', onSync);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      clearInterval(interval);
+    };
+  }, [router]);
+
+  // Filtering directly from props
+  const filtered = initialRegistrations.filter(reg => {
     if (statusFilter && reg.status !== statusFilter) return false;
     if (packageFilter && reg.package_id !== packageFilter) return false;
     if (proofFilter) {
@@ -157,6 +190,18 @@ export function RegistrationsClient({
             <option value="UPLOADED">Sudah Kirim Bukti</option>
             <option value="NOT_UPLOADED">Belum Kirim Bukti</option>
           </select>
+
+          {/* Refresh Button */}
+          <button
+            type="button"
+            onClick={handleRefresh}
+            disabled={isPending}
+            className="px-3.5 py-2.5 rounded-[2px] bg-[#111220] border border-[#282938] hover:border-[#b0f032] text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2 transition-colors shrink-0 font-label-caps disabled:opacity-60 cursor-pointer"
+            title="Sinkronkan data pendaftaran realtime"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 text-[#b0f032] ${isPending ? 'animate-spin' : ''}`} />
+            <span>{isPending ? 'Memuat...' : 'Refresh'}</span>
+          </button>
 
           {/* Export CSV Button */}
           <button
