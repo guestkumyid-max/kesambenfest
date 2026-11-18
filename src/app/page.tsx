@@ -522,11 +522,11 @@ export default async function HomePage() {
                       Nomor dada fisik resmi tercetak nama peserta, peniti pengaman, serta akses resmi ke seluruh fasilitas race dan pos hidrasi.
                     </p>
                   </div>
-                  <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
+                  <div className="h-64 rounded-lg overflow-hidden bg-[#0d2a3c] relative flex items-center justify-center border border-[#1b3d54]">
                     <img
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-500"
                       alt="Nomor BIB Resmi Run On Sunday 5K"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVs-Khn5VbiApDI8wLHefbM1D-9t0FayR3N2KaCoxt-TeGkMBJ8Jh-6iVu_vm3J5pshfD7FltKlRC8y9qQom8SqIIGsTR7cPSY4JN6QDDEu3ry0U2z9hMqVLBpWMyo3i4lt9C8wgT0oPwtcldiO8KKczrUF3eF6w34XZiM_CxrvuISBDTVYpyXKNiOQWxm8L6pUc-HalO28YGoiXdpyko_jYhFMy7cYQ2W3Lm6_1Y"
+                      src="/images/bib-number-5k.jpg"
                     />
                   </div>
                 </div>
@@ -549,11 +549,11 @@ export default async function HomePage() {
                       Medali logam die-cast 3D eksklusif dengan tali lanyard custom edisi Kesamben Fest sebagai bukti kebanggaan menuntaskan 5K.
                     </p>
                   </div>
-                  <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative">
+                  <div className="h-64 rounded-lg overflow-hidden bg-[#282938] relative flex items-center justify-center">
                     <img
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       alt="Medali Finisher 3D Eksklusif"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4iaxQ6c27l2PFqD6LwEb79Mh7ySa54D3UnpJT7qsTg8GyBRQ2jAbeex7dluS5Y7xq8ttRB3pesphCSE1Vy4Jr90MIFpBbQnR0LBE5WwaWXCq6Tyn99yWG2iRDlBLc7E2SuN3NBDMcpQ5FGviqWAHKcL1Q-ZEOy-HaUnxMn03OAgDXeIt4xeIlY8PAQGWZeNpkJrcCVaKhOOnhUEekOtMB_Wx3C1VyqpxOSBEsrQD1"
+                      src="/images/medali-finisher-5k.jpg"
                     />
                   </div>
                 </div>
