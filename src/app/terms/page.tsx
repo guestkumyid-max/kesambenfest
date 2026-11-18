@@ -49,6 +49,7 @@ export default function TermsPage() {
             </h2>
             <ul className="list-disc list-inside space-y-1.5 pl-2">
               <li><strong>Hari & Tanggal:</strong> Minggu, 20 Desember 2026.</li>
+              <li><strong>Titik Start & Finish:</strong> SMK Pemuda 3 Kesamben, Kec. Kesamben, Kab. Blitar.</li>
               <li><strong>Waktu Start (Gun Time):</strong> 05:30 WIB.</li>
               <li><strong>Kehadiran:</strong> Seluruh peserta <strong>wajib datang 30 menit sebelum race dimulai</strong> (paling lambat pukul 05:00 WIB) untuk registrasi ulang dan pemanasan.</li>
               <li><strong>Aktivitas:</strong> Fun Run 5K.</li>
@@ -77,7 +78,7 @@ export default function TermsPage() {
             </h2>
             <ul className="list-disc list-inside space-y-1.5 pl-2">
               <li><strong>Jadwal Pengambilan BIB:</strong> Dilayani pada <strong>tanggal 16 - 17 Desember 2026</strong>.</li>
-              <li><strong>Lokasi Pengambilan:</strong> Bertempat di <strong>Raya Coffe Kesamben</strong>.</li>
+              <li><strong>Lokasi Pengambilan:</strong> Bertempat di <strong>Samadya Coffee Kesamben</strong>.</li>
               <li><strong>Syarat Pengambilan:</strong> Membawa bukti nomor registrasi resmi (e-ticket / barcode pendaftaran).</li>
               <li><strong>Perwakilan:</strong> Pengambilan nomor BIB <strong>dapat diwakilkan</strong> dengan membawa bukti nomor registrasi peserta yang diwakilkan.</li>
               <li><strong>Batas Pelayanan:</strong> Pengambilan nomor BIB hanya dilayani pada tempat, tanggal, dan jam operasional yang telah ditentukan oleh panitia.</li>

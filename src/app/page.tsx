@@ -633,7 +633,9 @@ export default async function HomePage() {
                     <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <span className="text-[#c7c5d3]">Start & Finish Arena:</span>
                       <span className="font-bold text-white text-right max-w-[240px]">
-                        {event.event_location || 'Kecamatan Kesamben, Kabupaten Blitar'}
+                        {event.event_location && event.event_location.toLowerCase().includes('pemuda')
+                          ? event.event_location
+                          : 'SMK Pemuda 3 Kesamben'}
                       </span>
                     </div>
                     <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
@@ -646,7 +648,7 @@ export default async function HomePage() {
                     </div>
                     <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <span className="text-[#c7c5d3]">Pengambilan Nomor BIB:</span>
-                      <span className="font-bold text-white text-right">16 - 17 Des 2026 di Raya Coffe Kesamben</span>
+                      <span className="font-bold text-white text-right">16 - 17 Des 2026 di Samadya Coffee Kesamben</span>
                     </div>
                     <div className="flex items-center justify-between p-3 rounded-lg bg-[#1d1e2d] border border-[#282938]">
                       <span className="text-[#c7c5d3]">Batasan Usia & Identitas:</span>

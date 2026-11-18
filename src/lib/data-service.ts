@@ -38,21 +38,21 @@ const defaultEvent: EventInfo = {
   banner_url: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=1600&auto=format&fit=crop&q=80',
   event_date: '2026-12-20T05:30:00+07:00',
   event_time: '05:30 WIB',
-  event_location: 'Kecamatan Kesamben, Kabupaten Blitar',
-  event_address: 'Raya Kesamben, Kec. Kesamben, Kab. Blitar, Jawa Timur',
-  maps_url: 'https://maps.google.com/?q=Kesamben+Blitar',
+  event_location: 'SMK Pemuda 3 Kesamben, Kabupaten Blitar',
+  event_address: 'SMK Pemuda 3 Kesamben, Kec. Kesamben, Kab. Blitar, Jawa Timur',
+  maps_url: 'https://maps.google.com/?q=SMK+Pemuda+3+Kesamben+Blitar',
   whatsapp_number: '6285152043694',
   contact_email: 'tiket@kesambenfest.my.id',
   instagram_url: 'https://instagram.com/kesambenfest',
   route_info:
-    'Rute 5K melintasi kawasan asri dan udara sejuk pedesaan Kecamatan Kesamben, Kabupaten Blitar. Lintasan datar (flat) ramah pemula dan keluarga, dilengkapi pos hidrasi, tim medis siaga, serta marshal Karang Taruna di setiap titik persimpangan. Tidak ada batas Cut Off Time (COT).',
+    'Rute 5K dengan titik Start & Finish di SMK Pemuda 3 Kesamben, melintasi kawasan asri dan udara sejuk pedesaan Kecamatan Kesamben, Kabupaten Blitar. Lintasan datar (flat) ramah pemula dan keluarga, dilengkapi pos hidrasi, tim medis siaga, serta marshal Karang Taruna di setiap titik persimpangan. Tidak ada batas Cut Off Time (COT).',
   regulations:
-    '1. Aktivitas Fun Run 5K: Event ini bertema lari santai (fun run) dan TIDAK ADA batas Cut Off Time (COT).\n2. Waktu Pelaksanaan: Start race dimulai pukul 05:30 WIB (Minggu, 20 Desember 2026). Seluruh peserta wajib hadir di lokasi kumpul 30 menit sebelum race dimulai (pukul 05:00 WIB).\n3. Batasan Usia: Tidak ada batasan usia untuk mengikuti kegiatan ini (terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari).\n4. Nomor BIB & Eliminasi: Seluruh peserta wajib memasang nomor BIB resmi selama perlombaan. Panitia berhak mengeliminasi peserta yang tanpa menggunakan nomor BIB ketika race berlangsung.\n5. Pengambilan Nomor BIB: Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.\n6. Larangan Minuman Keras & Diskriminasi: Dilarang membawa alkohol serta zat terlarang lainnya. No space for rasisme, ujaran kebencian, SARA, dan LGBT.\n7. Ganti Rugi Kerusuhan: Melakukan kerusuhan di lokasi acara atau radius kurang dari 5 km dari lokasi wajib mengganti seluruh biaya kerugian yang ditimbulkan.\n8. Tanggung Jawab Barang Pribadi: Untuk barang pribadi peserta yang hilang 100% adalah tanggung jawab peserta.\n9. Dokumentasi & Publikasi: Peserta menyetujui seluruh dokumen baik foto maupun video peserta yang diambil oleh tim official akan dipublish di akun official sosial media Kesamben Fest.\n10. Fasilitas Peserta: Official Medic siaga, Free Fast Cleaning Shoes, Nomor BIB Resmi, Medali Finisher, Refreshment & Isotonik, serta Kupon Doorprize.',
+    '1. Aktivitas Fun Run 5K: Event ini bertema lari santai (fun run) dan TIDAK ADA batas Cut Off Time (COT).\n2. Waktu Pelaksanaan: Start race dimulai pukul 05:30 WIB (Minggu, 20 Desember 2026). Titik Start & Finish di SMK Pemuda 3 Kesamben. Seluruh peserta wajib hadir di lokasi kumpul 30 menit sebelum race dimulai (pukul 05:00 WIB).\n3. Batasan Usia: Tidak ada batasan usia untuk mengikuti kegiatan ini (terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari).\n4. Nomor BIB & Eliminasi: Seluruh peserta wajib memasang nomor BIB resmi selama perlombaan. Panitia berhak mengeliminasi peserta yang tanpa menggunakan nomor BIB ketika race berlangsung.\n5. Pengambilan Nomor BIB: Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Samadya Coffee Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.\n6. Larangan Minuman Keras & Diskriminasi: Dilarang membawa alkohol serta zat terlarang lainnya. No space for rasisme, ujaran kebencian, SARA, dan LGBT.\n7. Ganti Rugi Kerusuhan: Melakukan kerusuhan di lokasi acara atau radius kurang dari 5 km dari lokasi wajib mengganti seluruh biaya kerugian yang ditimbulkan.\n8. Tanggung Jawab Barang Pribadi: Untuk barang pribadi peserta yang hilang 100% adalah tanggung jawab peserta.\n9. Dokumentasi & Publikasi: Peserta menyetujui seluruh dokumen baik foto maupun video peserta yang diambil oleh tim official akan dipublish di akun official sosial media Kesamben Fest.\n10. Fasilitas Peserta: Official Medic siaga, Free Fast Cleaning Shoes, Nomor BIB Resmi, Medali Finisher, Refreshment & Isotonik, serta Kupon Doorprize.',
   faq: [
     {
       question: 'Kapan dan di mana pengambilan Nomor BIB?',
       answer:
-        'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan Nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.',
+        'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Samadya Coffee Kesamben dengan membawa bukti nomor registrasi peserta. Pengambilan Nomor BIB dapat diwakilkan dengan membawa nomor registrasi peserta yang diwakilkan. Pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.',
     },
     {
       question: 'Apakah ada batasan usia dan Cut Off Time (COT)?',
@@ -67,12 +67,12 @@ const defaultEvent: EventInfo = {
     {
       question: 'Jam berapa race dimulai dan kapan harus hadir?',
       answer:
-        'Start race dimulai pukul 05:30 WIB pada hari Minggu, 20 Desember 2026. Peserta wajib hadir di lokasi 30 menit sebelum race dimulai (pukul 05:00 WIB) untuk pemanasan.',
+        'Start race dimulai pukul 05:30 WIB pada hari Minggu, 20 Desember 2026 dengan titik Start & Finish di SMK Pemuda 3 Kesamben. Peserta wajib hadir di lokasi 30 menit sebelum race dimulai (pukul 05:00 WIB) untuk pemanasan.',
     },
     {
       question: 'Bagaimana jika pengambilan BIB diwakilkan?',
       answer:
-        'Pengambilan Nomor BIB dapat diwakilkan dengan menunjukkan bukti nomor registrasi peserta yang diwakilkan kepada petugas panitia di Raya Coffe Kesamben pada tanggal 16 - 17 Desember 2026.',
+        'Pengambilan Nomor BIB dapat diwakilkan dengan menunjukkan bukti nomor registrasi peserta yang diwakilkan kepada petugas panitia di Samadya Coffee Kesamben pada tanggal 16 - 17 Desember 2026.',
     },
   ],
   payment_expiry_hours: 24,
@@ -127,6 +127,25 @@ export const dataService = {
       try {
         const { data, error } = await supabase.from('events').select('*').limit(1).single();
         if (!error && data) {
+          const rawFaq = (Array.isArray(data.faq) && data.faq.length > 0 ? data.faq : defaultEvent.faq) as {
+            question?: string;
+            answer?: string;
+          }[];
+          const sanitizedFaq = rawFaq.map(item => ({
+            question: item.question || '',
+            answer: typeof item.answer === 'string'
+              ? item.answer.replace(/Raya Coff?ee?/gi, 'Samadya Coffee')
+              : item.answer || '',
+          }));
+
+          const sanitizedRegulations = (data.regulations || defaultEvent.regulations)
+            .replace(/Raya Coff?ee?/gi, 'Samadya Coffee');
+
+          const sanitizedLocation =
+            data.event_location && data.event_location.trim() !== '' && !data.event_location.includes('Kecamatan Kesamben, Kabupaten Blitar')
+              ? data.event_location
+              : 'SMK Pemuda 3 Kesamben, Kabupaten Blitar';
+
           return {
             ...defaultEvent,
             ...data,
@@ -137,15 +156,21 @@ export const dataService = {
             banner_url: data.banner_url ?? '',
             event_date: data.event_date ?? defaultEvent.event_date,
             event_time: data.event_time ?? defaultEvent.event_time,
-            event_location: data.event_location ?? '',
-            event_address: data.event_address ?? '',
-            maps_url: data.maps_url ?? '',
+            event_location: sanitizedLocation,
+            event_address:
+              data.event_address && data.event_address.trim() !== '' && !data.event_address.includes('Raya Kesamben, Kec. Kesamben')
+                ? data.event_address
+                : defaultEvent.event_address,
+            maps_url:
+              data.maps_url && data.maps_url.includes('google.com') && !data.maps_url.includes('q=Kesamben+Blitar')
+                ? data.maps_url
+                : defaultEvent.maps_url,
             whatsapp_number: data.whatsapp_number ?? '',
             contact_email: data.contact_email ?? '',
             instagram_url: data.instagram_url ?? '',
-            route_info: data.route_info ?? '',
-            regulations: data.regulations ?? '',
-            faq: Array.isArray(data.faq) ? data.faq : defaultEvent.faq,
+            route_info: data.route_info ?? defaultEvent.route_info,
+            regulations: sanitizedRegulations,
+            faq: sanitizedFaq,
             payment_expiry_hours: data.payment_expiry_hours ?? 24,
             registration_status: data.registration_status ?? 'OPEN',
           } as EventInfo;
@@ -168,6 +193,25 @@ export const dataService = {
           .select()
           .single();
         if (!error && data) {
+          const rawFaq = (Array.isArray(data.faq) && data.faq.length > 0 ? data.faq : defaultEvent.faq) as {
+            question?: string;
+            answer?: string;
+          }[];
+          const sanitizedFaq = rawFaq.map(item => ({
+            question: item.question || '',
+            answer: typeof item.answer === 'string'
+              ? item.answer.replace(/Raya Coff?ee?/gi, 'Samadya Coffee')
+              : item.answer || '',
+          }));
+
+          const sanitizedRegulations = (data.regulations || defaultEvent.regulations)
+            .replace(/Raya Coff?ee?/gi, 'Samadya Coffee');
+
+          const sanitizedLocation =
+            data.event_location && data.event_location.trim() !== '' && !data.event_location.includes('Kecamatan Kesamben, Kabupaten Blitar')
+              ? data.event_location
+              : 'SMK Pemuda 3 Kesamben, Kabupaten Blitar';
+
           return {
             ...defaultEvent,
             ...data,
@@ -178,15 +222,21 @@ export const dataService = {
             banner_url: data.banner_url ?? '',
             event_date: data.event_date ?? defaultEvent.event_date,
             event_time: data.event_time ?? defaultEvent.event_time,
-            event_location: data.event_location ?? '',
-            event_address: data.event_address ?? '',
-            maps_url: data.maps_url ?? '',
+            event_location: sanitizedLocation,
+            event_address:
+              data.event_address && data.event_address.trim() !== '' && !data.event_address.includes('Raya Kesamben, Kec. Kesamben')
+                ? data.event_address
+                : defaultEvent.event_address,
+            maps_url:
+              data.maps_url && data.maps_url.includes('google.com') && !data.maps_url.includes('q=Kesamben+Blitar')
+                ? data.maps_url
+                : defaultEvent.maps_url,
             whatsapp_number: data.whatsapp_number ?? '',
             contact_email: data.contact_email ?? '',
             instagram_url: data.instagram_url ?? '',
-            route_info: data.route_info ?? '',
-            regulations: data.regulations ?? '',
-            faq: Array.isArray(data.faq) ? data.faq : defaultEvent.faq,
+            route_info: data.route_info ?? defaultEvent.route_info,
+            regulations: sanitizedRegulations,
+            faq: sanitizedFaq,
             payment_expiry_hours: data.payment_expiry_hours ?? 24,
             registration_status: data.registration_status ?? 'OPEN',
           } as EventInfo;

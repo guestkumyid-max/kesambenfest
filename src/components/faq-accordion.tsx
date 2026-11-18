@@ -16,7 +16,7 @@ const defaultFaqs: FaqItem[] = [
   {
     question: 'Kapan dan di mana pengambilan Nomor BIB dilaksanakan?',
     answer:
-      'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Raya Coffe Kesamben. Peserta wajib membawa bukti nomor registrasi (e-ticket). Pengambilan Nomor BIB dapat diwakilkan dengan membawa bukti nomor registrasi peserta yang diwakilkan. Pelayanan hanya dilayani pada tempat, tanggal, dan jam yang ditentukan panitia.',
+      'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Samadya Coffee Kesamben. Peserta wajib membawa bukti nomor registrasi (e-ticket). Pengambilan Nomor BIB dapat diwakilkan dengan membawa bukti nomor registrasi peserta yang diwakilkan. Pelayanan hanya dilayani pada tempat, tanggal, dan jam yang ditentukan panitia.',
   },
   {
     question: 'Apakah ada batasan usia dan Cut Off Time (COT)?',
@@ -26,7 +26,7 @@ const defaultFaqs: FaqItem[] = [
   {
     question: 'Kapan jadwal Race Day dan jam berapa peserta harus hadir?',
     answer:
-      'Race Day diselenggarakan pada hari Minggu, 20 Desember 2026. Start (flag-off) dimulai tepat pukul 05:30 WIB. Seluruh peserta wajib hadir di lokasi kumpul minimal 30 menit sebelum race dimulai (pukul 05:00 WIB).',
+      'Race Day diselenggarakan pada hari Minggu, 20 Desember 2026 dengan titik Start & Finish di SMK Pemuda 3 Kesamben. Start (flag-off) dimulai tepat pukul 05:30 WIB. Seluruh peserta wajib hadir di lokasi kumpul minimal 30 menit sebelum race dimulai (pukul 05:00 WIB).',
   },
   {
     question: 'Apa saja fasilitas yang didapatkan peserta?',
@@ -42,7 +42,10 @@ export function FaqAccordion({ items = defaultFaqs }: FaqAccordionProps) {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
-  const activeItems = items && items.length > 0 ? items : defaultFaqs;
+  const activeItems = (items && items.length > 0 ? items : defaultFaqs).map(item => ({
+    question: item.question,
+    answer: item.answer.replace(/Raya Coff?ee?/gi, 'Samadya Coffee'),
+  }));
 
   return (
     <div className="space-y-3">

@@ -234,7 +234,15 @@ export default async function RegistrationDetailPage({ params }: RegistrationDet
                 </div>
                 <div>
                   <span className="text-[#918f9c] block font-label-caps text-[10px]">Lokasi Pengambilan BIB:</span>
-                  <span className="font-bold text-[#b0f032]">Raya Coffe Kesamben</span>
+                  <span className="font-bold text-[#b0f032]">Samadya Coffee Kesamben</span>
+                </div>
+                <div>
+                  <span className="text-[#918f9c] block font-label-caps text-[10px]">Waktu &amp; Titik Start:</span>
+                  <span className="font-bold text-white">05:30 WIB • SMK Pemuda 3 Kesamben</span>
+                </div>
+                <div>
+                  <span className="text-[#918f9c] block font-label-caps text-[10px]">Titik Finish:</span>
+                  <span className="font-bold text-[#b0f032]">SMK Pemuda 3 Kesamben</span>
                 </div>
               </div>
               <p className="text-[11px] text-[#918f9c] pt-2 border-t border-[#282938]/40 leading-relaxed">

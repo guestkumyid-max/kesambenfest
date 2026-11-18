@@ -188,7 +188,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
           <div style="background: #090d16; border: 1px solid #334155; padding: 16px; border-radius: 8px; margin: 20px 0; font-size: 13px;">
             <p style="margin: 0 0 8px 0; font-weight: bold; color: #22c55e; font-size: 14px;">📌 PENGAMBILAN NOMOR BIB:</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Tanggal:</strong> 16 - 17 Desember 2026</p>
-            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Lokasi:</strong> Raya Coffe Kesamben</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Lokasi:</strong> Samadya Coffee Kesamben</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Syarat:</strong> Membawa bukti nomor registrasi (<strong>${data.registrationCode}</strong>)</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Perwakilan:</strong> Pengambilan dapat diwakilkan dengan membawa bukti nomor registrasi peserta yang diwakilkan</p>
             <p style="margin: 8px 0 0 0; color: #94a3b8; font-size: 12px;">*Pelayanan pengambilan BIB hanya dilayani pada tempat, tanggal, dan jam yang ditentukan oleh panitia.</p>
@@ -197,6 +197,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
           <div style="background: #090d16; border: 1px solid #334155; padding: 16px; border-radius: 8px; margin: 20px 0; font-size: 13px;">
             <p style="margin: 0 0 8px 0; font-weight: bold; color: #38bdf8; font-size: 14px;">🏃 JADWAL RACE DAY:</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Hari, Tanggal:</strong> Minggu, 20 Desember 2026</p>
+            <p style="margin: 3px 0; color: #f8fafc;">• <strong>Start &amp; Finish:</strong> SMK Pemuda 3 Kesamben</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Start Race:</strong> 05:30 WIB (Wajib hadir 30 menit sebelum start / 05:00 WIB)</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Kategori:</strong> Fun Run 5K (Tanpa Cut Off Time / COT)</p>
             <p style="margin: 3px 0; color: #f8fafc;">• <strong>Fasilitas:</strong> Official Medic & Free Fast Cleaning Shoes siaga di venue</p>
@@ -206,7 +207,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
             <a href="${siteUrl}/registration/status?code=${data.registrationCode}" style="background: #22c55e; color: #0f172a; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 8px; display: inline-block; font-size: 14px;">Buka E-Ticket & Status Pendaftaran</a>
           </div>
 
-          <p>Simpan email ini sebagai bukti pendaftaran resmi dan bawa saat pengambilan nomor BIB di Raya Coffe Kesamben.</p>
+          <p>Simpan email ini sebagai bukti pendaftaran resmi dan bawa saat pengambilan nomor BIB di Samadya Coffee Kesamben.</p>
           <p style="font-weight: bold; color: #22c55e;">Sampai bertemu di garis start!</p>
         </div>
       `;
