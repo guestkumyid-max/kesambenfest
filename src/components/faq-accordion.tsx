@@ -19,6 +19,11 @@ const defaultFaqs: FaqItem[] = [
       'Pengambilan nomor BIB dilaksanakan pada tanggal 16 - 17 Desember 2026 di Samadya Coffee Kesamben. Peserta wajib membawa bukti nomor registrasi (e-ticket). Pengambilan Nomor BIB dapat diwakilkan dengan membawa bukti nomor registrasi peserta yang diwakilkan. Pelayanan hanya dilayani pada tempat, tanggal, dan jam yang ditentukan panitia.',
   },
   {
+    question: 'Apakah tiket yang sudah dibeli dapat di-refund atau dibatalkan?',
+    answer:
+      'Tidak bisa. Seluruh tiket atau biaya pendaftaran yang telah dibeli bersifat final dan tidak dapat di-refund (tidak dapat dikembalikan uangnya) dengan alasan apa pun sebagaimana tercantum dalam Regulasi & Syarat Ketentuan resmi.',
+  },
+  {
     question: 'Apakah ada batasan usia dan Cut Off Time (COT)?',
     answer:
       'Tidak ada batasan usia! Kegiatan ini terbuka untuk umum, pemuda, keluarga, dan seluruh komunitas lari dengan syarat identitas KTP / KK. Acara berkonsep Fun Run 5K sehingga tidak ada batasan Cut Off Time (COT).',

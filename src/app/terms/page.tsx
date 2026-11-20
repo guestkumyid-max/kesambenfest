@@ -74,9 +74,20 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2 font-heading">
               <Ticket className="w-4 h-4 text-[#b0f032]" />
-              3. Pendaftaran & Pengambilan Nomor BIB
+              3. Ketentuan Tiket, Pendaftaran & Pengambilan Nomor BIB
             </h2>
+
+            <div className="bg-[#0c0d1b] border-l-4 border-amber-400 p-3 sm:p-4 rounded-r-lg text-xs sm:text-sm text-[#e2e1f5]">
+              <strong className="text-amber-400 font-bold uppercase tracking-wider block mb-1">
+                PENTING: Kebijakan Non-Refundable (Tidak Dapat Di-refund)
+              </strong>
+              Tiket atau biaya pendaftaran yang sudah dibeli dan dibayarkan bersifat final serta <strong>TIDAK DAPAT DI-REFUND (tidak dapat dibatalkan atau dikembalikan uangnya)</strong> dengan alasan apa pun, termasuk apabila peserta berhalangan hadir pada hari pelaksanaan perlombaan.
+            </div>
+
             <ul className="list-disc list-inside space-y-1.5 pl-2">
+              <li>
+                <strong>Kebijakan Pembelian Tiket:</strong> Seluruh transaksi pembelian tiket bersifat final dan mengikat. Tiket yang telah berhasil dibeli tidak dapat ditukar atau diuangkan kembali (non-refundable).
+              </li>
               <li><strong>Jadwal Pengambilan BIB:</strong> Dilayani pada <strong>tanggal 16 - 17 Desember 2026</strong>.</li>
               <li><strong>Lokasi Pengambilan:</strong> Bertempat di <strong>Samadya Coffee Kesamben</strong>.</li>
               <li><strong>Syarat Pengambilan:</strong> Membawa bukti nomor registrasi resmi (e-ticket / barcode pendaftaran).</li>
