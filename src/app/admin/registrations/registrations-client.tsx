@@ -164,6 +164,7 @@ export function RegistrationsClient({
             <option value="PENDING_PAYMENT">Menunggu Pembayaran</option>
             <option value="REJECTED">Ditolak</option>
             <option value="EXPIRED">Kedaluwarsa</option>
+            <option value="CANCELLED">Dibatalkan / Refund</option>
           </select>
 
           {/* Package Filter */}
@@ -310,10 +311,12 @@ export function RegistrationsClient({
                             ? 'bg-[#FF2D78]/10 text-[#FF2D78] border border-[#FF2D78]/30'
                             : reg.status === 'EXPIRED'
                             ? 'bg-red-500/10 text-red-400 border border-red-500/30'
+                            : reg.status === 'CANCELLED'
+                            ? 'bg-slate-500/20 text-slate-400 border border-slate-500/30'
                             : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                         }`}
                       >
-                        {reg.status}
+                        {reg.status === 'CANCELLED' ? 'DIBATALKAN' : reg.status}
                       </span>
                     </td>
                     <td className="py-3.5 px-4 text-right">

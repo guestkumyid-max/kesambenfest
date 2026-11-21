@@ -17,6 +17,8 @@ import {
   Loader2,
   AlertTriangle,
   ZoomIn,
+  Ban,
+  Trash2,
 } from 'lucide-react';
 import { Registration } from '@/lib/types';
 import { formatRupiah, formatDateIndo, formatDateTimeIndo } from '@/lib/utils';
@@ -37,6 +39,17 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
   const [rejectDesc, setRejectDesc] = useState('');
   const [rejecting, setRejecting] = useState(false);
   const [actionMessage, setActionMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  // Cancel / Refund states
+  const [cancelModalOpen, setCancelModalOpen] = useState(false);
+  const [cancelReason, setCancelReason] = useState('Peserta mengajukan permohonan refund / batal');
+  const [cancelNotes, setCancelNotes] = useState('');
+  const [cancelling, setCancelling] = useState(false);
+
+  // Hard Delete states
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleting, setDeleting] = useState(false);
 
   // Proof Modal
   const [proofModalOpen, setProofModalOpen] = useState(false);
@@ -139,6 +152,79 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
     }
   };
 
+  // Handle Cancel / Refund
+  const handleCancelSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCancelling(true);
+    setActionMessage(null);
+
+    try {
+      const res = await fetch('/api/admin/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          registrationId: registration.id,
+          reason: cancelNotes ? `${cancelReason} (${cancelNotes})` : cancelReason,
+          adminName: 'Admin Panitia',
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        router.refresh();
+        setRegistration(prev => ({
+          ...prev,
+          status: 'CANCELLED',
+        }));
+        setCancelModalOpen(false);
+        setActionMessage({
+          type: 'success',
+          text: 'Pendaftaran BERHASIL DIBATALKAN / REFUND. Kuota tiket telah dikembalikan.',
+        });
+      } else {
+        setActionMessage({ type: 'error', text: data.error || 'Gagal membatalkan pendaftaran.' });
+      }
+    } catch {
+      setActionMessage({ type: 'error', text: 'Terjadi kesalahan sistem saat membatalkan pendaftaran.' });
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  // Handle Hard Delete
+  const handleDeleteSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') return;
+
+    setDeleting(true);
+    setActionMessage(null);
+
+    try {
+      const res = await fetch('/api/admin/delete-registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          registrationId: registration.id,
+          confirmation: deleteConfirmText.trim(),
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setDeleteModalOpen(false);
+        router.push('/admin/registrations');
+      } else {
+        setActionMessage({ type: 'error', text: data.error || 'Gagal menghapus pendaftaran.' });
+        setDeleteModalOpen(false);
+      }
+    } catch {
+      setActionMessage({ type: 'error', text: 'Terjadi kesalahan sistem saat menghapus data.' });
+      setDeleteModalOpen(false);
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Top Header */}
@@ -162,19 +248,23 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
         {/* Verification Status Badge */}
         <div>
           <span
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold uppercase tracking-wider font-label-caps ${registration.status === 'APPROVED'
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold uppercase tracking-wider font-label-caps ${
+              registration.status === 'APPROVED'
                 ? 'bg-[#b0f032]/10 text-[#b0f032] border border-[#b0f032]/40'
                 : registration.status === 'WAITING_VERIFICATION'
                   ? 'bg-[#bfc2ff]/10 text-[#bfc2ff] border border-[#bfc2ff]/40'
                   : registration.status === 'REJECTED'
                     ? 'bg-[#FF2D78]/10 text-[#FF2D78] border border-[#FF2D78]/40'
-                    : 'bg-amber-500/10 text-amber-400 border border-amber-500/40'
-              }`}
+                    : registration.status === 'CANCELLED'
+                      ? 'bg-slate-500/20 text-slate-300 border border-slate-500/40'
+                      : 'bg-amber-500/10 text-amber-400 border border-amber-500/40'
+            }`}
           >
             {registration.status === 'APPROVED' && <CheckCircle2 className="w-4 h-4" />}
             {registration.status === 'WAITING_VERIFICATION' && <Clock className="w-4 h-4" />}
             {registration.status === 'REJECTED' && <XCircle className="w-4 h-4" />}
-            {registration.status}
+            {registration.status === 'CANCELLED' && <Ban className="w-4 h-4" />}
+            {registration.status === 'CANCELLED' ? 'DIBATALKAN / REFUND' : registration.status}
           </span>
         </div>
       </div>
@@ -182,10 +272,11 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
       {/* Action Notification */}
       {actionMessage && (
         <div
-          className={`p-4 rounded-[2px] text-xs flex items-center gap-3 ${actionMessage.type === 'success'
+          className={`p-4 rounded-[2px] text-xs flex items-center gap-3 ${
+            actionMessage.type === 'success'
               ? 'bg-[#b0f032]/10 border border-[#b0f032]/30 text-[#b0f032]'
               : 'bg-[#FF2D78]/10 border border-[#FF2D78]/30 text-[#FF2D78]'
-            }`}
+          }`}
         >
           {actionMessage.type === 'success' ? (
             <CheckCircle2 className="w-5 h-5 text-[#b0f032] shrink-0" />
@@ -199,19 +290,19 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
       {/* Verification Actions Banner */}
       <div className="p-5 rounded-xl bg-[#1d1e2d] border border-[#282938] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-bold text-white uppercase tracking-wider font-label-caps">Aksi Verifikasi Admin</div>
+          <div className="text-xs font-bold text-white uppercase tracking-wider font-label-caps">Aksi Manajemen Pendaftaran</div>
           <p className="text-xs text-[#c7c5d3] mt-0.5">
-            Periksa kecocokan bukti transfer di bawah dengan mutasi bank sebelum menyetujui.
+            Kelola persetujuan, penolakan bukti, status refund/batal, atau hapus data pendaftaran.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <button
             id="btn-approve-payment"
             type="button"
-            disabled={approving || registration.status === 'APPROVED'}
+            disabled={approving || registration.status === 'APPROVED' || registration.status === 'CANCELLED'}
             onClick={() => setApproveModalOpen(true)}
-            className="px-5 py-2.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-xs uppercase tracking-wider rounded-[2px] shadow-[0_4px_16px_rgba(176,240,50,0.3)] transition-all flex items-center gap-2 disabled:opacity-40 font-heading"
+            className="px-4 py-2.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-xs uppercase tracking-wider rounded-[2px] shadow-[0_4px_16px_rgba(176,240,50,0.3)] transition-all flex items-center gap-2 disabled:opacity-40 font-heading cursor-pointer"
           >
             {approving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
             Setujui Pembayaran
@@ -219,12 +310,37 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
 
           <button
             type="button"
-            disabled={rejecting || registration.status === 'REJECTED'}
+            disabled={rejecting || registration.status === 'REJECTED' || registration.status === 'CANCELLED'}
             onClick={() => setRejectModalOpen(true)}
-            className="px-5 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 disabled:opacity-40"
+            className="px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold text-xs uppercase tracking-wider rounded-[2px] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer"
           >
             <XCircle className="w-4 h-4" />
             Tolak Pembayaran
+          </button>
+
+          <button
+            type="button"
+            disabled={cancelling || registration.status === 'CANCELLED'}
+            onClick={() => setCancelModalOpen(true)}
+            className="px-4 py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold text-xs uppercase tracking-wider rounded-[2px] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer"
+            title="Ubah status menjadi Dibatalkan / Refund"
+          >
+            <Ban className="w-4 h-4" />
+            Batalkan / Refund
+          </button>
+
+          <button
+            type="button"
+            disabled={deleting}
+            onClick={() => {
+              setDeleteConfirmText('');
+              setDeleteModalOpen(true);
+            }}
+            className="px-4 py-2.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-700/50 font-bold text-xs uppercase tracking-wider rounded-[2px] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer"
+            title="Hapus data peserta dan pendaftaran permanen dari database"
+          >
+            <Trash2 className="w-4 h-4 text-rose-400" />
+            Hapus Data
           </button>
         </div>
       </div>
@@ -548,6 +664,151 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                 >
                   {rejecting ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4" />}
                   Konfirmasi Tolak
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Cancel / Refund Modal */}
+      {cancelModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#0c1322] border border-amber-500/40 rounded-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in-50 zoom-in-95 duration-200 shadow-2xl">
+            <div className="flex items-center gap-3 text-amber-400 pb-3 border-b border-slate-800">
+              <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center shrink-0">
+                <Ban className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-white font-heading uppercase tracking-wide">
+                  Batalkan Pendaftaran / Refund
+                </h3>
+                <p className="text-[11px] text-amber-400 font-mono">{registration.registration_code}</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleCancelSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-2">
+                  Alasan Pembatalan / Refund <span className="text-amber-400">*</span>
+                </label>
+                <select
+                  value={cancelReason}
+                  onChange={e => setCancelReason(e.target.value)}
+                  className="form-input-field"
+                  required
+                >
+                  <option value="Peserta mengajukan permohonan refund / batal">Peserta mengajukan permohonan refund / batal</option>
+                  <option value="Salah memilih paket tiket / data duplikat">Salah memilih paket tiket / data duplikat</option>
+                  <option value="Peserta berhalangan hadir / cedera">Peserta berhalangan hadir / cedera</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-2">
+                  Catatan Tambahan Panitia (Opsional):
+                </label>
+                <textarea
+                  rows={2}
+                  value={cancelNotes}
+                  onChange={e => setCancelNotes(e.target.value)}
+                  placeholder="Contoh: Dana telah ditransfer balik oleh panitia..."
+                  className="form-input-field"
+                />
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200 space-y-1">
+                <div className="font-semibold text-amber-400">Dampak Pembatalan:</div>
+                <ul className="list-disc list-inside text-[11px] text-amber-300 space-y-0.5">
+                  <li>Status pendaftaran & peserta berubah menjadi <strong>CANCELLED</strong>.</li>
+                  <li>Kuota tiket otomatis dikembalikan (+{registration.participants?.length || 1} kuota).</li>
+                  <li>Riwayat tetap tersimpan rapi untuk pembukuan panitia.</li>
+                </ul>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setCancelModalOpen(false)}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition-colors cursor-pointer"
+                >
+                  Tutup
+                </button>
+                <button
+                  type="submit"
+                  disabled={cancelling}
+                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#233600] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 transition-all shadow-md cursor-pointer"
+                >
+                  {cancelling ? <Loader2 className="w-4 h-4 animate-spin" /> : <Ban className="w-4 h-4" />}
+                  Konfirmasi Batalkan / Refund
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deleteModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#0c1322] border border-rose-500/50 rounded-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in-50 zoom-in-95 duration-200 shadow-2xl">
+            <div className="flex items-center gap-3 text-rose-500 pb-3 border-b border-slate-800">
+              <div className="w-10 h-10 rounded-full bg-rose-500/10 flex items-center justify-center shrink-0">
+                <Trash2 className="w-5 h-5 text-rose-500" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-white font-heading uppercase tracking-wide">
+                  Hapus Permanen Pendaftaran
+                </h3>
+                <p className="text-[11px] text-rose-400 font-mono">{registration.registration_code}</p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-2 text-xs text-rose-200">
+              <div className="font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                PERINGATAN: Tindakan Ini Menghapus Data Secara Permanen!
+              </div>
+              <p className="text-[11px] leading-relaxed">
+                Data pendaftaran <strong>{registration.registration_code}</strong>, data peserta (<strong>{registration.pic_name}</strong> dkk), serta berkas bukti transfer akan <strong>DIHAPUS TUNTAS</strong> dari database. Kuota tiket akan otomatis dikembalikan (+{registration.participants?.length || 1} kuota).
+              </p>
+            </div>
+
+            <form onSubmit={handleDeleteSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Untuk mengonfirmasi, ketik kata <span className="font-mono font-bold text-rose-400 bg-rose-500/20 px-1.5 py-0.5 rounded">DELETE</span> di bawah ini:
+                </label>
+                <input
+                  type="text"
+                  value={deleteConfirmText}
+                  onChange={e => setDeleteConfirmText(e.target.value)}
+                  placeholder="Ketik DELETE untuk konfirmasi..."
+                  autoFocus
+                  className="form-input-field font-mono font-bold tracking-wider uppercase placeholder:normal-case placeholder:font-normal placeholder:tracking-normal"
+                  required
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteModalOpen(false);
+                    setDeleteConfirmText('');
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition-colors cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={deleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE'}
+                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-lg shadow-rose-950 cursor-pointer"
+                >
+                  {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                  Hapus Permanen
                 </button>
               </div>
             </form>

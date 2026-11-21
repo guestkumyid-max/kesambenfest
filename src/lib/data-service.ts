@@ -1583,6 +1583,191 @@ export const dataService = {
     return { success: true, emailSent: emailResult.success, emailError: emailResult.error };
   },
 
+  // 11b. ADMIN CANCEL / REFUND
+  async adminCancelRegistration(
+    registrationId: string,
+    reason: string = 'Dibatalkan / Refund oleh Admin',
+    adminName: string = 'Admin Panitia'
+  ): Promise<{ success: boolean; error?: string }> {
+    const updatedAt = new Date().toISOString();
+
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data: reg, error: fetchError } = await admin
+          .from('registrations')
+          .select('*, participants(*)')
+          .eq('id', registrationId)
+          .single();
+
+        if (fetchError || !reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+        if (reg.status === 'CANCELLED') return { success: false, error: 'Pendaftaran ini sudah berstatus dibatalkan / refund.' };
+
+        // 1. Update status to CANCELLED
+        const { error: updateError } = await admin
+          .from('registrations')
+          .update({
+            status: 'CANCELLED',
+            notes: reason ? `[${adminName}: ${reason}]` : `[Dibatalkan/Refund oleh ${adminName}]`,
+            updated_at: updatedAt,
+          })
+          .eq('id', registrationId);
+
+        if (updateError) throw updateError;
+
+        // 2. Restore quota if it was not expired
+        if (reg.status !== 'EXPIRED' && reg.package_id) {
+          const { data: pkg } = await admin
+            .from('ticket_packages')
+            .select('registered_count')
+            .eq('id', reg.package_id)
+            .single();
+
+          if (pkg && (pkg.registered_count || 0) > 0) {
+            const count = (reg.participants?.length as number) || 1;
+            await admin
+              .from('ticket_packages')
+              .update({ registered_count: Math.max(0, (pkg.registered_count || 0) - count) })
+              .eq('id', reg.package_id);
+          }
+        }
+
+        // 3. Restore voucher if used
+        if (reg.status !== 'EXPIRED' && reg.voucher_id) {
+          const { data: v } = await admin
+            .from('vouchers')
+            .select('used_count')
+            .eq('id', reg.voucher_id)
+            .single();
+
+          if (v && (v.used_count || 0) > 0) {
+            await admin
+              .from('vouchers')
+              .update({ used_count: Math.max(0, (v.used_count || 0) - 1) })
+              .eq('id', reg.voucher_id);
+          }
+        }
+
+        // 4. Update in-memory store
+        const idx = globalStore._registrationsStore?.findIndex(r => r.id === registrationId);
+        if (idx !== undefined && idx !== -1) {
+          globalStore._registrationsStore![idx].status = 'CANCELLED';
+          globalStore._registrationsStore![idx].updated_at = updatedAt;
+        }
+
+        return { success: true };
+      } catch (e: unknown) {
+        console.error('Supabase adminCancelRegistration error, falling back:', e);
+      }
+    }
+
+    // Fallback: in-memory
+    const reg = globalStore._registrationsStore?.find(r => r.id === registrationId);
+    if (!reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+    if (reg.status === 'CANCELLED') return { success: false, error: 'Pendaftaran ini sudah berstatus dibatalkan.' };
+
+    const wasExpired = reg.status === 'EXPIRED';
+    reg.status = 'CANCELLED';
+    reg.updated_at = updatedAt;
+
+    if (!wasExpired && reg.package_id) {
+      const pkg = globalStore._packagesStore?.find(p => p.id === reg.package_id);
+      if (pkg && (pkg.registered_count || 0) > 0) {
+        const count = reg.participants?.length || 1;
+        pkg.registered_count = Math.max(0, (pkg.registered_count || 0) - count);
+      }
+    }
+
+    return { success: true };
+  },
+
+  // 11c. ADMIN HARD DELETE REGISTRATION
+  async adminDeleteRegistration(
+    registrationId: string
+  ): Promise<{ success: boolean; error?: string }> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data: reg, error: fetchError } = await admin
+          .from('registrations')
+          .select('*, participants(*)')
+          .eq('id', registrationId)
+          .single();
+
+        if (fetchError || !reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+
+        // 1. Restore quota if it wasn't expired or cancelled
+        if (reg.status !== 'EXPIRED' && reg.status !== 'CANCELLED' && reg.package_id) {
+          const { data: pkg } = await admin
+            .from('ticket_packages')
+            .select('registered_count')
+            .eq('id', reg.package_id)
+            .single();
+
+          if (pkg && (pkg.registered_count || 0) > 0) {
+            const count = (reg.participants?.length as number) || 1;
+            await admin
+              .from('ticket_packages')
+              .update({ registered_count: Math.max(0, (pkg.registered_count || 0) - count) })
+              .eq('id', reg.package_id);
+          }
+        }
+
+        // 2. Restore voucher if used
+        if (reg.status !== 'EXPIRED' && reg.status !== 'CANCELLED' && reg.voucher_id) {
+          const { data: v } = await admin
+            .from('vouchers')
+            .select('used_count')
+            .eq('id', reg.voucher_id)
+            .single();
+
+          if (v && (v.used_count || 0) > 0) {
+            await admin
+              .from('vouchers')
+              .update({ used_count: Math.max(0, (v.used_count || 0) - 1) })
+              .eq('id', reg.voucher_id);
+          }
+        }
+
+        // 3. Delete from registrations (CASCADE will delete participants and payments automatically)
+        const { error: deleteError } = await admin
+          .from('registrations')
+          .delete()
+          .eq('id', registrationId);
+
+        if (deleteError) throw deleteError;
+
+        // 4. Update in-memory store
+        if (globalStore._registrationsStore) {
+          globalStore._registrationsStore = globalStore._registrationsStore.filter(r => r.id !== registrationId);
+        }
+
+        return { success: true };
+      } catch (e: unknown) {
+        console.error('Supabase adminDeleteRegistration error, falling back:', e);
+      }
+    }
+
+    // Fallback: in-memory
+    if (globalStore._registrationsStore) {
+      const reg = globalStore._registrationsStore.find(r => r.id === registrationId);
+      if (!reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+
+      if (reg.status !== 'EXPIRED' && reg.status !== 'CANCELLED' && reg.package_id) {
+        const pkg = globalStore._packagesStore?.find(p => p.id === reg.package_id);
+        if (pkg && (pkg.registered_count || 0) > 0) {
+          const count = reg.participants?.length || 1;
+          pkg.registered_count = Math.max(0, (pkg.registered_count || 0) - count);
+        }
+      }
+
+      globalStore._registrationsStore = globalStore._registrationsStore.filter(r => r.id !== registrationId);
+      return { success: true };
+    }
+
+    return { success: false, error: 'Database client tidak tersedia.' };
+  },
+
   // 12. ADMIN STATS & CHARTS
   async getAdminStats() {
     // Proactively clean up expired pending registrations before calculating stats
