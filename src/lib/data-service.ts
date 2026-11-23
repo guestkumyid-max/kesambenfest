@@ -958,12 +958,42 @@ export const dataService = {
           });
         }
 
-        // 2. Generate registration code and token
-        const { count: regCount } = await admin
+        // 2. Generate registration code and token (safe against gaps and deletions)
+        const { data: existingCodes } = await admin
           .from('registrations')
-          .select('*', { count: 'exact', head: true });
-        const regNumber = (regCount || 0) + 1;
-        const registrationCode = generateRegistrationCode(regNumber);
+          .select('registration_code');
+
+        let maxNumber = 0;
+        for (const item of existingCodes || []) {
+          const match = item.registration_code?.match(/REG-\d{4}-(\d+)/);
+          if (match && match[1]) {
+            const num = parseInt(match[1], 10);
+            if (!isNaN(num) && num > maxNumber) {
+              maxNumber = num;
+            }
+          }
+        }
+
+        let regNumber = maxNumber + 1;
+        let registrationCode = generateRegistrationCode(regNumber);
+
+        // Double-check collision safety in loop
+        let isCodeTaken = true;
+        while (isCodeTaken) {
+          const { data: existing } = await admin
+            .from('registrations')
+            .select('id')
+            .eq('registration_code', registrationCode)
+            .maybeSingle();
+
+          if (!existing) {
+            isCodeTaken = false;
+          } else {
+            regNumber++;
+            registrationCode = generateRegistrationCode(regNumber);
+          }
+        }
+
         const accessToken = generateSecureToken(32);
 
         // 3. Insert registration
@@ -1064,9 +1094,11 @@ export const dataService = {
         });
 
         return { success: true, registration: newRegistration };
-      } catch (e) {
-        console.error('Supabase createRegistration error, falling back to in-memory:', e);
-        // Fall through to in-memory implementation
+      } catch (e: unknown) {
+        console.error('Supabase createRegistration error:', e);
+        const errObj = e as { message?: string };
+        const errMsg = errObj?.message || (e instanceof Error ? e.message : 'Database error');
+        return { success: false, error: `Gagal menyimpan pendaftaran: ${errMsg}` };
       }
     }
 
