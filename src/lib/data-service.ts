@@ -926,16 +926,58 @@ export const dataService = {
     const admin = createAdminClient();
     if (admin) {
       try {
-        // 1. Allocate BIB numbers via DB function (atomic, concurrent-safe)
+        // 1. Allocate BIB numbers by filling any missing gaps starting from 1 upwards
+        const { data: existingBibRows } = await admin
+          .from('participants')
+          .select('bib_number');
+
+        const takenBibNumbers = new Set<number>();
+        for (const row of existingBibRows || []) {
+          const match = row.bib_number?.match(/BIB-(\d+)/i);
+          if (match && match[1]) {
+            const num = parseInt(match[1], 10);
+            if (!isNaN(num) && num > 0) {
+              takenBibNumbers.add(num);
+            }
+          }
+        }
+
+        let candidateBib = 1;
         const participantsToInsert = [];
         for (const p of input.participants) {
-          const { data: bibData } = await admin.rpc('next_bib_number');
-          const bibNumber = bibData as string;
+          while (takenBibNumbers.has(candidateBib)) {
+            candidateBib++;
+          }
+          let bibNumber = generateBibNumber(candidateBib);
+
+          // Double check in DB to prevent concurrent duplicate BIB assignment
+          let isBibCollision = true;
+          while (isBibCollision) {
+            const { data: existingBib } = await admin
+              .from('participants')
+              .select('id')
+              .eq('bib_number', bibNumber)
+              .maybeSingle();
+
+            if (!existingBib) {
+              isBibCollision = false;
+            } else {
+              takenBibNumbers.add(candidateBib);
+              candidateBib++;
+              while (takenBibNumbers.has(candidateBib)) {
+                candidateBib++;
+              }
+              bibNumber = generateBibNumber(candidateBib);
+            }
+          }
+
+          takenBibNumbers.add(candidateBib);
+          candidateBib++;
 
           const { data: usernameData } = await admin.rpc('generate_unique_username', {
             p_full_name: p.fullName,
           });
-          const username = usernameData as string;
+          const username = (usernameData as string) || sanitizeUsername(p.fullName);
 
           participantsToInsert.push({
             bib_number: bibNumber,
@@ -1109,15 +1151,31 @@ export const dataService = {
     const accessToken = generateSecureToken(32);
     const registrationId = `reg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
-    // Generate participants with atomic BIBs and usernames
+    // Generate participants with gap-filling BIBs and usernames
     const participantsList: Participant[] = [];
     const existingUsernames = new Set(
       globalStore._registrationsStore!.flatMap(r => (r.participants || []).map(p => p.username))
     );
 
+    const takenInMemoryBibs = new Set<number>();
+    for (const r of globalStore._registrationsStore || []) {
+      for (const p of r.participants || []) {
+        const match = p.bib_number?.match(/BIB-(\d+)/i);
+        if (match && match[1]) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > 0) takenInMemoryBibs.add(num);
+        }
+      }
+    }
+
+    let candidateInMemoryBib = 1;
     for (const p of input.participants) {
-      globalStore._bibCounter = (globalStore._bibCounter || 4) + 1;
-      const bibNumber = generateBibNumber(globalStore._bibCounter);
+      while (takenInMemoryBibs.has(candidateInMemoryBib)) {
+        candidateInMemoryBib++;
+      }
+      const bibNumber = generateBibNumber(candidateInMemoryBib);
+      takenInMemoryBibs.add(candidateInMemoryBib);
+      candidateInMemoryBib++;
 
       // Generate unique username based on first name
       const baseUsername = sanitizeUsername(p.fullName);
