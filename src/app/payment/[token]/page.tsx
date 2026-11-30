@@ -10,6 +10,9 @@ interface PaymentPageProps {
   params: Promise<{ token: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function PaymentPage({ params }: PaymentPageProps) {
   const { token } = await params;
   const registration = await dataService.getRegistrationByToken(token);

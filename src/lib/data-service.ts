@@ -1307,13 +1307,15 @@ export const dataService = {
   },
 
   async getRegistrationByCode(code: string): Promise<Registration | null> {
-    const clean = code.trim().toUpperCase();
+    const raw = code.trim();
+    const clean = raw.toUpperCase();
+    if (!raw) return null;
 
     // Try Supabase first
     const admin = createAdminClient();
     if (admin) {
       try {
-        const { data, error } = await admin
+        let { data, error } = await admin
           .from('registrations')
           .select(`
             *,
@@ -1321,9 +1323,25 @@ export const dataService = {
             participants(*),
             payments(*, bank_account:bank_accounts(*))
           `)
-          .or(`registration_code.eq.${clean},access_token.eq.${code}`)
+          .eq('registration_code', clean)
           .limit(1)
           .maybeSingle();
+
+        if (!data && !error) {
+          const tokenRes = await admin
+            .from('registrations')
+            .select(`
+              *,
+              package:ticket_packages(*),
+              participants(*),
+              payments(*, bank_account:bank_accounts(*))
+            `)
+            .eq('access_token', raw)
+            .limit(1)
+            .maybeSingle();
+          data = tokenRes.data;
+          error = tokenRes.error;
+        }
 
         if (!error && data) {
           const reg = data as Registration;
@@ -1343,7 +1361,7 @@ export const dataService = {
 
     // Fallback to in-memory
     const reg = globalStore._registrationsStore!.find(
-      r => r.registration_code.toUpperCase() === clean || r.access_token === code
+      r => r.registration_code.toUpperCase() === clean || r.access_token === raw
     );
     return reg || null;
   },
