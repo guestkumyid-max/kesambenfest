@@ -926,19 +926,23 @@ export const dataService = {
     const admin = createAdminClient();
     if (admin) {
       try {
-        // 1. Allocate BIB numbers by filling any missing gaps starting from 1 upwards
-        const { data: existingBibRows } = await admin
+        // 1. Allocate BIB numbers (gap-filling) and unique usernames (batch & DB collision safe)
+        const { data: existingParticipantRows } = await admin
           .from('participants')
-          .select('bib_number');
+          .select('bib_number, username');
 
         const takenBibNumbers = new Set<number>();
-        for (const row of existingBibRows || []) {
+        const takenUsernames = new Set<string>();
+        for (const row of existingParticipantRows || []) {
           const match = row.bib_number?.match(/BIB-(\d+)/i);
           if (match && match[1]) {
             const num = parseInt(match[1], 10);
             if (!isNaN(num) && num > 0) {
               takenBibNumbers.add(num);
             }
+          }
+          if (row.username) {
+            takenUsernames.add(row.username.toLowerCase());
           }
         }
 
@@ -974,10 +978,33 @@ export const dataService = {
           takenBibNumbers.add(candidateBib);
           candidateBib++;
 
-          const { data: usernameData } = await admin.rpc('generate_unique_username', {
-            p_full_name: p.fullName,
-          });
-          const username = (usernameData as string) || sanitizeUsername(p.fullName);
+          // Generate unique username safely (tracks both current batch Set and live DB)
+          const baseUsername = sanitizeUsername(p.fullName);
+          let username = baseUsername;
+          let usernameSuffix = 1;
+
+          while (true) {
+            while (takenUsernames.has(username)) {
+              username = `${baseUsername}${String(usernameSuffix).padStart(2, '0')}`;
+              usernameSuffix++;
+            }
+
+            const { data: existingUser } = await admin
+              .from('participants')
+              .select('id')
+              .eq('username', username)
+              .maybeSingle();
+
+            if (!existingUser) {
+              break;
+            }
+
+            takenUsernames.add(username);
+            username = `${baseUsername}${String(usernameSuffix).padStart(2, '0')}`;
+            usernameSuffix++;
+          }
+
+          takenUsernames.add(username);
 
           participantsToInsert.push({
             bib_number: bibNumber,
