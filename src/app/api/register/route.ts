@@ -1,6 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { dataService } from '@/lib/data-service';
+import { validateEmailDeliverabilityServer } from '@/lib/email-validation-server';
+
+// Lightweight per-IP sliding window rate limiter to stop bot floods
+const globalRateStore = globalThis as typeof globalThis & {
+  _registerRateLimit?: Map<string, number[]>;
+};
+if (!globalRateStore._registerRateLimit) {
+  globalRateStore._registerRateLimit = new Map<string, number[]>();
+}
+
+function checkRateLimit(ip: string): boolean {
+  const store = globalRateStore._registerRateLimit!;
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000; // 10 minutes
+  const maxAttempts = 10;
+
+  if (store.size > 1000) {
+    for (const [key, timestamps] of store.entries()) {
+      const recent = timestamps.filter(t => now - t < windowMs);
+      if (recent.length === 0) store.delete(key);
+      else store.set(key, recent);
+    }
+  }
+
+  const timestamps = (store.get(ip) || []).filter(t => now - t < windowMs);
+  if (timestamps.length >= maxAttempts) {
+    return false;
+  }
+  timestamps.push(now);
+  store.set(ip, timestamps);
+  return true;
+}
 
 const participantSchema = z.object({
   fullName: z.string().min(2, 'Nama lengkap peserta wajib diisi'),
@@ -30,11 +62,22 @@ const registrationSchema = z.object({
   termsAccepted: z.boolean().refine(val => val === true, {
     message: 'Anda wajib menyetujui syarat dan ketentuan perlombaan',
   }),
+  website: z.string().optional(), // Invisible honeypot field against bots
   participants: z.array(participantSchema).min(1, 'Minimal satu data peserta wajib diisi'),
 });
 
 export async function POST(req: NextRequest) {
   try {
+    // 1. Rate-limit check by client IP
+    const forwardedFor = req.headers.get('x-forwarded-for');
+    const clientIp = forwardedFor ? forwardedFor.split(',')[0].trim() : 'unknown';
+    if (clientIp !== 'unknown' && !checkRateLimit(clientIp)) {
+      return NextResponse.json(
+        { success: false, error: 'Terlalu banyak percobaan pendaftaran. Silakan tunggu beberapa menit.' },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const parseResult = registrationSchema.safeParse(body);
 
@@ -43,7 +86,37 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: errorMsg }, { status: 400 });
     }
 
-    const { packageId, picName, picEmail, picWhatsapp, voucherCode, notes, participants } = parseResult.data;
+    const { packageId, picName, picEmail, picWhatsapp, voucherCode, notes, website, participants } = parseResult.data;
+
+    // 2. Honeypot trap (real users never fill this hidden field)
+    if (website && website.trim().length > 0) {
+      return NextResponse.json(
+        { success: false, error: 'Pendaftaran ditolak oleh sistem keamanan.' },
+        { status: 400 }
+      );
+    }
+
+    // 3. Validate email deliverability & block dummy/disposable domains (e.g. @example.com)
+    const picEmailCheck = await validateEmailDeliverabilityServer(picEmail);
+    if (!picEmailCheck.valid) {
+      return NextResponse.json(
+        { success: false, error: picEmailCheck.reason || 'Email PIC tidak valid.' },
+        { status: 400 }
+      );
+    }
+
+    for (let i = 0; i < participants.length; i++) {
+      const pEmailCheck = await validateEmailDeliverabilityServer(participants[i].email);
+      if (!pEmailCheck.valid) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Peserta ke-${i + 1}: ${pEmailCheck.reason || 'Alamat email peserta tidak valid.'}`,
+          },
+          { status: 400 }
+        );
+      }
+    }
 
     // Verify package existence and quota
     const pkg = await dataService.getPackageById(packageId);

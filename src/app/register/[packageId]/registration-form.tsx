@@ -23,6 +23,7 @@ import {
 import { startNavigationProgress } from '@/components/navigation-progress-bar';
 import { TicketPackage, JerseySize, IdentityType, BloodType } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
+import { validateEmailBasicClient } from '@/lib/email-validation';
 
 interface RegistrationFormProps {
   packageData: TicketPackage;
@@ -90,6 +91,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
 
   // Agreement & State
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [honeypotWebsite, setHoneypotWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
@@ -184,11 +186,22 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
       return;
     }
 
+    const picEmailCheck = validateEmailBasicClient(picEmail);
+    if (!picEmailCheck.valid) {
+      setSubmitError(picEmailCheck.reason || 'Email PIC tidak valid.');
+      return;
+    }
+
     for (let i = 0; i < participants.length; i++) {
       const p = participants[i];
       const pEmail = p.email?.trim() || picEmail?.trim();
       if (!p.fullName || !p.birthDate || !pEmail || !p.emergencyName || !p.emergencyPhone) {
         setSubmitError(`Harap lengkapi semua field wajib pada Peserta ke-${i + 1}.`);
+        return;
+      }
+      const pEmailCheck = validateEmailBasicClient(pEmail);
+      if (!pEmailCheck.valid) {
+        setSubmitError(`Peserta ke-${i + 1}: ${pEmailCheck.reason || 'Email peserta tidak valid.'}`);
         return;
       }
     }
@@ -203,6 +216,7 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
         picWhatsapp,
         voucherCode: appliedVoucher?.code,
         termsAccepted: true,
+        website: honeypotWebsite,
         participants: participants.map(p => ({
           ...p,
           bibName: (p.bibName || p.fullName).trim().slice(0, 16).toUpperCase(),
@@ -237,6 +251,19 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
+      {/* Invisible Honeypot Field against Automated Spam Bots */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website_url">Website</label>
+        <input
+          id="website_url"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypotWebsite}
+          onChange={e => setHoneypotWebsite(e.target.value)}
+        />
+      </div>
       {/* ===================================================================== */}
       {/* BAGIAN 1: INFORMASI PAKET TERPILIH */}
       {/* ===================================================================== */}

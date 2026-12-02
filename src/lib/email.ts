@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
 import { formatRupiah } from './utils';
 import { createAdminClient } from './supabase/admin';
+import { isBlockedEmailDomain } from './email-validation';
 
 function getResendClient() {
   const apiKey = process.env.RESEND_API_KEY;
@@ -238,6 +239,19 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
     default:
       subject = `Informasi Pendaftaran - ${data.registrationCode}`;
       htmlContent = `<p>Halo ${recipientName}, ada pembaruan pada pendaftaran kamu.</p>`;
+  }
+
+  // Guard: do not dispatch emails to dummy/reserved domains (protects Resend bounce reputation)
+  if (isBlockedEmailDomain(recipientEmail)) {
+    await saveEmailLog({
+      registrationId: params.registrationId,
+      registrationCode: data.registrationCode,
+      recipientEmail,
+      emailType: type,
+      status: 'FAILED',
+      errorMessage: 'Diblokir: Domain email tidak valid / dummy',
+    });
+    return { success: false, error: 'Domain email diblokir oleh sistem keamanan.' };
   }
 
   // Attempt sending via Resend if API key is present
