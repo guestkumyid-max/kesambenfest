@@ -19,8 +19,10 @@ import {
   ZoomIn,
   Ban,
   Trash2,
+  Pencil,
+  Save,
 } from 'lucide-react';
-import { Registration } from '@/lib/types';
+import { Registration, Participant, IdentityType, JerseySize, BloodType } from '@/lib/types';
 import { formatRupiah, formatDateIndo, formatDateTimeIndo } from '@/lib/utils';
 
 interface RegistrationDetailClientProps {
@@ -50,6 +52,37 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [deleting, setDeleting] = useState(false);
+
+  // Edit PIC states
+  const [editPicModalOpen, setEditPicModalOpen] = useState(false);
+  const [picForm, setPicForm] = useState({
+    pic_name: initialData.pic_name,
+    pic_email: initialData.pic_email,
+    pic_whatsapp: initialData.pic_whatsapp,
+    notes: initialData.notes || '',
+  });
+  const [savingPic, setSavingPic] = useState(false);
+
+  // Edit Participant states
+  const [editingParticipant, setEditingParticipant] = useState<Participant | null>(null);
+  const [participantForm, setParticipantForm] = useState<{
+    full_name: string;
+    bib_name: string;
+    email: string;
+    whatsapp: string;
+    birth_date: string;
+    gender: 'L' | 'P';
+    identity_type: IdentityType;
+    identity_number: string;
+    category_variant: string;
+    jersey_size: JerseySize;
+    blood_type: BloodType | 'TIDAK_TAHU';
+    community: string;
+    emergency_name: string;
+    emergency_relation: string;
+    emergency_phone: string;
+  } | null>(null);
+  const [savingParticipant, setSavingParticipant] = useState(false);
 
   // Proof Modal
   const [proofModalOpen, setProofModalOpen] = useState(false);
@@ -225,6 +258,129 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
     }
   };
 
+  // Handle Edit PIC Submit
+  const openEditPicModal = () => {
+    setPicForm({
+      pic_name: registration.pic_name,
+      pic_email: registration.pic_email,
+      pic_whatsapp: registration.pic_whatsapp,
+      notes: registration.notes || '',
+    });
+    setEditPicModalOpen(true);
+  };
+
+  const handleEditPicSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingPic(true);
+    setActionMessage(null);
+
+    try {
+      const res = await fetch('/api/admin/update-pic', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          registrationId: registration.id,
+          pic_name: picForm.pic_name,
+          pic_email: picForm.pic_email,
+          pic_whatsapp: picForm.pic_whatsapp,
+          notes: picForm.notes || null,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        router.refresh();
+        setRegistration(prev => ({
+          ...prev,
+          pic_name: picForm.pic_name.trim(),
+          pic_email: picForm.pic_email.trim().toLowerCase(),
+          pic_whatsapp: picForm.pic_whatsapp.trim(),
+          notes: picForm.notes ? picForm.notes.trim() : undefined,
+        }));
+        setEditPicModalOpen(false);
+        setActionMessage({
+          type: 'success',
+          text: 'Data Penanggung Jawab (PIC) berhasil diperbarui!',
+        });
+      } else {
+        setActionMessage({ type: 'error', text: data.error || 'Gagal memperbarui data PIC.' });
+      }
+    } catch {
+      setActionMessage({ type: 'error', text: 'Terjadi kesalahan sistem saat menyimpan data PIC.' });
+    } finally {
+      setSavingPic(false);
+    }
+  };
+
+  // Handle Edit Participant Open & Submit
+  const openEditParticipantModal = (p: Participant) => {
+    setEditingParticipant(p);
+    setParticipantForm({
+      full_name: p.full_name || '',
+      bib_name: p.bib_name || p.full_name.slice(0, 16).toUpperCase(),
+      email: p.email || '',
+      whatsapp: p.whatsapp || '',
+      birth_date: p.birth_date || '',
+      gender: p.gender || 'L',
+      identity_type: p.identity_type || 'KTP',
+      identity_number: p.identity_number || '-',
+      category_variant: p.category_variant || '',
+      jersey_size: p.jersey_size || 'M',
+      blood_type: p.blood_type || '-',
+      community: p.community || '',
+      emergency_name: p.emergency_name || '',
+      emergency_relation: p.emergency_relation || '',
+      emergency_phone: p.emergency_phone || '',
+    });
+  };
+
+  const handleEditParticipantSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingParticipant || !participantForm) return;
+
+    setSavingParticipant(true);
+    setActionMessage(null);
+
+    try {
+      const res = await fetch('/api/admin/update-participant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          participantId: editingParticipant.id,
+          registrationId: registration.id,
+          ...participantForm,
+          whatsapp: participantForm.whatsapp || null,
+          community: participantForm.community || null,
+          category_variant: participantForm.category_variant || null,
+          bib_name: participantForm.bib_name || null,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success && data.participant) {
+        router.refresh();
+        setRegistration(prev => ({
+          ...prev,
+          participants: (prev.participants || []).map(item =>
+            item.id === editingParticipant.id ? { ...item, ...data.participant } : item
+          ),
+        }));
+        setEditingParticipant(null);
+        setParticipantForm(null);
+        setActionMessage({
+          type: 'success',
+          text: `Data peserta ${data.participant.full_name} (${data.participant.bib_number}) berhasil diperbarui!`,
+        });
+      } else {
+        setActionMessage({ type: 'error', text: data.error || 'Gagal memperbarui data peserta.' });
+      }
+    } catch {
+      setActionMessage({ type: 'error', text: 'Terjadi kesalahan sistem saat menyimpan data peserta.' });
+    } finally {
+      setSavingParticipant(false);
+    }
+  };
+
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Top Header */}
@@ -349,11 +505,21 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* PIC Data */}
         <div className="form-section-container space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-slate-800">
-            <User className="w-4 h-4 text-emerald-400" />
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-heading">
-              Data Penanggung Jawab (PIC / Billing)
-            </h3>
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div className="flex items-center gap-2">
+              <User className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider font-heading">
+                Data Penanggung Jawab (PIC / Billing)
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={openEditPicModal}
+              className="px-2.5 py-1 rounded-[2px] bg-[#111220] hover:bg-[#b0f032] text-slate-300 hover:text-[#233600] border border-[#282938] hover:border-[#b0f032] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors font-label-caps cursor-pointer"
+            >
+              <Pencil className="w-3 h-3" />
+              Edit PIC
+            </button>
           </div>
           <div className="space-y-3 text-xs">
             <div>
@@ -375,6 +541,12 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                 +{registration.pic_whatsapp}
               </a>
             </div>
+            {registration.notes && (
+              <div>
+                <span className="text-slate-500 block">Catatan:</span>
+                <span className="text-slate-300">{registration.notes}</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -514,6 +686,7 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                 <th className="py-3 px-3">Gender / Usia</th>
                 <th className="py-3 px-3">Gol. Darah</th>
                 <th className="py-3 px-3">Kontak Darurat</th>
+                <th className="py-3 px-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60">
@@ -529,6 +702,8 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                   <td className="py-3 px-3 font-semibold text-white">
                     {p.full_name}
                     <div className="text-[10px] text-[#918f9c]">{p.email}</div>
+                    {p.whatsapp && <div className="text-[10px] text-slate-400">WA: {p.whatsapp}</div>}
+                    {p.community && <div className="text-[10px] text-[#b0f032]/80">{p.community}</div>}
                   </td>
                   <td className="py-3 px-3">
                     {p.identity_number && p.identity_number !== '-' ? (
@@ -549,6 +724,17 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                     <div className="text-[10px]">
                       {p.emergency_relation} • {p.emergency_phone}
                     </div>
+                  </td>
+                  <td className="py-3 px-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => openEditParticipantModal(p)}
+                      className="px-2.5 py-1.5 rounded-[2px] bg-[#111220] hover:bg-[#b0f032] text-white hover:text-[#233600] border border-[#282938] hover:border-[#b0f032] font-bold uppercase tracking-wider text-[10px] transition-colors inline-flex items-center gap-1 font-label-caps cursor-pointer"
+                      title="Edit data peserta ini"
+                    >
+                      <Pencil className="w-3 h-3" />
+                      Edit
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -809,6 +995,422 @@ export function RegistrationDetailClient({ registration: initialData }: Registra
                 >
                   {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                   Hapus Permanen
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Edit PIC Modal */}
+      {editPicModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#0c1322] border border-[#b0f032]/40 rounded-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in-50 zoom-in-95 duration-200 shadow-2xl">
+            <div className="flex items-center gap-3 text-[#b0f032] pb-3 border-b border-slate-800">
+              <div className="w-10 h-10 rounded-full bg-[#b0f032]/10 flex items-center justify-center shrink-0">
+                <Pencil className="w-5 h-5 text-[#b0f032]" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-white font-heading uppercase tracking-wide">
+                  Edit Data Penanggung Jawab (PIC)
+                </h3>
+                <p className="text-[11px] text-[#b0f032] font-mono">{registration.registration_code}</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleEditPicSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Nama Lengkap PIC <span className="text-rose-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={picForm.pic_name}
+                  onChange={e => setPicForm(prev => ({ ...prev, pic_name: e.target.value }))}
+                  className="form-input-field"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Email PIC <span className="text-rose-400">*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={picForm.pic_email}
+                  onChange={e => setPicForm(prev => ({ ...prev, pic_email: e.target.value }))}
+                  className="form-input-field"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Nomor WhatsApp PIC <span className="text-rose-400">*</span>
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={picForm.pic_whatsapp}
+                  onChange={e => setPicForm(prev => ({ ...prev, pic_whatsapp: e.target.value }))}
+                  className="form-input-field"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Catatan Tambahan (Opsional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={picForm.notes}
+                  onChange={e => setPicForm(prev => ({ ...prev, notes: e.target.value }))}
+                  placeholder="Catatan panitia atau keterangan koreksi data..."
+                  className="form-input-field"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setEditPicModalOpen(false)}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingPic}
+                  className="px-5 py-2.5 rounded-xl bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-xs uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                >
+                  {savingPic ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  Simpan Perubahan PIC
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Participant Modal */}
+      {editingParticipant && participantForm && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#0c1322] border border-[#b0f032]/40 rounded-2xl max-w-2xl w-full p-6 space-y-5 my-8 animate-in fade-in-50 zoom-in-95 duration-200 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div className="flex items-center gap-3 text-[#b0f032]">
+                <div className="w-10 h-10 rounded-full bg-[#b0f032]/10 flex items-center justify-center shrink-0">
+                  <Pencil className="w-5 h-5 text-[#b0f032]" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white font-heading uppercase tracking-wide">
+                    Edit Data Peserta Lari
+                  </h3>
+                  <p className="text-[11px] text-[#b0f032] font-mono">
+                    {editingParticipant.bib_number} • @{editingParticipant.username}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingParticipant(null);
+                  setParticipantForm(null);
+                }}
+                className="text-slate-400 hover:text-white text-xs font-bold px-2 py-1 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleEditParticipantSubmit} className="space-y-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Nama Lengkap Peserta <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={participantForm.full_name}
+                    onChange={e =>
+                      setParticipantForm(prev => (prev ? { ...prev, full_name: e.target.value } : null))
+                    }
+                    className="form-input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Nama di Nomor BIB (Maks. 16 Karakter)
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={16}
+                    value={participantForm.bib_name}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, bib_name: e.target.value.toUpperCase() } : null
+                      )
+                    }
+                    className="form-input-field uppercase font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Email Peserta <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={participantForm.email}
+                    onChange={e =>
+                      setParticipantForm(prev => (prev ? { ...prev, email: e.target.value } : null))
+                    }
+                    className="form-input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Nomor WhatsApp Peserta
+                  </label>
+                  <input
+                    type="tel"
+                    value={participantForm.whatsapp}
+                    onChange={e =>
+                      setParticipantForm(prev => (prev ? { ...prev, whatsapp: e.target.value } : null))
+                    }
+                    className="form-input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Tanggal Lahir <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={participantForm.birth_date}
+                    onChange={e =>
+                      setParticipantForm(prev => (prev ? { ...prev, birth_date: e.target.value } : null))
+                    }
+                    className="form-input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Jenis Kelamin <span className="text-rose-400">*</span>
+                  </label>
+                  <select
+                    value={participantForm.gender}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, gender: e.target.value as 'L' | 'P' } : null
+                      )
+                    }
+                    className="form-input-field"
+                  >
+                    <option value="L">Laki-laki (L)</option>
+                    <option value="P">Perempuan (P)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Jenis Identitas <span className="text-rose-400">*</span>
+                  </label>
+                  <select
+                    value={participantForm.identity_type}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, identity_type: e.target.value as IdentityType } : null
+                      )
+                    }
+                    className="form-input-field"
+                  >
+                    <option value="KTP">KTP</option>
+                    <option value="Kartu Pelajar">Kartu Pelajar</option>
+                    <option value="SIM">SIM</option>
+                    <option value="Paspor">Paspor</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Nomor Identitas / NIK <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={participantForm.identity_number}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, identity_number: e.target.value } : null
+                      )
+                    }
+                    className="form-input-field font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Golongan Darah
+                  </label>
+                  <select
+                    value={participantForm.blood_type}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, blood_type: e.target.value as BloodType | 'TIDAK_TAHU' } : null
+                      )
+                    }
+                    className="form-input-field"
+                  >
+                    <option value="-">Tidak Tahu / -</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="AB">AB</option>
+                    <option value="O">O</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Komunitas / Klub Lari
+                  </label>
+                  <input
+                    type="text"
+                    value={participantForm.community}
+                    onChange={e =>
+                      setParticipantForm(prev => (prev ? { ...prev, community: e.target.value } : null))
+                    }
+                    placeholder="Individu atau nama komunitas"
+                    className="form-input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Ukuran Jersey
+                  </label>
+                  <select
+                    value={participantForm.jersey_size}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, jersey_size: e.target.value as JerseySize } : null
+                      )
+                    }
+                    className="form-input-field"
+                  >
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                    <option value="3XL">3XL</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-200 mb-1.5">
+                    Kategori / Varian
+                  </label>
+                  <input
+                    type="text"
+                    value={participantForm.category_variant}
+                    onChange={e =>
+                      setParticipantForm(prev =>
+                        prev ? { ...prev, category_variant: e.target.value } : null
+                      )
+                    }
+                    placeholder="Contoh: 5K Fun Run"
+                    className="form-input-field"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-slate-800 space-y-3">
+                <div className="font-bold text-[#b0f032] uppercase tracking-wider text-[11px] font-label-caps">
+                  Kontak Darurat (Emergency Contact)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block font-semibold text-slate-200 mb-1">
+                      Nama Kontak <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={participantForm.emergency_name}
+                      onChange={e =>
+                        setParticipantForm(prev =>
+                          prev ? { ...prev, emergency_name: e.target.value } : null
+                        )
+                      }
+                      className="form-input-field"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-200 mb-1">
+                      Hubungan <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={participantForm.emergency_relation}
+                      onChange={e =>
+                        setParticipantForm(prev =>
+                          prev ? { ...prev, emergency_relation: e.target.value } : null
+                        )
+                      }
+                      className="form-input-field"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-200 mb-1">
+                      No. HP Darurat <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={participantForm.emergency_phone}
+                      onChange={e =>
+                        setParticipantForm(prev =>
+                          prev ? { ...prev, emergency_phone: e.target.value } : null
+                        )
+                      }
+                      className="form-input-field"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingParticipant(null);
+                    setParticipantForm(null);
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingParticipant}
+                  className="px-5 py-2.5 rounded-xl bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-black text-xs uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                >
+                  {savingParticipant ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Save className="w-4 h-4" />
+                  )}
+                  Simpan Perubahan Peserta
                 </button>
               </div>
             </form>

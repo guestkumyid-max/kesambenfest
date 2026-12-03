@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, Download, Users, Tag, Filter, RefreshCw } from 'lucide-react';
+import { Search, Download, Users, Tag, Filter, RefreshCw, Pencil } from 'lucide-react';
 import { Participant, RegistrationStatus } from '@/lib/types';
 
 interface ParticipantRow extends Participant {
@@ -248,7 +249,19 @@ export function ParticipantsClient({ participants, initialParticipants }: Partic
                       </span>
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <span className="font-mono text-xs text-[#b0f032] font-bold">{p.registration_code}</span>
+                      <div className="inline-flex items-center justify-end gap-2">
+                        <span className="font-mono text-xs text-[#b0f032] font-bold">{p.registration_code}</span>
+                        {p.registration_id && (
+                          <Link
+                            href={`/admin/registrations/${p.registration_id}`}
+                            className="px-2 py-1 rounded-[2px] bg-[#111220] hover:bg-[#b0f032] text-white hover:text-[#233600] border border-[#282938] hover:border-[#b0f032] font-bold uppercase tracking-wider text-[10px] transition-colors inline-flex items-center gap-1 font-label-caps"
+                            title="Buka detail pendaftaran untuk edit data peserta ini"
+                          >
+                            <Pencil className="w-3 h-3" />
+                            Edit
+                          </Link>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))

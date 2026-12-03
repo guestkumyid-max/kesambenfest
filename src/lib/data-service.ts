@@ -1903,6 +1903,157 @@ export const dataService = {
     return { success: false, error: 'Database client tidak tersedia.' };
   },
 
+  // 11d. ADMIN UPDATE REGISTRATION PIC & NOTES
+  async adminUpdateRegistrationPic(
+    registrationId: string,
+    payload: {
+      pic_name: string;
+      pic_email: string;
+      pic_whatsapp: string;
+      notes?: string | null;
+    }
+  ): Promise<{ success: boolean; error?: string; registration?: Partial<Registration> }> {
+    const updatedAt = new Date().toISOString();
+    const updateData = {
+      pic_name: payload.pic_name.trim(),
+      pic_email: payload.pic_email.trim().toLowerCase(),
+      pic_whatsapp: payload.pic_whatsapp.trim(),
+      notes: payload.notes ? payload.notes.trim() : null,
+      updated_at: updatedAt,
+    };
+
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('registrations')
+          .update(updateData)
+          .eq('id', registrationId)
+          .select('id, pic_name, pic_email, pic_whatsapp, notes, updated_at')
+          .single();
+
+        if (error || !data) {
+          return { success: false, error: error?.message || 'Pendaftaran tidak ditemukan.' };
+        }
+
+        const idx = globalStore._registrationsStore?.findIndex(r => r.id === registrationId);
+        if (idx !== undefined && idx !== -1) {
+          Object.assign(globalStore._registrationsStore![idx], updateData);
+        }
+
+        return { success: true, registration: data as Partial<Registration> };
+      } catch (e: unknown) {
+        console.error('Supabase adminUpdateRegistrationPic error:', e);
+        const msg = e instanceof Error ? e.message : 'Gagal memperbarui data PIC.';
+        return { success: false, error: msg };
+      }
+    }
+
+    const reg = globalStore._registrationsStore?.find(r => r.id === registrationId);
+    if (!reg) return { success: false, error: 'Pendaftaran tidak ditemukan.' };
+    Object.assign(reg, {
+      ...updateData,
+      notes: updateData.notes || undefined,
+    });
+    return { success: true, registration: updateData as Partial<Registration> };
+  },
+
+  // 11e. ADMIN UPDATE PARTICIPANT DATA
+  async adminUpdateParticipant(
+    participantId: string,
+    payload: {
+      full_name: string;
+      bib_name?: string | null;
+      email: string;
+      whatsapp?: string | null;
+      birth_date: string;
+      gender: 'L' | 'P';
+      identity_type: IdentityType;
+      identity_number: string;
+      category_variant?: string | null;
+      jersey_size: JerseySize;
+      blood_type?: BloodType | 'TIDAK_TAHU' | null;
+      community?: string | null;
+      emergency_name: string;
+      emergency_relation: string;
+      emergency_phone: string;
+    }
+  ): Promise<{ success: boolean; error?: string; participant?: Participant }> {
+    const updatedAt = new Date().toISOString();
+    const updateData = {
+      full_name: payload.full_name.trim(),
+      bib_name: (payload.bib_name || payload.full_name).trim().slice(0, 16).toUpperCase(),
+      email: payload.email.trim().toLowerCase(),
+      whatsapp: payload.whatsapp?.trim() || null,
+      birth_date: payload.birth_date,
+      gender: payload.gender,
+      identity_type: payload.identity_type || 'KTP',
+      identity_number: (payload.identity_number || '-').trim(),
+      category_variant: payload.category_variant?.trim() || null,
+      jersey_size: payload.jersey_size || 'M',
+      blood_type: payload.blood_type === 'TIDAK_TAHU' ? '-' : payload.blood_type || '-',
+      community: payload.community?.trim() || null,
+      emergency_name: payload.emergency_name.trim(),
+      emergency_relation: payload.emergency_relation.trim(),
+      emergency_phone: payload.emergency_phone.trim(),
+      updated_at: updatedAt,
+    };
+
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        let { data, error } = await admin
+          .from('participants')
+          .update(updateData)
+          .eq('id', participantId)
+          .select()
+          .single();
+
+        // Fallback if bib_name column doesn't exist in older DB schema
+        if (error && error.message?.includes('bib_name')) {
+          const { bib_name: _unused, ...withoutBibName } = updateData;
+          void _unused;
+          const retry = await admin
+            .from('participants')
+            .update(withoutBibName)
+            .eq('id', participantId)
+            .select()
+            .single();
+          data = retry.data;
+          error = retry.error;
+        }
+
+        if (error || !data) {
+          return { success: false, error: error?.message || 'Peserta tidak ditemukan.' };
+        }
+
+        // Sync in-memory cache if present
+        for (const reg of globalStore._registrationsStore || []) {
+          const pIdx = reg.participants?.findIndex(p => p.id === participantId);
+          if (pIdx !== undefined && pIdx !== -1 && reg.participants) {
+            reg.participants[pIdx] = data as Participant;
+          }
+        }
+
+        return { success: true, participant: data as Participant };
+      } catch (e: unknown) {
+        console.error('Supabase adminUpdateParticipant error:', e);
+        const msg = e instanceof Error ? e.message : 'Gagal memperbarui data peserta.';
+        return { success: false, error: msg };
+      }
+    }
+
+    for (const reg of globalStore._registrationsStore || []) {
+      const p = reg.participants?.find(item => item.id === participantId);
+      if (p) {
+        Object.assign(p, updateData);
+        return { success: true, participant: p };
+      }
+    }
+
+    return { success: false, error: 'Peserta tidak ditemukan.' };
+  },
+
   // 12. ADMIN STATS & CHARTS
   async getAdminStats() {
     // Proactively clean up expired pending registrations before calculating stats
