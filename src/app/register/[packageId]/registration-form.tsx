@@ -343,9 +343,12 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
               required
               value={picEmail}
               onChange={e => setPicEmail(e.target.value)}
-              placeholder="nama@email.com"
+              placeholder="nama@gmail.com"
               className="form-input-field"
             />
+            <p className="text-[11px] text-amber-300/90 mt-1.5 leading-snug">
+              Disarankan Gmail / Yahoo (hindari @icloud.com agar email konfirmasi pasti masuk).
+            </p>
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-200 mb-2">
@@ -501,9 +504,12 @@ export function RegistrationForm({ packageData }: RegistrationFormProps) {
                   required
                   value={participant.email}
                   onChange={e => handleParticipantChange(index, 'email', e.target.value)}
-                  placeholder="email.peserta@example.com"
+                  placeholder="email.peserta@gmail.com"
                   className="form-input-field"
                 />
+                <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                  Gunakan Gmail / Yahoo (tidak disarankan @icloud.com).
+                </p>
               </div>
 
               {/* Participant Phone */}

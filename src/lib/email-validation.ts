@@ -72,10 +72,21 @@ export const BLOCKED_EMAIL_DOMAINS = new Set<string>([
 
 const BLOCKED_TLDS = ['.example', '.test', '.invalid', '.localhost', '.local', '.onion'];
 
+const UNSUPPORTED_DELIVERY_DOMAINS = new Set<string>([
+  'icloud.com',
+  'me.com',
+  'mac.com',
+]);
+
 export function extractEmailDomain(email: string): string {
   const parts = email.trim().toLowerCase().split('@');
   if (parts.length !== 2) return '';
   return parts[1].trim();
+}
+
+export function isUnsupportedDeliveryDomain(email: string): boolean {
+  const domain = extractEmailDomain(email);
+  return Boolean(domain && UNSUPPORTED_DELIVERY_DOMAINS.has(domain));
 }
 
 export function isBlockedEmailDomain(email: string): boolean {
@@ -106,6 +117,14 @@ export function validateEmailBasicClient(email: string): { valid: boolean; reaso
   const trimmed = email.trim().toLowerCase();
   if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
     return { valid: false, reason: 'Format email tidak valid.' };
+  }
+
+  if (isUnsupportedDeliveryDomain(trimmed)) {
+    const domain = extractEmailDomain(trimmed);
+    return {
+      valid: false,
+      reason: `Email "@${domain}" tidak dapat digunakan karena sering gagal menerima email konfirmasi pendaftaran. Harap gunakan alamat email Gmail, Yahoo, atau provider lain.`,
+    };
   }
 
   if (isBlockedEmailDomain(trimmed)) {

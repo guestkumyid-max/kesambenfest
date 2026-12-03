@@ -1,5 +1,9 @@
 import dns from 'node:dns/promises';
-import { extractEmailDomain, isBlockedEmailDomain } from './email-validation';
+import {
+  extractEmailDomain,
+  isBlockedEmailDomain,
+  isUnsupportedDeliveryDomain,
+} from './email-validation';
 
 const TRUSTED_FAST_PROVIDERS = new Set<string>([
   'gmail.com',
@@ -12,9 +16,6 @@ const TRUSTED_FAST_PROVIDERS = new Set<string>([
   'hotmail.com',
   'live.com',
   'msn.com',
-  'icloud.com',
-  'me.com',
-  'mac.com',
   'proton.me',
   'protonmail.com',
   'zoho.com',
@@ -37,7 +38,15 @@ export async function validateEmailDeliverabilityServer(
 
   const domain = extractEmailDomain(trimmed);
 
-  // 1. Immediate blocklist check (example.com, test.com, disposable providers, reserved TLDs)
+  // 1. Reject unsupported delivery providers (e.g. Apple iCloud where emails often don't arrive)
+  if (isUnsupportedDeliveryDomain(trimmed)) {
+    return {
+      valid: false,
+      reason: `Email "@${domain}" tidak dapat digunakan karena sering gagal menerima email konfirmasi pendaftaran. Harap gunakan Gmail, Yahoo, atau provider lain.`,
+    };
+  }
+
+  // 2. Immediate blocklist check (example.com, test.com, disposable providers, reserved TLDs)
   if (isBlockedEmailDomain(trimmed)) {
     return {
       valid: false,
@@ -45,7 +54,7 @@ export async function validateEmailDeliverabilityServer(
     };
   }
 
-  // 2. Skip DNS lookup for known major email providers
+  // 3. Skip DNS lookup for known major email providers
   if (TRUSTED_FAST_PROVIDERS.has(domain)) {
     return { valid: true };
   }
