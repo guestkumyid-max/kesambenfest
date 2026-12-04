@@ -89,6 +89,7 @@ export interface SendEmailParams {
     | 'REGISTRATION_EXPIRED';
   data: {
     registrationCode: string;
+    accessToken?: string;
     totalAmount: number;
     paymentDeadline?: string;
     packageName: string;
@@ -112,6 +113,10 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
   let htmlContent = '';
 
   const siteUrl = getSiteUrl();
+  const statusQuery = data.accessToken
+    ? `code=${encodeURIComponent(data.registrationCode)}&token=${encodeURIComponent(data.accessToken)}`
+    : `code=${encodeURIComponent(data.registrationCode)}`;
+  const statusLink = `${siteUrl}/registration/status?${statusQuery}`;
 
   switch (type) {
     case 'REGISTRATION_CREATED':
@@ -136,7 +141,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
 
           <p>Silakan segera lakukan transfer bank dan unggah bukti transfer kamu melalui halaman pembayaran di bawah ini:</p>
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${siteUrl}/registration/status?code=${data.registrationCode}" style="background: #22c55e; color: #0f172a; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 8px; display: inline-block;">Halaman Pembayaran & Status</a>
+            <a href="${statusLink}" style="background: #22c55e; color: #0f172a; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 8px; display: inline-block;">Halaman Pembayaran & Status</a>
           </div>
           <p style="font-size: 12px; color: #64748b; margin-top: 32px; border-top: 1px solid #334155; padding-top: 16px;">Jika kamu memiliki pertanyaan, hubungi panitia melalui WhatsApp di website kami.</p>
         </div>
@@ -205,7 +210,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
           </div>
 
           <div style="text-align: center; margin: 28px 0;">
-            <a href="${siteUrl}/registration/status?code=${data.registrationCode}" style="background: #22c55e; color: #0f172a; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 8px; display: inline-block; font-size: 14px;">Buka E-Ticket & Status Pendaftaran</a>
+            <a href="${statusLink}" style="background: #22c55e; color: #0f172a; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 8px; display: inline-block; font-size: 14px;">Buka E-Ticket & Status Pendaftaran</a>
           </div>
 
           <p>Simpan email ini sebagai bukti pendaftaran resmi dan bawa saat pengambilan nomor BIB di Samadya Coffee Kesamben.</p>
@@ -230,7 +235,7 @@ export async function sendNotificationEmail(params: SendEmailParams): Promise<{ 
 
           <p>Silakan periksa kembali transfer kamu dan unggah bukti transfer perbaikan melalui link berikut:</p>
           <div style="text-align: center; margin: 24px 0;">
-            <a href="${siteUrl}/registration/status?code=${data.registrationCode}" style="background: #3b82f6; color: #ffffff; padding: 12px 24px; font-weight: bold; text-decoration: none; border-radius: 6px; display: inline-block;">Unggah Ulang Bukti Pembayaran</a>
+            <a href="${statusLink}" style="background: #3b82f6; color: #ffffff; padding: 12px 24px; font-weight: bold; text-decoration: none; border-radius: 6px; display: inline-block;">Unggah Ulang Bukti Pembayaran</a>
           </div>
         </div>
       `;

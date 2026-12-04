@@ -102,6 +102,7 @@ const globalStore = global as unknown as {
   _emailLogsStore?: EmailLog[];
   _bibCounter?: number;
   _regCounter?: number;
+  _maxRegNumber?: number;
 };
 
 // Clean initialization - zero dummy data
@@ -114,6 +115,17 @@ globalStore._registrationsStore = [];
 globalStore._emailLogsStore = [];
 globalStore._bibCounter = 0;
 globalStore._regCounter = 0;
+globalStore._maxRegNumber = globalStore._maxRegNumber || 0;
+
+function extractRegNumber(code?: string | null): number {
+  if (!code) return 0;
+  const match = code.match(/REG-\d{4}-(\d+)/i);
+  if (match && match[1]) {
+    const num = parseInt(match[1], 10);
+    return !isNaN(num) && num > 0 ? num : 0;
+  }
+  return 0;
+}
 
 // ============================================================================
 // DATA SERVICE IMPLEMENTATION
@@ -1027,26 +1039,39 @@ export const dataService = {
           });
         }
 
-        // 2. Generate registration code and token (safe against gaps and deletions)
+        // 2. Generate registration code and token (strictly monotonic: never reuses deleted REG codes)
         const { data: existingCodes } = await admin
           .from('registrations')
           .select('registration_code');
 
-        let maxNumber = 0;
+        let maxNumber = globalStore._maxRegNumber || 0;
         for (const item of existingCodes || []) {
-          const match = item.registration_code?.match(/REG-\d{4}-(\d+)/);
-          if (match && match[1]) {
-            const num = parseInt(match[1], 10);
-            if (!isNaN(num) && num > maxNumber) {
-              maxNumber = num;
-            }
+          const num = extractRegNumber(item.registration_code);
+          if (num > maxNumber) {
+            maxNumber = num;
           }
+        }
+
+        // Also check audit_logs watermark so deleted highest registration codes are never reused
+        try {
+          const { data: historicalCodes } = await admin
+            .from('audit_logs')
+            .select('entity_id, details')
+            .eq('entity', 'registration_code_history');
+
+          for (const h of historicalCodes || []) {
+            const numFromId = extractRegNumber(h.entity_id);
+            const detailNum = Number((h.details as { reg_number?: unknown } | null)?.reg_number) || 0;
+            maxNumber = Math.max(maxNumber, numFromId, detailNum);
+          }
+        } catch {
+          // Ignore if audit_logs query fails
         }
 
         let regNumber = maxNumber + 1;
         let registrationCode = generateRegistrationCode(regNumber);
 
-        // Double-check collision safety in loop
+        // Double-check collision safety against both active registrations and historical audit_logs
         let isCodeTaken = true;
         while (isCodeTaken) {
           const { data: existing } = await admin
@@ -1055,13 +1080,23 @@ export const dataService = {
             .eq('registration_code', registrationCode)
             .maybeSingle();
 
-          if (!existing) {
+          const { data: historical } = await admin
+            .from('audit_logs')
+            .select('id')
+            .eq('entity', 'registration_code_history')
+            .eq('entity_id', registrationCode)
+            .limit(1)
+            .maybeSingle();
+
+          if (!existing && !historical) {
             isCodeTaken = false;
           } else {
             regNumber++;
             registrationCode = generateRegistrationCode(regNumber);
           }
         }
+
+        globalStore._maxRegNumber = Math.max(globalStore._maxRegNumber || 0, regNumber);
 
         const accessToken = generateSecureToken(32);
 
@@ -1138,6 +1173,18 @@ export const dataService = {
           await admin.rpc('increment_voucher_usage', { voucher_id_input: voucherId }).maybeSingle();
         }
 
+        // 6b. Record issued registration code in audit_logs watermark so it is never reused even if deleted
+        try {
+          await admin.from('audit_logs').insert({
+            action: 'REGISTRATION_CREATED',
+            entity: 'registration_code_history',
+            entity_id: registrationCode,
+            details: { reg_number: regNumber, registration_id: regData.id },
+          });
+        } catch {
+          // Non-blocking watermark log
+        }
+
         const newRegistration: Registration = {
           ...regData,
           package: pkg,
@@ -1156,6 +1203,7 @@ export const dataService = {
           type: 'REGISTRATION_CREATED',
           data: {
             registrationCode: newRegistration.registration_code,
+            accessToken: newRegistration.access_token,
             totalAmount: newRegistration.total_amount,
             packageName: pkg.name,
             paymentDeadline: `${expiryHours} Jam`,
@@ -1173,8 +1221,10 @@ export const dataService = {
 
     // ── Fallback: In-memory implementation (for local dev without Supabase) ──
     // Increment registration & BIB counters
-    globalStore._regCounter = (globalStore._regCounter || 3) + 1;
-    const registrationCode = generateRegistrationCode(globalStore._regCounter);
+    const nextRegIdx = Math.max(globalStore._regCounter || 3, globalStore._maxRegNumber || 3) + 1;
+    globalStore._regCounter = nextRegIdx;
+    globalStore._maxRegNumber = nextRegIdx;
+    const registrationCode = generateRegistrationCode(nextRegIdx);
     const accessToken = generateSecureToken(32);
     const registrationId = `reg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
@@ -1278,6 +1328,7 @@ export const dataService = {
       type: 'REGISTRATION_CREATED',
       data: {
         registrationCode: newRegistration.registration_code,
+        accessToken: newRegistration.access_token,
         totalAmount: newRegistration.total_amount,
         packageName: pkg.name,
         paymentDeadline: `${expiryHours} Jam`,
@@ -1562,6 +1613,7 @@ export const dataService = {
           type: 'PAYMENT_APPROVED',
           data: {
             registrationCode: typedReg.registration_code,
+            accessToken: typedReg.access_token,
             totalAmount: typedReg.total_amount,
             packageName: typedReg.package?.name || 'Paket Lari',
             participants: (typedReg.participants || []).map(p => ({
@@ -1600,6 +1652,7 @@ export const dataService = {
       type: 'PAYMENT_APPROVED',
       data: {
         registrationCode: reg.registration_code,
+        accessToken: reg.access_token,
         totalAmount: reg.total_amount,
         packageName: reg.package?.name || 'Paket Lari',
         participants: (reg.participants || []).map(p => ({
@@ -1674,6 +1727,7 @@ export const dataService = {
           type: 'PAYMENT_REJECTED',
           data: {
             registrationCode: typedReg.registration_code,
+            accessToken: typedReg.access_token,
             totalAmount: typedReg.total_amount,
             packageName: typedReg.package?.name || 'Paket Lari',
             rejectionReason: reason,
@@ -1708,6 +1762,7 @@ export const dataService = {
       type: 'PAYMENT_REJECTED',
       data: {
         registrationCode: reg.registration_code,
+        accessToken: reg.access_token,
         totalAmount: reg.total_amount,
         packageName: reg.package?.name || 'Paket Lari',
         rejectionReason: reason,
@@ -1864,6 +1919,23 @@ export const dataService = {
           }
         }
 
+        // 2b. Retire the deleted registration_code in audit_logs so it is never reassigned to another person
+        const deletedCode = reg.registration_code as string | undefined;
+        const deletedNum = extractRegNumber(deletedCode);
+        if (deletedNum > 0) {
+          globalStore._maxRegNumber = Math.max(globalStore._maxRegNumber || 0, deletedNum);
+          try {
+            await admin.from('audit_logs').insert({
+              action: 'REGISTRATION_DELETED',
+              entity: 'registration_code_history',
+              entity_id: deletedCode,
+              details: { reg_number: deletedNum, registration_id: registrationId },
+            });
+          } catch {
+            // Non-blocking audit log
+          }
+        }
+
         // 3. Delete from registrations (CASCADE will delete participants and payments automatically)
         const { error: deleteError } = await admin
           .from('registrations')
@@ -1894,6 +1966,11 @@ export const dataService = {
           const count = reg.participants?.length || 1;
           pkg.registered_count = Math.max(0, (pkg.registered_count || 0) - count);
         }
+      }
+
+      const deletedNum = extractRegNumber(reg.registration_code);
+      if (deletedNum > 0) {
+        globalStore._maxRegNumber = Math.max(globalStore._maxRegNumber || 0, deletedNum);
       }
 
       globalStore._registrationsStore = globalStore._registrationsStore.filter(r => r.id !== registrationId);
