@@ -532,6 +532,19 @@ export const dataService = {
 
   // 4. VOUCHERS
   async getVouchers(): Promise<Voucher[]> {
+    const admin = createAdminClient();
+    if (admin) {
+      try {
+        const { data, error } = await admin
+          .from('vouchers')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && data) return data as Voucher[];
+      } catch (e) {
+        console.warn('Supabase admin vouchers fallback:', e);
+      }
+    }
+
     const supabase = await createServerSupabaseClient();
     if (supabase) {
       try {
@@ -601,21 +614,36 @@ export const dataService = {
 
   async saveVoucher(v: Partial<Voucher>): Promise<Voucher> {
     const admin = createAdminClient();
-    const cleanCode = (v.code || 'PROMO').toUpperCase().trim();
-    const startDate = v.start_date
-      ? new Date(v.start_date).toISOString()
-      : new Date().toISOString();
-    const endDate = v.end_date
-      ? new Date(v.end_date).toISOString()
-      : new Date(Date.now() + 86400000 * 30).toISOString();
+    const cleanCode = (v.code || 'PROMO').toUpperCase().trim().replace(/\s+/g, '');
+
+    const parseBoundaryDate = (val: string | undefined, endOfDay: boolean): string => {
+      if (!val) {
+        return endOfDay
+          ? new Date(Date.now() + 86400000 * 30).toISOString()
+          : new Date().toISOString();
+      }
+      // If YYYY-MM-DD from <input type="date">, interpret cleanly in WIB (+07:00)
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val.trim())) {
+        return endOfDay
+          ? new Date(`${val.trim()}T23:59:59+07:00`).toISOString()
+          : new Date(`${val.trim()}T00:00:00+07:00`).toISOString();
+      }
+      return new Date(val).toISOString();
+    };
+
+    const startDate = parseBoundaryDate(v.start_date, false);
+    const endDate = parseBoundaryDate(v.end_date, true);
 
     const voucherPayload = {
       code: cleanCode,
-      name: v.name || 'Promo Spesial',
+      name: (v.name || 'Promo Spesial').trim(),
       discount_type: v.discount_type || 'PERCENTAGE',
       discount_value: Number(v.discount_value) || 0,
       minimum_transaction: Number(v.minimum_transaction) || 0,
-      maximum_discount: v.maximum_discount ? Number(v.maximum_discount) : undefined,
+      maximum_discount:
+        v.maximum_discount !== undefined && v.maximum_discount !== null && Number(v.maximum_discount) > 0
+          ? Number(v.maximum_discount)
+          : null,
       usage_limit: Number(v.usage_limit) || 100,
       used_count: Number(v.used_count) || 0,
       start_date: startDate,
@@ -624,49 +652,69 @@ export const dataService = {
     };
 
     if (admin) {
-      try {
-        if (v.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.id)) {
-          const { data, error } = await admin
-            .from('vouchers')
-            .update(voucherPayload)
-            .eq('id', v.id)
-            .select()
-            .single();
-          if (!error && data) {
-            const idx = (globalStore._vouchersStore || []).findIndex(item => item.id === data.id);
-            if (idx !== -1) globalStore._vouchersStore![idx] = data as Voucher;
-            else (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(data as Voucher);
-            return data as Voucher;
+      const isUuid = Boolean(
+        v.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.id)
+      );
+
+      if (isUuid && v.id) {
+        const { data, error } = await admin
+          .from('vouchers')
+          .update(voucherPayload)
+          .eq('id', v.id)
+          .select()
+          .single();
+
+        if (error) {
+          if (error.code === '23505') {
+            throw new Error(`Kode voucher "${cleanCode}" sudah digunakan oleh promo lain.`);
           }
-          if (error) console.error('Supabase update voucher error:', error);
-        } else {
-          const { data, error } = await admin
-            .from('vouchers')
-            .insert(voucherPayload)
-            .select()
-            .single();
-          if (!error && data) {
-            (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(data as Voucher);
-            return data as Voucher;
-          }
-          if (error) console.error('Supabase insert voucher error:', error);
+          throw new Error(error.message || 'Gagal memperbarui voucher di database.');
         }
-      } catch (e) {
-        console.warn('Supabase save voucher fallback:', e);
+
+        if (data) {
+          const idx = (globalStore._vouchersStore || []).findIndex(item => item.id === data.id);
+          if (idx !== -1) globalStore._vouchersStore![idx] = data as Voucher;
+          else (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(data as Voucher);
+          return data as Voucher;
+        }
+      } else {
+        const { data, error } = await admin
+          .from('vouchers')
+          .insert(voucherPayload)
+          .select()
+          .single();
+
+        if (error) {
+          if (error.code === '23505') {
+            throw new Error(`Kode voucher "${cleanCode}" sudah ada. Gunakan kode berbeda atau edit voucher yang sudah ada.`);
+          }
+          throw new Error(error.message || 'Gagal menambahkan voucher baru ke database.');
+        }
+
+        if (data) {
+          (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(data as Voucher);
+          return data as Voucher;
+        }
       }
     }
 
-    // In-memory fallback
+    // In-memory fallback (only when Supabase admin client is unavailable)
     if (v.id) {
       const idx = (globalStore._vouchersStore || []).findIndex(item => item.id === v.id);
       if (idx !== -1) {
-        globalStore._vouchersStore![idx] = { ...globalStore._vouchersStore![idx], ...v, ...voucherPayload };
+        globalStore._vouchersStore![idx] = {
+          ...globalStore._vouchersStore![idx],
+          ...v,
+          ...voucherPayload,
+          maximum_discount: voucherPayload.maximum_discount ?? undefined,
+        };
         return globalStore._vouchersStore![idx];
       }
     }
     const newVoucher: Voucher = {
       id: v.id || `v_${Date.now()}`,
       ...voucherPayload,
+      maximum_discount: voucherPayload.maximum_discount ?? undefined,
     };
     (globalStore._vouchersStore || (globalStore._vouchersStore = [])).push(newVoucher);
     return newVoucher;
@@ -1170,7 +1218,22 @@ export const dataService = {
 
         // 6. Increment voucher used_count if applicable
         if (voucherId) {
-          await admin.rpc('increment_voucher_usage', { voucher_id_input: voucherId }).maybeSingle();
+          const { error: rpcErr } = await admin.rpc('increment_voucher_usage', {
+            voucher_id_input: voucherId,
+          });
+          if (rpcErr) {
+            const { data: vRow } = await admin
+              .from('vouchers')
+              .select('used_count')
+              .eq('id', voucherId)
+              .single();
+            if (vRow) {
+              await admin
+                .from('vouchers')
+                .update({ used_count: (vRow.used_count || 0) + 1 })
+                .eq('id', voucherId);
+            }
+          }
         }
 
         // 6b. Record issued registration code in audit_logs watermark so it is never reused even if deleted

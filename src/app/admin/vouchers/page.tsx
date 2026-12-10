@@ -1,6 +1,9 @@
 import { dataService } from '@/lib/data-service';
 import { VouchersClient } from './vouchers-client';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminVouchersPage() {
   const vouchers = await dataService.getVouchers();
 

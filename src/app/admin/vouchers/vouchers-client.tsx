@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag, Plus, Edit2, Trash2, Loader2, CheckCircle2, AlertCircle, Calendar, Percent, Banknote } from 'lucide-react';
 import { Voucher } from '@/lib/types';
 import { formatRupiah } from '@/lib/utils';
@@ -10,23 +11,33 @@ interface VouchersClientProps {
 }
 
 export function VouchersClient({ initialVouchers }: VouchersClientProps) {
+  const router = useRouter();
   const [vouchers, setVouchers] = useState<Voucher[]>(initialVouchers);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingVoucher, setEditingVoucher] = useState<Partial<Voucher> | null>(null);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  const toWibDateInput = (isoOrDate?: string) => {
+    if (!isoOrDate) return '';
+    const d = new Date(isoOrDate);
+    if (isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(d);
+  };
+
   const handleOpenAdd = () => {
-    const today = new Date().toISOString().split('T')[0];
-    const nextMonth = new Date(Date.now() + 86400000 * 30).toISOString().split('T')[0];
+    const today = toWibDateInput(new Date().toISOString());
+    const nextMonth = toWibDateInput(new Date(Date.now() + 86400000 * 30).toISOString());
+    setModalError(null);
     setEditingVoucher({
       code: '',
       name: '',
       discount_type: 'PERCENTAGE',
       discount_value: 10,
       minimum_transaction: 0,
-      maximum_discount: 50000,
+      maximum_discount: undefined,
       usage_limit: 100,
       used_count: 0,
       start_date: today,
@@ -37,18 +48,21 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
   };
 
   const handleOpenEdit = (v: Voucher) => {
+    setModalError(null);
     setEditingVoucher({
       ...v,
-      start_date: v.start_date ? new Date(v.start_date).toISOString().split('T')[0] : '',
-      end_date: v.end_date ? new Date(v.end_date).toISOString().split('T')[0] : '',
+      start_date: toWibDateInput(v.start_date),
+      end_date: toWibDateInput(v.end_date),
     });
     setModalOpen(true);
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setModalError(null);
+
     if (!editingVoucher?.code || !editingVoucher?.discount_value) {
-      setStatusMessage({ type: 'error', text: 'Kode promo dan nilai diskon wajib diisi.' });
+      setModalError('Kode promo dan nilai diskon wajib diisi.');
       return;
     }
 
@@ -73,12 +87,13 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
           return [data.voucher, ...prev];
         });
         setModalOpen(false);
+        router.refresh();
         setStatusMessage({ type: 'success', text: `Voucher ${data.voucher.code} berhasil disimpan ke database!` });
       } else {
-        setStatusMessage({ type: 'error', text: data.error || 'Gagal menyimpan voucher ke Supabase.' });
+        setModalError(data.error || 'Gagal menyimpan voucher ke Supabase.');
       }
     } catch {
-      setStatusMessage({ type: 'error', text: 'Terjadi kesalahan jaringan saat menyimpan voucher.' });
+      setModalError('Terjadi kesalahan jaringan saat menyimpan voucher.');
     } finally {
       setSaving(false);
     }
@@ -99,6 +114,7 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
       const data = await res.json();
       if (data.success) {
         setVouchers(prev => prev.filter(item => item.id !== v.id));
+        router.refresh();
         setStatusMessage({ type: 'success', text: `Voucher ${v.code} berhasil dihapus.` });
       } else {
         setStatusMessage({ type: 'error', text: data.error || 'Gagal menghapus voucher dari Supabase.' });
@@ -377,9 +393,12 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
                   <input
                     type="number"
                     min={0}
-                    value={editingVoucher.maximum_discount || 0}
+                    value={editingVoucher.maximum_discount ?? ''}
                     onChange={e =>
-                      setEditingVoucher({ ...editingVoucher, maximum_discount: Number(e.target.value) })
+                      setEditingVoucher({
+                        ...editingVoucher,
+                        maximum_discount: e.target.value ? Number(e.target.value) : undefined,
+                      })
                     }
                     className="form-input-field font-mono"
                     placeholder="Kosongkan jika bebas"
@@ -432,6 +451,13 @@ export function VouchersClient({ initialVouchers }: VouchersClientProps) {
                   <span className="text-white font-semibold">Aktifkan Voucher Ini</span>
                 </label>
               </div>
+
+              {modalError && (
+                <div className="p-3 rounded-[2px] bg-[#FF2D78]/10 border border-[#FF2D78]/30 text-[#FF2D78] text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{modalError}</span>
+                </div>
+              )}
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282938]">
                 <button
