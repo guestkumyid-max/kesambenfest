@@ -401,19 +401,11 @@ export default async function HomePage() {
                   <Ticket className="w-6 h-6" />
                 </div>
                 <h3 className="font-heading text-xl text-white uppercase font-bold">
-                  Belum Ada Kategori Tiket
+                  Tiket Sudah Berakhir
                 </h3>
-                <p className="text-xs text-[#c7c5d3]">
-                  Kategori tiket lari dapat ditambahkan melalui panel admin di menu Manajemen Paket atau melalui Supabase.
+                <p className="text-sm text-[#c7c5d3] leading-relaxed">
+                  Penjualan tiket untuk event kali ini sudah berakhir. Terima kasih atas antusiasmenya, dan nantikan event Kesamben Fest selanjutnya!
                 </p>
-                <div className="pt-2">
-                  <Link
-                    href="/admin/packages"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#b0f032] hover:bg-[#b6f638] text-[#233600] font-heading font-black text-xs uppercase tracking-wider rounded-[2px]"
-                  >
-                    Buka Manajemen Paket
-                  </Link>
-                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
